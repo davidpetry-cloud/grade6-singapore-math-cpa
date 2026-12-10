@@ -1,7 +1,7 @@
 # MANIFEST — Grade 6 Singapore Math (CPA)
 
 **Bundle version:** complete (through-u10)
-**Built:** 2026-10-20 — light theme moved to warm sandstone (no bright
+**Built:** 2026-12-10 — footer mark and tagline ("We're wired to look out for each other.") on the hub and every unit page, from two self-contained SVG files. Earlier: 2026-10-20 — light theme moved to warm sandstone (no bright
 white), and sizes brought to Apple's Human Interface Guidelines
 (17px body text, 44px touch targets, fades under reduce motion). Earlier:
 2026-10-16 — the Budapest look rolled out to every unit (oklch palette in
@@ -35,7 +35,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 16,399 | `30d1e39011503993` |
+| `CLAUDE.md` | 18,579 | `e3762ae2eb2d99eb` |
 | `README.md` | 8,235 | `b4b4646e1d98cd18` |
 | `angle-chase.js` | 10,627 | `af00877dbcb5767f` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
@@ -46,7 +46,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `coord-plane.js` | 11,635 | `9af8d9734cb98007` |
 | `coord-plane.test.js` | 4,516 | `62238f169083fde3` |
 | `curriculum-core.js` | 52,440 | `213e91b37d634993` |
-| `curriculum.css` | 31,775 | `cf28f92783945b68` |
+| `curriculum.css` | 32,123 | `76ce81e3d9c1096e` |
 | `dist-builder.js` | 9,230 | `09aca521536cd6e4` |
 | `dist-builder.test.js` | 3,911 | `0910cafcf6db26fc` |
 | `net-fold-3d.js` | 546,173 | `b821900a338331a8` |
@@ -54,20 +54,22 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `net-fold-geometry.test.js` | 5,345 | `3f30d719a1e857b2` |
 | `net-fold.js` | 12,321 | `940bdd29007a1c08` |
 | `net-fold.test.js` | 7,044 | `aba29e98162242e1` |
-| `singapore-math-6-hub.html` | 29,951 | `c0a1d9656c205f30` |
+| `singapore-math-6-hub.html` | 30,274 | `90c79ed363c8abde` |
 | `test-unit.js` | 4,235 | `760c86dcdd48f57f` |
 | `theme-toggle.js` | 1,187 | `18c8994a2a613f0c` |
-| `unit-01-whole-numbers-and-operations.html` | 63,023 | `3792cb54f2befdd1` |
-| `unit-02-fractions-and-decimals.html` | 158,361 | `da31a81a72cbb59b` |
-| `unit-03-ratio-and-rate.html` | 104,141 | `5b390146931920d3` |
-| `unit-04-percentage.html` | 87,954 | `b4ca8583bedd93b3` |
-| `unit-05-algebra.html` | 126,221 | `e4020fdfd29836d0` |
-| `unit-06-angles-and-figures.html` | 94,931 | `550b132030206ddc` |
-| `unit-07-circles.html` | 92,922 | `1cd6ef2989006337` |
-| `unit-08-volume.html` | 83,893 | `5cb0ba48b4ad48b0` |
-| `unit-09-data-and-statistics.html` | 103,674 | `953234ef62674bf9` |
-| `unit-10-integers-and-coordinates.html` | 94,031 | `12ccd459818b7e88` |
-| `unit-template.html` | 5,531 | `3db9d2a347291ebd` |
+| `unit-01-whole-numbers-and-operations.html` | 63,352 | `443ff42414a1e5af` |
+| `unit-02-fractions-and-decimals.html` | 158,690 | `6ecf325e1276148c` |
+| `unit-03-ratio-and-rate.html` | 104,470 | `ef8a2e8750531acc` |
+| `unit-04-percentage.html` | 88,283 | `49e7a23d1b3a61f1` |
+| `unit-05-algebra.html` | 126,550 | `e69b255e64127503` |
+| `unit-06-angles-and-figures.html` | 95,260 | `cf4c86453db0df3e` |
+| `unit-07-circles.html` | 93,251 | `334ceaeb2412d562` |
+| `unit-08-volume.html` | 84,222 | `457d3bb7fcf95e52` |
+| `unit-09-data-and-statistics.html` | 104,003 | `81f5ba8fd9deabdc` |
+| `unit-10-integers-and-coordinates.html` | 94,360 | `422c529caace9069` |
+| `unit-template.html` | 5,860 | `65b0eff7c44c47f1` |
+| `shared-world.svg` | 19,834 | `3df3d75f35ceb91b` |
+| `shared-world-still.svg` | 17,634 | `b59ceea9f5d0eb8b` |
 
 ## Unit status
 

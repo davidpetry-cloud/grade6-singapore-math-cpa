@@ -488,3 +488,8 @@ input[type=range]{min-height:44px;background:transparent}
   .hero .kicker, .hero h1, .hero-grid > div:first-child > p, .hero-meta, .demo,
   .readout > *{animation:fade .35s ease both!important}
 }
+
+/* Footer mark: two people, one world. The image animates on the hub only and holds still with reduce motion. */
+.kind{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 14px;text-align:left}
+.kind img{flex:none;border-radius:8px}
+.kind p{margin:0;font-family:var(--sans);font-size:.9rem;line-height:1.45;color:var(--ink)}
