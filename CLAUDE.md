@@ -21,6 +21,7 @@ MANIFEST.md                  checksums + unit status snapshot
 unit-01-…html, unit-02-…html
 shared-world.svg             footer mark, animated (hub only); holds still with reduce motion
 shared-world-still.svg       footer mark, still (unit pages)
+shared-world.js              Pause/Play button for the hub's animated mark (WCAG 2.2.2); remembers nothing
 ```
 
 Everything stays in one folder. Links and shared assets break otherwise.

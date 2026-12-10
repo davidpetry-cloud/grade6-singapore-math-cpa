@@ -509,8 +509,9 @@ if(!(window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
 })();
 </script>
 <footer style="text-align:center;padding:24px 26px 40px;font-family:var(--mono);font-size:.78rem;color:var(--muted)">
-  <div class="kind"><img src="shared-world.svg" width="132" height="88" alt="Two people face to face, drawn exactly alike, with the world between them inside a ring of stars, and the Moon carrying a small olive branch."><p><b>We're wired to look out for each other.</b><br><i>Human by nature, kind by choice.</i></p></div>
+  <div class="kind"><div class="kind-art"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shared-world-still.svg"><img id="kind-img" src="shared-world.svg" data-anim="shared-world.svg" data-still="shared-world-still.svg" width="132" height="88" alt="Two people face to face, drawn exactly alike, with the world between them inside a ring of stars, and the Moon carrying a small olive branch."></picture><button type="button" class="kind-toggle" aria-controls="kind-img" data-pause="Pause animation" data-play="Play animation" hidden>Pause animation</button></div><p><b>We're wired to look out for each other.</b><br><i>Human by nature, kind by choice.</i></p></div>
   Curriculum Designer &amp; Developer: David Petry, developed in collaboration with Claude (Anthropic), Sept. 2026
 </footer>
+<script src="shared-world.js" defer></script>
 </body>
 </html>
