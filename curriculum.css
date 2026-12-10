@@ -493,3 +493,7 @@ input[type=range]{min-height:44px;background:transparent}
 .kind{display:flex;justify-content:center;align-items:center;gap:14px;margin:0 0 14px;text-align:left}
 .kind img{flex:none;border-radius:8px}
 .kind p{margin:0;font-family:var(--sans);font-size:.9rem;line-height:1.45;color:var(--ink)}
+.kind-art{display:flex;flex-direction:column;align-items:center;gap:6px;flex:none}
+.kind-art picture{display:block}
+.kind-toggle{min-height:44px;padding:0 16px;font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--ink-3);border-radius:999px;cursor:pointer}
+.kind-toggle:hover{background:var(--paper)}

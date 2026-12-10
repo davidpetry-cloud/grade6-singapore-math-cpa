@@ -1,7 +1,7 @@
 # MANIFEST — Grade 6 Singapore Math (CPA)
 
 **Bundle version:** complete (through-u10)
-**Built:** 2026-12-10 — footer mark and tagline ("We're wired to look out for each other.") on the hub and every unit page, from two self-contained SVG files. Earlier: 2026-10-20 — light theme moved to warm sandstone (no bright
+**Built:** 2026-12-10 — the hub's animated footer mark gets a Pause/Play button and holds still under reduce motion. Earlier the same day: footer mark and tagline ("We're wired to look out for each other.") on the hub and every unit page, from two self-contained SVG files. Earlier: 2026-10-20 — light theme moved to warm sandstone (no bright
 white), and sizes brought to Apple's Human Interface Guidelines
 (17px body text, 44px touch targets, fades under reduce motion). Earlier:
 2026-10-16 — the Budapest look rolled out to every unit (oklch palette in
@@ -35,7 +35,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 18,579 | `e3762ae2eb2d99eb` |
+| `CLAUDE.md` | 18,686 | `d9a5ca73b3e1c0b0` |
 | `README.md` | 8,235 | `b4b4646e1d98cd18` |
 | `angle-chase.js` | 10,627 | `af00877dbcb5767f` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
@@ -46,7 +46,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `coord-plane.js` | 11,635 | `9af8d9734cb98007` |
 | `coord-plane.test.js` | 4,516 | `62238f169083fde3` |
 | `curriculum-core.js` | 52,440 | `213e91b37d634993` |
-| `curriculum.css` | 32,123 | `76ce81e3d9c1096e` |
+| `curriculum.css` | 32,490 | `ae07945483cba0ca` |
 | `dist-builder.js` | 9,230 | `09aca521536cd6e4` |
 | `dist-builder.test.js` | 3,911 | `0910cafcf6db26fc` |
 | `net-fold-3d.js` | 546,173 | `b821900a338331a8` |
@@ -54,7 +54,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `net-fold-geometry.test.js` | 5,345 | `3f30d719a1e857b2` |
 | `net-fold.js` | 12,321 | `940bdd29007a1c08` |
 | `net-fold.test.js` | 7,044 | `aba29e98162242e1` |
-| `singapore-math-6-hub.html` | 30,274 | `90c79ed363c8abde` |
+| `singapore-math-6-hub.html` | 30,681 | `89e973c5040ab1b5` |
 | `test-unit.js` | 4,235 | `760c86dcdd48f57f` |
 | `theme-toggle.js` | 1,187 | `18c8994a2a613f0c` |
 | `unit-01-whole-numbers-and-operations.html` | 63,352 | `443ff42414a1e5af` |
@@ -70,6 +70,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `unit-template.html` | 5,860 | `65b0eff7c44c47f1` |
 | `shared-world.svg` | 19,834 | `3df3d75f35ceb91b` |
 | `shared-world-still.svg` | 17,634 | `b59ceea9f5d0eb8b` |
+| `shared-world.js` | 924 | `7f3b43d3acd15e18` |
 
 ## Unit status
 
