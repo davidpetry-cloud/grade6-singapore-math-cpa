@@ -35,7 +35,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 18,686 | `d9a5ca73b3e1c0b0` |
+| `CLAUDE.md` | 19,363 | `137cfb580d6ecb8d` |
 | `README.md` | 8,235 | `b4b4646e1d98cd18` |
 | `angle-chase.js` | 10,627 | `af00877dbcb5767f` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
