@@ -19,6 +19,8 @@ unit-template.html           start here for a new unit
 test-unit.js                 jsdom harness, parameterised by filename
 MANIFEST.md                  checksums + unit status snapshot
 unit-01-…html, unit-02-…html
+shared-world.svg             footer mark, animated (hub only); holds still with reduce motion
+shared-world-still.svg       footer mark, still (unit pages)
 ```
 
 Everything stays in one folder. Links and shared assets break otherwise.
