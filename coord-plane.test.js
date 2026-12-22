@@ -75,4 +75,10 @@ console.log("\naccessibility");
 mode("plot");
 let unl=0;h.querySelectorAll(".ctl select").forEach(i=>{if(!i.getAttribute("aria-label")&&!h.querySelector(`label[for=${i.id}]`))unl++;});
 ok(unl===0,"the mode selector is labelled");
+console.log("\nwording and gridlines");
+q("#cpclear").dispatchEvent(new w.MouseEvent("click",{bubbles:true}));mode("polygon");
+click(1,1);ok(/1 vertex placed/.test(txt()),"one vertex");
+click(4,1);ok(/2 vertices placed/.test(txt()),"two vertices, not vertexes");
+ok(!/#D3DCE4/.test(h.innerHTML),"gridlines no longer use the shade that vanishes on sandstone");
+
 console.log(fail?`\n${fail} FAILURES`:"\nall passed");

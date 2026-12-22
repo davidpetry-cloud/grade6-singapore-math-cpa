@@ -99,16 +99,18 @@ function coordPlane(host){
   let poly=[];         /* polygon mode: [{x,y}], closed:boolean */
   let polyClosed=false;
 
+  /* numbers sit on top of gridlines: a paper outline keeps every digit clear */
+  const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
   function gridSVG(){
     let s="";
     for(let i=-RANGE;i<=RANGE;i++){
       const major=i===0;
-      s+=`<line x1="${px(i)}" y1="${py(-RANGE)}" x2="${px(i)}" y2="${py(RANGE)}" stroke="${major?INK:'#D3DCE4'}" stroke-width="${major?2:1}"/>`;
-      s+=`<line x1="${px(-RANGE)}" y1="${py(i)}" x2="${px(RANGE)}" y2="${py(i)}" stroke="${major?INK:'#D3DCE4'}" stroke-width="${major?2:1}"/>`;
+      s+=`<line x1="${px(i)}" y1="${py(-RANGE)}" x2="${px(i)}" y2="${py(RANGE)}" stroke="${major?INK:'#857D6A'}" stroke-width="${major?2:1}"/>`;
+      s+=`<line x1="${px(-RANGE)}" y1="${py(i)}" x2="${px(RANGE)}" y2="${py(i)}" stroke="${major?INK:'#857D6A'}" stroke-width="${major?2:1}"/>`;
     }
     for(let i=-RANGE;i<=RANGE;i+=2){
-      if(i!==0)s+=`<text x="${px(i)}" y="${py(0)+16}" font-family="Lexend" font-size="10" fill="${MUT}" text-anchor="middle">${i}</text>`;
-      if(i!==0)s+=`<text x="${px(0)-8}" y="${py(i)+3}" font-family="Lexend" font-size="10" fill="${MUT}" text-anchor="end">${i}</text>`;
+      if(i!==0)s+=`<text x="${px(i)}" y="${py(0)+16}" ${HALO} font-family="Lexend" font-size="10" fill="${MUT}" text-anchor="middle">${i}</text>`;
+      if(i!==0)s+=`<text x="${px(0)-8}" y="${py(i)+3}" ${HALO} font-family="Lexend" font-size="10" fill="${MUT}" text-anchor="end">${i}</text>`;
     }
     s+=`<text x="${px(RANGE)+10}" y="${py(0)+4}" font-family="Lexend" font-size="12" fill="${INK}">x</text>`;
     s+=`<text x="${px(0)-6}" y="${py(RANGE)-8}" font-family="Lexend" font-size="12" fill="${INK}">y</text>`;
@@ -120,7 +122,7 @@ function coordPlane(host){
   }
   function dot(x,y,fill,label,dy){
     return `<circle cx="${px(x)}" cy="${py(y)}" r="6" fill="${fill}" stroke="#F2E9DA" stroke-width="1.5"/>` +
-      (label?`<text x="${px(x)}" y="${py(y)+(dy||-12)}" font-family="Lexend" font-size="13" fill="${tx(fill)}" text-anchor="middle">${label} (${x}, ${y})</text>`:"");
+      (label?`<text x="${px(x)}" y="${py(y)+(dy||-12)}" ${HALO} font-family="Lexend" font-size="13" fill="${tx(fill)}" text-anchor="middle">${label} (${x}, ${y})</text>`:"");
   }
 
   function vis(){
@@ -179,7 +181,6 @@ function coordPlane(host){
   }
   function drawPolygon(){
     let s=gridSVG();
-    poly.forEach((v,i)=>{ s+=dot(v.x,v.y,T,LETTERS[i]); });
     for(let i=0;i<poly.length-1;i++){
       s+=`<line x1="${px(poly[i].x)}" y1="${py(poly[i].y)}" x2="${px(poly[i+1].x)}" y2="${py(poly[i+1].y)}" stroke="${P}" stroke-width="2.5"/>`;
     }
@@ -187,13 +188,15 @@ function coordPlane(host){
       s+=`<line x1="${px(poly[poly.length-1].x)}" y1="${py(poly[poly.length-1].y)}" x2="${px(poly[0].x)}" y2="${py(poly[0].y)}" stroke="${P}" stroke-width="2.5"/>`;
       s+=`<polygon points="${poly.map(v=>px(v.x)+","+py(v.y)).join(" ")}" fill="${T}" opacity=".15"/>`;
     }
+    /* points and names go on last, so no side is drawn across a name */
+    poly.forEach((v,i)=>{ s+=dot(v.x,v.y,T,LETTERS[i]); });
     svg.innerHTML=s;
     svg.setAttribute("aria-label", poly.length
       ? `A ${polyClosed?"closed":"partly drawn"} shape with vertices at `+poly.map((v,i)=>`${LETTERS[i]} (${v.x}, ${v.y})`).join(", ")+"."
       : "An empty coordinate plane, ready for polygon vertices to be placed in order.");
     if(!poly.length){ out.innerHTML=`<span style="color:${MUT}">Click vertices in order. Each new side must run straight across or straight up-down from the last point.</span>`; return; }
     if(!polyClosed){
-      out.innerHTML=`${poly.length} vertex${poly.length===1?"":"es"} placed: `+poly.map((v,i)=>`${LETTERS[i]} (${v.x}, ${v.y})`).join(", ")+
+      out.innerHTML=`${poly.length} ${poly.length===1?"vertex":"vertices"} placed: `+poly.map((v,i)=>`${LETTERS[i]} (${v.x}, ${v.y})`).join(", ")+
         `.<br><span style="color:${MUT}">Add more vertices, or press "Close the shape" once you have at least 3 and the last one aligns with the first.</span>`;
       return;
     }

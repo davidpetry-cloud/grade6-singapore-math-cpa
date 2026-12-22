@@ -133,7 +133,7 @@ function distBuilder(host){
       s+=`<polygon points="${px(st.mean)},${DY+8} ${px(st.mean)-7},${DY+22} ${px(st.mean)+7},${DY+22}" fill="${A}"/>`;
       s+=`<text x="${px(st.mean)}" y="${DY+36}" font-family="Lexend" font-size="11" fill="#7E520E" text-anchor="middle">mean</text>`;
       s+=`<line x1="${px(st.median)}" y1="${DY-95}" x2="${px(st.median)}" y2="${DY-6}" stroke="${P}" stroke-width="2" stroke-dasharray="4 3"/>`;
-      s+=`<text x="${px(st.median)}" y="${DY-100}" font-family="Lexend" font-size="11" fill="${tx(P)}" text-anchor="middle">median</text>`;
+      s+=`<text x="${px(st.median)}" y="${DY-100}" stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="Lexend" font-size="11" fill="${tx(P)}" text-anchor="middle">median</text>`;
     }
 
     /* ---- histogram ---- */
@@ -177,7 +177,7 @@ function distBuilder(host){
     out.innerHTML=`<b>${st.n} values</b>, from ${st.min} to ${st.max} &nbsp; range <b>${st.range}</b><br>
       mean <b>${r2(st.mean)}</b> &nbsp;·&nbsp; median <b>${r2(st.median)}</b> &nbsp;·&nbsp; ${st.modes.length?`mode <b>${st.modes.join(", ")}</b>`:`<span style="color:${MUT}">no mode — no value repeats</span>`}<br>
       <span style="color:${MUT}">average distance from the mean: ${r2(st.mad)}</span><br>
-      <span style="color:${gap>scale?ROSE:T}">${gap>scale
+      <span style="color:${tx(gap>scale?ROSE:T)}">${gap>scale
         ? `The mean sits ${r2(gap)} away from the median. Something is pulling it — look for values far out on one side. The median barely notices them; the mean cannot ignore them.`
         : `Mean and median are close, so no single value is dragging the average around.`}</span>`;
   }

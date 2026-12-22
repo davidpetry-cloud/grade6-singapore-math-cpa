@@ -43,7 +43,7 @@
      bar-1/bar-5 double as the brand teal/amber; bar-2/3/4 are new.
      Reserved for "which quantity is which" in diagrams only — never
      reused for correct/incorrect feedback (that stays teal/rose). */
-  --bar-1:#1F8A7D; --bar-2:#2E7FB8; --bar-3:#7B5EC7; --bar-4:#D9673F; --bar-5:#E4A03C;
+  --bar-1:#1F8A7D; --bar-2:#2872A6; --bar-3:#7B5EC7; --bar-4:#B54F2B; --bar-5:#E4A03C;
   --petal: 22px 6px 22px 6px;
   --petal-sm: 14px 4px 14px 4px;
   --lift: 0 2px 4px oklch(0.25 0.05 255 / .06), 0 18px 36px -22px oklch(0.25 0.05 255 / .45);
@@ -109,7 +109,7 @@
   --rose:  oklch(0.52 0.14 36);  --rose-pale: oklch(0.90 0.04 45);   --rose-text: oklch(0.45 0.13 36);
   --paper: oklch(0.913 0.026 82); --card: oklch(0.937 0.022 81); --line: oklch(0.80 0.03 78);
   --text:  oklch(0.27 0.04 255); --muted: oklch(0.43 0.035 250);
-  --bar-1:#1F8A7D; --bar-2:#2E7FB8; --bar-3:#7B5EC7; --bar-4:#D9673F; --bar-5:#E4A03C;
+  --bar-1:#1F8A7D; --bar-2:#2872A6; --bar-3:#7B5EC7; --bar-4:#B54F2B; --bar-5:#E4A03C;
 }
 /* Tools stay a light paper card in dark mode ; give their
    focus ring the dark amber that shows on white */
@@ -122,6 +122,8 @@
    17px, so 1rem = 17px. A percentage, not px, so a reader's own browser text size
    still scales everything (the page must work with text at 200%). */
 html{font-size:106.25%}
+/* .ctl{display:flex} would otherwise beat the hidden attribute and show unused controls */
+[hidden]{display:none!important}
 body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:1rem;line-height:1.62;-webkit-font-smoothing:antialiased;transition:background-color .2s,color .2s;
   /* a word too long for its column (at 200% text) breaks instead of spilling */
   overflow-wrap:break-word}
@@ -368,6 +370,11 @@ input[type=range]{min-height:44px;background:transparent}
 .out{margin-top:14px;font-family:var(--mono);font-size:.95rem;color:var(--ink-2);line-height:1.9}
 .out b{color:var(--teal-text);font-weight:600}
 .note{font-size:.88rem;color:var(--muted);margin-top:10px}
+/* what a number box needs, said in words; the bar means colour is not the only cue */
+.numcheck{margin:0;font-family:var(--sans);font-size:.95rem;line-height:1.5;color:var(--rose-text)}
+.numcheck:not(:empty){margin:10px 0 14px;padding-left:12px;border-left:4px solid var(--rose-text)}
+.tool input[aria-invalid="true"]{border-color:var(--rose-text);border-width:2px}
+.steps .stepmsg{font-family:var(--sans);color:var(--rose-text)}
 
 /* place value */
 .pv{display:flex;gap:4px;min-width:640px}

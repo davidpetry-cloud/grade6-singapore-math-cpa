@@ -78,6 +78,10 @@ trades looks against readability, readability wins.
   colour for its darker text twin (teal #136155, amber #7E520E, periwinkle
   #4A5590, terracotta #9A3B22) so labels pass 4.5:1 on sandstone.
 - Interactive tools stay a light "paper" surface in dark mode (`.tool`).
+- Lines a reader has to follow, such as gridlines, need 3:1 against the
+  drawing's sandstone (#857D6A). Numbers that sit on a gridline get a sandstone
+  outline (`paint-order="stroke"`). White labels sit only on fills that give
+  them 4.5:1 (#136155, #4A5590, `--bar-2` to `--bar-4`).
 - Sizes follow Apple's Human Interface Guidelines (a point is a CSS pixel):
   body text 17px (`html{font-size:106.25%}`, so 1rem = 17px and the reader's
   own browser text size still applies); nothing under 12.5px, this project's
@@ -108,6 +112,11 @@ trades looks against readability, readability wins.
   reteaching, not just a score.
 - **A wrong answer inside a teaching tool is worse than no tool.** Every
   computed result a tool displays must be asserted in the test harness.
+- **A tool never quietly changes the number someone typed.** Give every number
+  box true `min`, `max` and `step` limits; the shared check in
+  `curriculum-core.js` (`guardNumbers`) then explains the limit in plain words
+  and holds the answer until the number fits. If a drawing can't show the whole
+  amount, the tool says so.
 
 ## Voice
 
@@ -122,7 +131,7 @@ another calculation.
 ```
 npm ci                 # once: jsdom, plus three and esbuild for the 3D tools
 node test-unit.js unit-03-ratio-and-rate.html
-npm test               # the fold maths, netFold, and the Unit 8 page
+npm test               # the fold maths, netFold, every tool's number checks, and the Unit 8 page
 ```
 
 Adapts to lesson count. Checks structural completeness of every lesson, CPA
