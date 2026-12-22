@@ -125,7 +125,7 @@ block in the template shows the shape. Reuse the shared classes (`.tool`,
 ## Testing a unit before shipping
 
 ```
-npm install                          # once: jsdom, plus three and esbuild
+npm ci                               # once: jsdom, plus three and esbuild
 node test-unit.js unit-03-ratio-and-rate.html
 node balance-scale.test.js           # each tool has its own test file
 npm test                             # Unit 8: fold maths, netFold, the page

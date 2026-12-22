@@ -120,7 +120,7 @@ another calculation.
 ## Testing
 
 ```
-npm install            # once: jsdom, plus three and esbuild for the 3D tools
+npm ci                 # once: jsdom, plus three and esbuild for the 3D tools
 node test-unit.js unit-03-ratio-and-rate.html
 npm test               # the fold maths, netFold, and the Unit 8 page
 ```
