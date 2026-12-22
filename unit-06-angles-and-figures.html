@@ -166,11 +166,11 @@ function angleChase(host){
     else{
       const b=Math.max(1,Math.min(179,+$("#acb").value||1));
       if($m.value==="triangle"){
-        if(a+b>=180){ stepsEl.innerHTML=`<div class="lbl" style="color:${A}">Those two angles already total ${a+b}°, which leaves nothing for the third. Try two smaller angles.</div>`; svg.innerHTML=""; return; }
+        if(a+b>=180){ stepsEl.innerHTML=`<div class="lbl" style="color:${tx(A)}">Those two angles already total ${a+b}°, which leaves nothing for the third. Try two smaller angles.</div>`; svg.innerHTML=""; svg.setAttribute("aria-label","No diagram: the known angles add up to too much. Try smaller angles."); chain=[]; shown=0; return; }
         const r=scen.build(a,b); vals=r.vals; chain=r.steps;
       }else{
         const c=Math.max(1,Math.min(179,+$("#acc").value||1));
-        if(a+b+c>=360){ stepsEl.innerHTML=`<div class="lbl" style="color:${A}">Those three angles already total ${a+b+c}°, which leaves nothing for the fourth. Try smaller angles.</div>`; svg.innerHTML=""; return; }
+        if(a+b+c>=360){ stepsEl.innerHTML=`<div class="lbl" style="color:${tx(A)}">Those three angles already total ${a+b+c}°, which leaves nothing for the fourth. Try smaller angles.</div>`; svg.innerHTML=""; svg.setAttribute("aria-label","No diagram: the known angles add up to too much. Try smaller angles."); chain=[]; shown=0; return; }
         const r=scen.build(a,b,c); vals=r.vals; chain=r.steps;
       }
     }
@@ -202,7 +202,7 @@ function angleChase(host){
     if(shown<chain.length){
       h+=`<div style="color:${MUT}">${chain.length-shown} step${chain.length-shown===1?"":"s"} left. Press "Reveal next step".</div>`;
     }else{
-      h+=`<div style="color:${T}">Chase complete. Every unknown angle now has a rule attached to it, not just a number.</div>`;
+      h+=`<div style="color:${tx(T)}">Chase complete. Every unknown angle now has a rule attached to it, not just a number.</div>`;
     }
     stepsEl.innerHTML=h;
   }

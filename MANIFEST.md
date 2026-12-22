@@ -1,7 +1,9 @@
 # MANIFEST — Grade 6 Singapore Math (CPA)
 
 **Bundle version:** complete (through-u10)
-**Built:** 2026-12-10 — the hub's animated footer mark gets a Pause/Play button and holds still under reduce motion. Earlier the same day: footer mark and tagline ("We're wired to look out for each other.") on the hub and every unit page, from two self-contained SVG files. Earlier: 2026-10-20 — light theme moved to warm sandstone (no bright
+**Built:** 2026-12-22 — tools explain numbers they can't use instead of
+swapping them, power blocks shows three factors for every base, unused controls
+stay hidden, and gridlines and labels are easier to see. Earlier: 2026-12-10 — the hub's animated footer mark gets a Pause/Play button and holds still under reduce motion. Earlier the same day: footer mark and tagline ("We're wired to look out for each other.") on the hub and every unit page, from two self-contained SVG files. Earlier: 2026-10-20 — light theme moved to warm sandstone (no bright
 white), and sizes brought to Apple's Human Interface Guidelines
 (17px body text, 44px touch targets, fades under reduce motion). Earlier:
 2026-10-16 — the Budapest look rolled out to every unit (oklch palette in
@@ -35,19 +37,19 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 19,363 | `137cfb580d6ecb8d` |
-| `README.md` | 8,235 | `b4b4646e1d98cd18` |
-| `angle-chase.js` | 10,627 | `af00877dbcb5767f` |
+| `CLAUDE.md` | 20,006 | `16375f5cb0097352` |
+| `README.md` | 8,235 | `fdaa20452f611491` |
+| `angle-chase.js` | 10,883 | `9f3c9ffe929ddd44` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
-| `balance-scale.js` | 9,832 | `e299160c1db5b9b5` |
+| `balance-scale.js` | 9,847 | `faf5b985216d822b` |
 | `balance-scale.test.js` | 3,260 | `18d60ecff41e5566` |
-| `circle-tools.js` | 12,255 | `298b0a3e73f2fe90` |
+| `circle-tools.js` | 12,528 | `e7ef34332a5f41bf` |
 | `circle-tools.test.js` | 3,842 | `458c1ec1afe4c5d9` |
-| `coord-plane.js` | 11,635 | `9af8d9734cb98007` |
-| `coord-plane.test.js` | 4,516 | `62238f169083fde3` |
-| `curriculum-core.js` | 52,440 | `213e91b37d634993` |
-| `curriculum.css` | 32,490 | `ae07945483cba0ca` |
-| `dist-builder.js` | 9,230 | `09aca521536cd6e4` |
+| `coord-plane.js` | 11,914 | `2610aaf9bb52d8fc` |
+| `coord-plane.test.js` | 4,877 | `07a1cf3ee596da1c` |
+| `curriculum-core.js` | 59,062 | `dd18095c654f6c01` |
+| `curriculum.css` | 33,046 | `39d2dc3c71aa9c32` |
+| `dist-builder.js` | 9,313 | `bb00c1a553fc8dcc` |
 | `dist-builder.test.js` | 3,911 | `0910cafcf6db26fc` |
 | `net-fold-3d.js` | 546,173 | `b821900a338331a8` |
 | `net-fold-geometry.js` | 5,495 | `9751f04a7ef274d3` |
@@ -57,16 +59,17 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `singapore-math-6-hub.html` | 30,681 | `89e973c5040ab1b5` |
 | `test-unit.js` | 4,235 | `760c86dcdd48f57f` |
 | `theme-toggle.js` | 1,187 | `18c8994a2a613f0c` |
+| `tool-checks.test.js` | 7,573 | `9112063445af059a` |
 | `unit-01-whole-numbers-and-operations.html` | 63,352 | `443ff42414a1e5af` |
-| `unit-02-fractions-and-decimals.html` | 158,690 | `6ecf325e1276148c` |
+| `unit-02-fractions-and-decimals.html` | 159,051 | `4604fa951a9e25c9` |
 | `unit-03-ratio-and-rate.html` | 104,470 | `ef8a2e8750531acc` |
 | `unit-04-percentage.html` | 88,283 | `49e7a23d1b3a61f1` |
-| `unit-05-algebra.html` | 126,550 | `e69b255e64127503` |
-| `unit-06-angles-and-figures.html` | 95,260 | `cf4c86453db0df3e` |
-| `unit-07-circles.html` | 93,251 | `334ceaeb2412d562` |
+| `unit-05-algebra.html` | 126,565 | `439e67466f156b09` |
+| `unit-06-angles-and-figures.html` | 95,516 | `73c586175169e10d` |
+| `unit-07-circles.html` | 93,524 | `75cf059467db1cbe` |
 | `unit-08-volume.html` | 84,222 | `457d3bb7fcf95e52` |
-| `unit-09-data-and-statistics.html` | 104,003 | `81f5ba8fd9deabdc` |
-| `unit-10-integers-and-coordinates.html` | 94,360 | `422c529caace9069` |
+| `unit-09-data-and-statistics.html` | 104,086 | `5342371e2f766f14` |
+| `unit-10-integers-and-coordinates.html` | 94,639 | `5a888a10c1f7d9e9` |
 | `unit-template.html` | 5,860 | `65b0eff7c44c47f1` |
 | `shared-world.svg` | 19,834 | `3df3d75f35ceb91b` |
 | `shared-world-still.svg` | 17,634 | `b59ceea9f5d0eb8b` |

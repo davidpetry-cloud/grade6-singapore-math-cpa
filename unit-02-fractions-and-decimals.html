@@ -71,14 +71,14 @@ function fractionModel(host){
         <option value="mul">multiplying</option>
       </select>
       <label for="fa">first</label>
-      <input id="fa" type="number" value="2" min="0" max="20" aria-label="first numerator">
+      <input id="fa" type="number" value="2" min="0" max="50" aria-label="first numerator">
       <span aria-hidden="true">/</span>
-      <input id="fb" type="number" value="3" min="1" max="20" aria-label="first denominator">
+      <input id="fb" type="number" value="3" min="1" max="50" aria-label="first denominator">
       <span id="fmop" hidden><select id="fop"><option value="+">+</option><option value="-">−</option></select></span>
       <span id="fm2" hidden><label for="fc">second</label>
-        <input id="fc" type="number" value="1" min="0" max="20" aria-label="second numerator">
+        <input id="fc" type="number" value="1" min="0" max="50" aria-label="second numerator">
         <span aria-hidden="true">/</span>
-        <input id="fd" type="number" value="4" min="1" max="20" aria-label="second denominator"></span>
+        <input id="fd" type="number" value="4" min="1" max="50" aria-label="second denominator"></span>
       <span id="fmk" ><label for="fk">cut each piece into</label>
         <input id="fk" type="number" value="2" min="1" max="8" aria-label="pieces per part"></span>
       <button class="btn go" id="fmgo">Draw</button>
@@ -102,7 +102,7 @@ function fractionModel(host){
       if(i<shaded)s+=`<rect class="bmseg" x="${x+i*pw}" y="${y}" width="${pw}" height="${h}" fill="${fill}" opacity=".92"/>`;
     }
     /* hatch the shaded region so colour is not the only cue */
-    for(let i=0;i<shaded;i++){
+    for(let i=0;i<Math.min(shaded,parts);i++){
       for(let t=4;t<pw;t+=9)s+=`<line x1="${x+i*pw+t}" y1="${y}" x2="${x+i*pw+t-h*0.5}" y2="${y+h}" stroke="#F2E9DA" stroke-width="1" opacity=".38"/>`;
     }
     for(let i=1;i<parts;i++)s+=`<line x1="${x+i*pw}" y1="${y}" x2="${x+i*pw}" y2="${y+h}" stroke="${INK}" stroke-width="1.5"/>`;
@@ -117,6 +117,8 @@ function fractionModel(host){
     return s;
   }
   const lab=(x,y,t,c,sz)=>`<text x="${x}" y="${y}" font-family="Lexend" font-size="${sz||13}" fill="${tx(c||MUT)}" text-anchor="middle">${t}</text>`;
+
+  const pastOne=big=>big?`<br><span style="color:${MUT}">Each shape is one whole. A fraction bigger than 1 fills it and carries on past the edge, so use the written line for the full amount.</span>`:"";
 
   function draw(){
     const a=Math.max(0,+q("#fa").value||0),b=Math.max(1,+q("#fb").value||1);
@@ -136,7 +138,7 @@ function fractionModel(host){
       const [sn,sd]=simp(a,b);
       out.innerHTML=`${a}/${b} = <b>${a*k}/${b*k}</b>. The shaded length never moved — only the size of the pieces changed.<br>
         Written out: ${a}/${b} × ${k}/${k} = ${a*k}/${b*k}, and ${k}/${k} is 1. Multiplying by one cannot change the value.<br>
-        <span style="color:${MUT}">Simplest form of this fraction: ${sn}/${sd}${sd===1?" (a whole number)":""}.</span>`;
+        <span style="color:${MUT}">Simplest form of this fraction: ${sn}/${sd}${sd===1?" (a whole number)":""}.</span>${pastOne(a>b)}`;
       return;
     }
 
@@ -160,7 +162,7 @@ function fractionModel(host){
       svg.setAttribute("aria-label",`A unit square cut into ${b} rows and ${d} columns, making ${den} small pieces. ${a} rows are shaded one way and ${c} columns the other. The ${n} pieces shaded both ways are the product, ${n} out of ${den}.`);
       out.innerHTML=`${a}/${b} × ${c}/${d} = <b>${n}/${den}</b>${sd!==den?` = <b>${sn}/${sd}</b>`:""}.<br>
         The word "of" is doing the work. ${c}/${d} <i>of</i> the square, then ${a}/${b} <i>of that</i>. The doubly-shaded corner is what is left.<br>
-        <span style="color:${MUT}">Size check: both factors are less than 1, so the answer must be smaller than either one. ${n/den<Math.min(a/b,c/d)?"It is.":"Check your inputs — with a factor of 1 or more the product grows instead."}</span>`;
+        <span style="color:${MUT}">Size check: both factors are less than 1, so the answer must be smaller than either one. ${n/den<Math.min(a/b,c/d)?"It is.":"Check your inputs — with a factor of 1 or more the product grows instead."}</span>${pastOne(a>b||c>d)}`;
       return;
     }
 
@@ -173,13 +175,14 @@ function fractionModel(host){
     s+=strip(X0,154,W,32,L,a*ka,T)+`<text x="${X0-34}" y="${174}" font-family="Lexend" font-size="13" fill="${MUT}">${a*ka}/${L}</text>`;
     s+=strip(X0,192,W,32,L,c*kb,A)+`<text x="${X0-34}" y="${212}" font-family="Lexend" font-size="13" fill="${MUT}">${c*kb}/${L}</text>`;
     svg.innerHTML=s;
+    const past=pastOne(a>b||c>d);
     svg.setAttribute("aria-label",`Four bars of equal length. The first is ${a} of ${b} parts shaded, the second ${c} of ${d}. Below, both are re-cut into ${L} equal parts: ${a*ka} shaded and ${c*kb} shaded, so the pieces are now the same size and can be compared directly.`);
 
     if(m==="cmp"){
       const A1=a*ka,B1=c*kb;
       out.innerHTML=`Re-cut into ${L}ths: <b>${A1}/${L}</b> and <b>${B1}/${L}</b>.<br>
         ${A1===B1?`They are <b>equal</b> — the same length, written two ways.`:`${A1>B1?`${a}/${b} &gt; ${c}/${d}`:`${a}/${b} &lt; ${c}/${d}`} — once the pieces are the same size, you only have to count them.`}<br>
-        <span style="color:${MUT}">${L===b*d?"Here the common denominator is just b × d.":`Notice ${L} is smaller than ${b*d}. The least common denominator keeps the numbers manageable.`}</span>`;
+        <span style="color:${MUT}">${L===b*d?"Here the common denominator is just b × d.":`Notice ${L} is smaller than ${b*d}. The least common denominator keeps the numbers manageable.`}</span>${past}`;
     }else{
       const op=q("#fop").value,A1=a*ka,B1=c*kb;
       const n=op==="+"?A1+B1:A1-B1;
@@ -187,7 +190,7 @@ function fractionModel(host){
       const mx=mixed(Math.abs(n),L);
       out.innerHTML=`${a}/${b} ${op==="+"?"+":"−"} ${c}/${d} = ${A1}/${L} ${op==="+"?"+":"−"} ${B1}/${L} = <b>${n}/${L}</b>${mx!==`${Math.abs(n)}/${L}`?` = <b>${n<0?"−":""}${mx}</b>`:""}.<br>
         Only the numerators moved. The denominator names the piece size, and the piece size did not change.<br>
-        <span style="color:${MUT}">${n<0?"The answer is negative — the second fraction was larger. Unit 10 gives that a home on the number line.":n>L?"The answer is more than one whole, so write it as a mixed number.":"Answer is less than one whole."}</span>`;
+        <span style="color:${MUT}">${n<0?"The answer is negative — the second fraction was larger. Unit 10 gives that a home on the number line.":n>L?"The answer is more than one whole, so write it as a mixed number.":"Answer is less than one whole."}</span>${past}`;
     }
   }
   $m.addEventListener("change",()=>{vis();draw();});
@@ -204,13 +207,13 @@ function fractionDivide(host){
     <p class="how">Division asks a question you can act out: how many of the divisor fit inside the dividend? Count the groups on the bar before anyone says the word "reciprocal".</p>
     <div class="ctl">
       <label for="dvn">how much we have</label>
-      <input id="dvn" type="number" value="3" min="0" max="40" aria-label="dividend numerator">
+      <input id="dvn" type="number" value="3" min="0" max="50" aria-label="dividend numerator">
       <span aria-hidden="true">/</span>
-      <input id="dvd" type="number" value="1" min="1" max="20" aria-label="dividend denominator">
+      <input id="dvd" type="number" value="1" min="1" max="50" aria-label="dividend denominator">
       <label for="dsn">in groups of</label>
-      <input id="dsn" type="number" value="1" min="1" max="20" aria-label="divisor numerator">
+      <input id="dsn" type="number" value="1" min="1" max="50" aria-label="divisor numerator">
       <span aria-hidden="true">/</span>
-      <input id="dsd" type="number" value="4" min="1" max="20" aria-label="divisor denominator">
+      <input id="dsd" type="number" value="4" min="1" max="50" aria-label="divisor denominator">
       <button class="btn go" id="dgo">Fit the groups</button>
     </div>
     <div class="ctl picker">
@@ -245,7 +248,7 @@ function fractionDivide(host){
     const cap=Math.min(whole,40);
     for(let i=0;i<cap;i++){
       const x1=px(i*D),x2=px((i+1)*D);
-      s+=`<rect class="bmseg" x="${x1+1.5}" y="${Y+7}" width="${Math.max(1,x2-x1-3)}" height="${H-14}" rx="3" fill="${T}" stroke="#F2E9DA" stroke-width="1.5"/>`;
+      s+=`<rect class="bmseg" x="${x1+1.5}" y="${Y+7}" width="${Math.max(1,x2-x1-3)}" height="${H-14}" rx="3" fill="${tx(T)}" stroke="#F2E9DA" stroke-width="1.5"/>`;
       if(x2-x1>22)s+=`<text x="${(x1+x2)/2}" y="${Y+H/2+5}" font-family="Lexend" font-size="12" fill="#fff" text-anchor="middle">${i+1}</text>`;
     }
     if(left>1e-9){
@@ -263,7 +266,7 @@ function fractionDivide(host){
     svg.setAttribute("aria-label",`A bar of length ${mixed(n,d)} divided into segments each ${mixed(sn,sd)} long. ${whole} whole segment${whole===1?"":"s"} fit${whole===1?"s":""}${left>1e-9?`, with a leftover piece that is part of another segment`:" exactly"}. The answer is ${mixed(qn,qd)}.`);
 
     const cd=lcm(d,sd);
-    out.innerHTML=`<b>${whole}</b> whole group${whole===1?"":"s"} fit${left>1e-9?`, and the leftover is <b>${mixed(an-whole*ad,ad)}</b> of another group`:" exactly"}.<br>
+    out.innerHTML=`<b>${whole}</b> whole group${whole===1?"":"s"} fit${left>1e-9?`, and the leftover is <b>${mixed(an-whole*ad,ad)}</b> of another group`:" exactly"}.${whole>cap?` The picture shows the first ${cap}.`:""}<br>
       ${mixed(n,d)} ÷ ${mixed(sn,sd)} = <b>${mixed(qn,qd)}</b><br>
       <span style="color:${MUT}">Same-size pieces: ${n*(cd/d)}/${cd} ÷ ${sn*(cd/sd)}/${cd} — once the pieces match, it is just ${n*(cd/d)} ÷ ${sn*(cd/sd)}. That is where ×${sd}/${sn} comes from; it is a shortcut for this picture, not a new rule.</span><br>
       <span style="color:${D<1?"var(--teal-text)":"var(--rose-text)"}">Size check: dividing by ${D<1?"less than one gives an answer larger than what you started with — you are counting small groups, so there are many of them.":D===1?"one leaves the amount unchanged.":"more than one gives an answer smaller than what you started with."}</span>`;

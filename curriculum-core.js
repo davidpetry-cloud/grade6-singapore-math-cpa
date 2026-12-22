@@ -107,7 +107,7 @@ function rounding(host){
     <p class="sense">sight · movement</p>
     <p class="how">The midpoint makes the whole decision. Set a number and a place, watch where it lands, then round.</p>
     <div class="ctl">
-      <label for="rn">number</label><input id="rn" type="number" value="4908000" step="1">
+      <label for="rn">number</label><input id="rn" type="number" value="4908000" min="0" step="1">
       <label for="rp">round to</label>
       <select id="rp">
         <option value="1000">nearest thousand</option>
@@ -141,8 +141,8 @@ function rounding(host){
       <text x="640" y="92" font-family="Lexend" font-size="13" fill="#4A5D72" text-anchor="middle">${cm(hi)}</text>
       <text x="350" y="106" font-family="Lexend" font-size="12" fill="#7E520E" text-anchor="middle">midpoint ${cm(mid)}</text>
       <g class="mk" style="transform:translateX(${mx-350}px)">
-        <polygon points="350,50 344,34 356,34" fill="#1F8A7D"/>
-        <rect x="290" y="10" width="120" height="22" rx="4" fill="#1F8A7D"/>
+        <polygon points="350,50 344,34 356,34" fill="#136155"/>
+        <rect x="290" y="10" width="120" height="22" rx="4" fill="#136155"/>
         <text x="350" y="26" font-family="Lexend" font-size="13" fill="#fff" text-anchor="middle">${cm(rounded?target:n)}</text>
       </g>`;
     out.innerHTML=rounded
@@ -162,7 +162,7 @@ function shift(host){
     <p class="sense">sight · motion</p>
     <p class="how">Watch the digits move. Multiplying shifts left, dividing shifts right, and the exponent counts the columns. Any digit pushed off the right edge is the remainder.</p>
     <div class="ctl">
-      <label for="sn">number</label><input id="sn" type="number" value="34" step="1">
+      <label for="sn">number</label><input id="sn" type="number" value="34" min="0" max="999999999" step="1">
       <label for="so">operation</label>
       <select id="so"><option value="x">× multiply</option><option value="d">÷ divide</option></select>
       <label for="se">by 10 to the power</label>
@@ -193,6 +193,7 @@ function shift(host){
     const n=Math.max(0,Math.floor(+$n.value||0)),k=+$e.value,p=Math.pow(10,k);
     if($o.value==="x"){
       const r=n*p;
+      if(r>999999999){paint(n,false);out.textContent=`${cm(n)} × ${cm(p)} is ${cm(r)}. That needs more than the nine columns here, so try a smaller number or power.`;return;}
       paint(n,false);
       setTimeout(()=>{paint(r,true);
         out.innerHTML=`${cm(n)} × 10<sup>${k}</sup> = <b>${cm(r)}</b> — every digit shifted <b>${k}</b> column${k>1?"s":""} left. The ${k} zero${k>1?"s":""} on the right hold the emptied place${k>1?"s":""}.`;
@@ -245,8 +246,25 @@ function stepper(host){
     }
     return out;
   }
+  /* Say what is wrong instead of guessing at a half-typed expression. */
+  function problem(s,t){
+    if(s.replace(/[\d.,\s+\-*\/^()×÷−]/g,""))return "Use only numbers, + − × ÷ ^ and brackets.";
+    if(/\d\.(?!\d)|(?<!\d)\.|\.\d+\./.test(s))return "One of the decimals looks unfinished. Write it like 0.5.";
+    let open=0,needNumber=true;
+    for(const x of t){
+      if(x.t==="n"){if(!needNumber)return "Two numbers need an operation between them, such as + or ×.";needNumber=false;}
+      else if(x.t==="("){if(!needNumber)return "Put × before the bracket, so the multiplying is written down.";open++;}
+      else if(x.t===")"){if(needNumber||!open)return "The brackets do not match up yet.";open--;}
+      else{if(needNumber)return "Each operation needs a number on both sides of it.";needNumber=true;}
+    }
+    if(needNumber)return t.length?"Each operation needs a number on both sides of it.":"Type an expression, such as 4 + 3 × 2.";
+    return open?"A bracket is open and has not been closed yet.":"";
+  }
   function reset(){
-    toks=tokenize($e.value);log=[{h:-1,s:pretty(toks),l:""}];done=toks.length<3;render();
+    toks=tokenize($e.value);
+    const p=problem($e.value,toks);
+    if(p){log=[];toks=[];done=true;view.innerHTML="";view.appendChild(el("div","stepmsg",p));return;}
+    log=[{h:-1,s:pretty(toks),l:""}];done=toks.length<3;render();
   }
   function step(){
     if(done)return false;
@@ -266,11 +284,13 @@ function stepper(host){
       done=true;render();return false;
     }
     const L=toks[k-1].v,R=toks[k+1].v,op=toks[k].v;
+    if(op==="/"&&R===0){done=true;render();view.appendChild(el("div","stepmsg","This step divides by 0, and no number can answer that. Change the expression."));return false;}
     const v=op==="+"?L+R:op==="-"?L-R:op==="*"?L*R:op==="/"?L/R:Math.pow(L,R);
     const hl=log[log.length-1];
     log[log.length-1]={...hl,h:k,l:(i>=0&&op!=="^"?"inside the brackets first — ":"")+why};
     toks.splice(k-1,3,{t:"n",v});
-    log.push({h:-1,s:pretty(toks),l:""});
+    /* numbers show three decimals at most, so a longer one is only "about" */
+    log.push({h:-1,s:pretty(toks),l:"",about:toks.some(x=>x.t==="n"&&Math.abs(x.v-Math.round(x.v*1000)/1000)>1e-9)});
     if(toks.length===1)done=true;
     render();return true;
   }
@@ -283,7 +303,7 @@ function stepper(host){
         s=parts.join(" ");
       }
       const last=idx===log.length-1&&done;
-      return `<div class="${last?"fin":""}">${last?"= ":idx?"= ":""}${s}${L.l?`<span class="lbl">${L.l}</span>`:""}</div>`;
+      return `<div class="${last?"fin":""}">${L.about?"≈ ":idx?"= ":""}${s}${L.l?`<span class="lbl">${L.l}</span>`:""}</div>`;
     }).join("");
   }
   box.querySelector("#egoone").addEventListener("click",()=>{if(done&&log.length>1)reset();step();});
@@ -329,7 +349,7 @@ function power(host){
       <div class="powbox">${grid(n,1)}<div class="val">${n}</div><div class="cap">${n}<sup>1</sup> · a line</div></div>
       <div class="powbox">${grid(n,n)}<div class="val">${n*n}</div><div class="cap">${n}<sup>2</sup> · ${n} squared</div></div>
       <div class="powbox">${cube()}<div class="val">${n**3}</div><div class="cap">${n}<sup>3</sup> · ${n} cubed</div></div>`;
-    out.innerHTML=`${n}<sup>3</sup> = ${Array(n).fill(n).join(" × ")} = <b>${n**3}</b>. The exponent counts the factors — it is not a multiplier. ${n}<sup>3</sup> is <b>${n**3}</b>, but ${n} × 3 is only <b>${n*3}</b>.`;
+    out.innerHTML=`${n}<sup>3</sup> = ${[n,n,n].join(" × ")} = <b>${n**3}</b>. The exponent counts the factors — it is not a multiplier. ${n}<sup>3</sup> is <b>${n**3}</b>, but ${n} × 3 is <b>${n*3}</b>.`;
   }
   box.querySelector("#pgo").addEventListener("click",build);
   $n.addEventListener("input",build);
@@ -345,13 +365,13 @@ function barModel(host){
     <div class="ctl">
       <label for="bmode">model</label>
       <select id="bmode"><option value="pw">part–whole</option><option value="cmp">comparison</option></select>
-      <span id="pwc"><label for="bw">whole</label><input id="bw" type="number" value="840">
-      <label for="bp">known part</label><input id="bp" type="number" value="360"></span>
+      <span id="pwc"><label for="bw">whole</label><input id="bw" type="number" value="840" min="1" step="any">
+      <label for="bp">known part</label><input id="bp" type="number" value="360" min="0" step="any"></span>
       <span id="cmpc" hidden>
-        <label for="ua">units A</label><input id="ua" type="number" value="1" min="1" max="10">
-        <label for="ub">units B</label><input id="ub" type="number" value="3" min="1" max="10">
+        <label for="ua">units A</label><input id="ua" type="number" value="1" min="1" max="20">
+        <label for="ub">units B</label><input id="ub" type="number" value="3" min="1" max="20">
         <label for="giv">given</label><select id="giv"><option value="t">total</option><option value="d">difference</option></select>
-        <input id="gv" type="number" value="480"></span>
+        <input id="gv" type="number" value="480" min="0" step="any" aria-label="given amount"></span>
       <button class="btn go" id="bgo">Draw</button>
     </div>
     <div class="stage-area"><svg class="bm" viewBox="0 0 700 190" role="img"></svg></div>
@@ -366,6 +386,10 @@ function barModel(host){
       <text x="${x+w/2}" y="${y+h/2+5}" font-family="Lexend" font-size="14" fill="#fff" text-anchor="middle">${label}</text>`;
   }
   function draw(){
+    if($m.value==="pw"&&+q("#bp").value>+q("#bw").value){
+      out.textContent=`The known part (${cm(+q("#bp").value)}) is bigger than the whole (${cm(+q("#bw").value)}). A part can never be bigger than its whole, so check both numbers. The picture has not changed yet.`;
+      return;
+    }
     svg.classList.remove("anim");void svg.offsetWidth;if(!rm())svg.classList.add("anim");
     const X0=70,W=580;
     if($m.value==="pw"){
@@ -378,7 +402,7 @@ function barModel(host){
         ${bar(X0,56,wa,44,"var(--bar-2)",cm(p))}
         ${bar(X0+wa,56,W-wa,44,"var(--bar-4)","?")}
         <text x="${X0+W/2}" y="132" font-family="Lexend" font-size="15" style="fill:var(--ink-2)" text-anchor="middle">${cm(w)} − ${cm(p)} = ${cm(r)}</text>`;
-      out.innerHTML=`The unknown part is <b>${cm(r)}</b>. Check the picture: is the coral section about the right size compared with the blue one?`;
+      out.innerHTML=`The unknown part is <b>${cm(r)}</b>. Check the picture: is the “?” section about the right size compared with the known part?`;
     }else{
       const a=Math.max(1,+q("#ua").value||1),b=Math.max(1,+q("#ub").value||1);
       const gv=Math.max(0,+q("#gv").value||0),mode=q("#giv").value;
@@ -410,14 +434,14 @@ function factors(host){
   box.innerHTML=`<h3>Factor lab<span class="mins">tool</span></h3>
     <p class="sense">touch · arrangement</p>
     <p class="how">Every rectangle you can build gives a factor pair. A number that makes only one rectangle is prime — that is the definition, not a rule to memorise.</p>
-    <div class="ctl">
+    <div class="ctl" data-separate>
       <label for="fn">number</label><input id="fn" type="number" value="12" min="1" max="60">
       <button class="btn go" id="fgo">Build every rectangle</button>
     </div>
     <div class="stage-area"><div class="rects"></div></div>
     <div class="out" id="fout"></div>
     <hr style="border:0;border-top:1px solid var(--line);margin:22px 0">
-    <div class="ctl">
+    <div class="ctl" data-separate>
       <label for="ga">GCF and LCM of</label><input id="ga" type="number" value="4" min="1" max="100">
       <label for="gb">and</label><input id="gb" type="number" value="6" min="1" max="100">
       <button class="btn amb" id="ggo">Show on the hundred chart</button>
@@ -456,7 +480,7 @@ function factors(host){
       <div>factors of ${a}<br>${fa.map(x=>sh.includes(x)?`<span class="sh">${x}</span>`:x).join(" ")}</div>
       <div>factors of ${b}<br>${fb.map(x=>sh.includes(x)?`<span class="sh">${x}</span>`:x).join(" ")}</div>`;
     gout.innerHTML=`Shared factors: ${sh.join(", ")} → <b>GCF = ${gcf}</b>.<br>
-      First square shaded in both colours → <b>LCM = ${lcm}</b>.<br>
+      ${lcm<=100?"First square shaded in both colours":"No square is shaded in both colours, because the first shared multiple is past 100"} → <b>LCM = ${lcm}</b>.<br>
       <span style="color:#4A5D72">Size check: the GCF is never larger than ${Math.min(a,b)}, and the LCM is never smaller than ${Math.max(a,b)}.</span>`;
   }
   box.querySelector("#fgo").addEventListener("click",buildRects);
@@ -474,7 +498,7 @@ const rm=()=>(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: r
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const lcm=(a,b)=>a*b/gcd(a,b);
-const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", LINE="#D3DCE4", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
+const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", LINE="var(--line)", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
 /* mixed-number string from an improper fraction */
 function mixed(n,d){
   const g=gcd(n,d)||1,N=n/g,D=d/g;
@@ -544,7 +568,17 @@ function decimalGrid(host){
     if(label)s+=`<text x="${x+S/2}" y="${y+S+22}" font-family="Lexend" font-size="14" fill="${INK}" text-anchor="middle">${label}</text>`;
     return s;
   }
-  function vis(){q("#dgb2").hidden=$m.value==="show";q("#dgops").hidden=$m.value!=="add";}
+  function vis(){
+    q("#dgb2").hidden=$m.value==="show";q("#dgops").hidden=$m.value!=="add";
+    /* the multiplying square is cut into tenths, so the boxes take tenths too */
+    const mul=$m.value==="mul";
+    [q("#dga"),q("#dgb")].forEach(i=>{
+      i.step=mul?"0.1":"0.01";i.max=mul?"1":"9";
+      if(mul)i.value=String(Math.min(1,Math.round(+i.value*10)/10));
+    });
+  }
+
+  const oneWhole=big=>big?`<br><span style="color:${MUT}">Each square is one whole, so it stops filling at 1. For bigger numbers, use the written line.</span>`:"";
 
   function draw(){
     const a=Math.max(0,r2(+q("#dga").value||0)),b=Math.max(0,r2(+q("#dgb").value||0));
@@ -556,10 +590,10 @@ function decimalGrid(host){
       let s="",x=40;const n=Math.min(3,wholes)+(frac>0?1:0);
       for(let i=0;i<Math.min(3,wholes);i++){s+=grid(x,30,S*0.62,1,T,"1 whole");x+=S*0.62+22;}
       if(frac>0)s+=grid(x,30,S*0.62,frac,A,frac.toFixed(2).replace(/0+$/,"").replace(/\.$/,""));
-      s+=`<text x="40" y="${30+S*0.62+52}" font-family="Lexend" font-size="13" fill="${MUT}">tenths = full columns · hundredths = single cells</text>`;
+      s+=`<text x="40" y="${30+S*0.62+52}" font-family="Lexend" font-size="13" fill="${MUT}">${wholes>3?`3 of the ${wholes} wholes are drawn · `:""}tenths = full columns · hundredths = single cells</text>`;
       svg.innerHTML=s;
       const t=Math.round(frac*10)/1,h=Math.round(frac*100);
-      svg.setAttribute("aria-label",`${wholes} full unit squares shaded, plus a square with ${h} of its 100 cells shaded, representing ${a}.`);
+      svg.setAttribute("aria-label",`${wholes} full unit squares shaded${wholes>3?" (three of them drawn)":""}, plus a square with ${h} of its 100 cells shaded, representing ${a}.`);
       out.innerHTML=`<b>${a}</b> = ${wholes?wholes+" whole"+(wholes>1?"s":"")+" and ":""}${h} hundredths.<br>
         As a fraction: <b>${wholes?mixed(Math.round(a*100),100):""}${wholes?"":Math.round(a*100)+"/100 = "+mixed(Math.round(a*100),100)}</b>.<br>
         <span style="color:${MUT}">Say it as "${wholes?wholes+" and ":""}${h} hundredths", not "point ${String(a).split(".")[1]||"0"}". The place name is the whole idea.</span>`;
@@ -587,7 +621,7 @@ function decimalGrid(host){
       svg.setAttribute("aria-label",`A unit square. ${ac} of ten rows shaded one way, ${bc} of ten columns the other. The ${cells} cells shaded both ways equal ${val}.`);
       out.innerHTML=`${ac/10} × ${bc/10} = <b>${val}</b>.<br>
         One digit after the point times one digit after the point gives ${cells} hundredths — two digits after the point. The count of decimal places is a count of how many times the cell was cut.<br>
-        <span style="color:${MUT}">Size check: multiplying by a number below 1 makes it smaller. ${val<Math.max(ac,bc)/10?"It did.":"Check your inputs."} This mode uses tenths only; go past 0.9 and it clips.</span>`;
+        <span style="color:${MUT}">Size check: multiplying by a number below 1 makes it smaller. ${val<Math.max(ac,bc)/10?"It did.":"Check your inputs."} This square is cut into tenths, so it multiplies tenths from 0 to 1.</span>`;
       return;
     }
 
@@ -599,7 +633,7 @@ function decimalGrid(host){
       const pad=(x)=>x.toFixed(2);
       out.innerHTML=`${a} ${a===b?"=":a>b?"&gt;":"&lt;"} ${b}.<br>
         Written to the same place: ${pad(a)} and ${pad(b)}. ${a===b?"Identical shading.":`${Math.round(Math.max(a,b)*100)} hundredths beats ${Math.round(Math.min(a,b)*100)} hundredths.`}<br>
-        <span style="color:${MUT}">The trap: a longer decimal is not automatically bigger. 0.5 has fewer digits than 0.25 and is twice as large. Count hundredths, not digits.</span>`;
+        <span style="color:${MUT}">The trap: a longer decimal is not automatically bigger. 0.5 has fewer digits than 0.25 and is twice as large. Count hundredths, not digits.</span>${oneWhole(a>1||b>1)}`;
       return;
     }
     const op=q("#dgop").value,res=r2(op==="+"?a+b:a-b);
@@ -608,7 +642,7 @@ function decimalGrid(host){
       `<text x="300" y="${26+S/2}" font-family="Fraunces" font-size="26" fill="${INK}" text-anchor="middle">${op==="+"?"+":"−"}</text>`;
     svg.setAttribute("aria-label",`Left square shows ${a}${op==="+"?` shaded from the top and ${b} shaded from the bottom`:""}. The right square shows the result, ${res}.`);
     out.innerHTML=`${a.toFixed(2)} ${op==="+"?"+":"−"} ${b.toFixed(2)} = <b>${res}</b>.<br>
-      Hundredths were added to hundredths, tenths to tenths. That is all "line up the decimal point" means.<br>
+      Hundredths were ${op==="+"?"added to":"taken from"} hundredths, tenths ${op==="+"?"to":"from"} tenths. That is all "line up the decimal point" means.<br>
       <span style="color:${MUT}">${res<0?"A negative result — the picture runs out of square. Unit 10 handles that.":op==="+"&&a+b>1?"The result passed one whole, so cells traded up into a full square — the same trade as the place-value discs in Unit 1.":"Both numbers stayed inside one whole."}</span>`;
   }
   $m.addEventListener("change",()=>{vis();draw();});
@@ -640,17 +674,17 @@ function rateLine(host){
         <option value="cmp">comparing two rates</option>
       </select>
       <label for="rla">for every</label>
-      <input id="rla" type="number" value="3" min="1" max="60" aria-label="first quantity">
+      <input id="rla" type="number" value="3" min="1" step="any" aria-label="first quantity">
       <input id="rlua" type="text" value="kg" size="6" aria-label="first unit" style="min-width:70px">
       <label for="rlb">you get</label>
-      <input id="rlb" type="number" value="12" min="1" max="999" aria-label="second quantity">
+      <input id="rlb" type="number" value="12" min="1" step="any" aria-label="second quantity">
       <input id="rlub" type="text" value="$" size="6" aria-label="second unit" style="min-width:70px">
     </div>
     <div class="ctl" id="rl2" hidden>
       <label for="rlc">compare with: for every</label>
-      <input id="rlc" type="number" value="5" min="1" max="60" aria-label="third quantity">
+      <input id="rlc" type="number" value="5" min="1" step="any" aria-label="third quantity">
       <label for="rld">you get</label>
-      <input id="rld" type="number" value="18" min="1" max="999" aria-label="fourth quantity">
+      <input id="rld" type="number" value="18" min="1" step="any" aria-label="fourth quantity">
     </div>
     <div class="ctl picker" id="rlp"></div>
     <div class="stage-area"><svg class="bm" viewBox="0 0 700 200" role="img"></svg></div>
@@ -742,7 +776,8 @@ function rateLine(host){
     }
 
     /* equivalent ratios */
-    const g=gcd(a,b), n=5;
+    /* work in thousandths so 2.5 : 4 simplifies as surely as 25 : 40 */
+    const g=gcd(Math.round(a*1000),Math.round(b*1000))/1000, n=5;
     const ks=Array.from({length:n},(_,i)=>i);
     svg.setAttribute("viewBox","0 0 700 170");
     let s=scale(56,ub,ks.map(k=>k*b),ub,T,false);
@@ -755,7 +790,7 @@ function rateLine(host){
     svg.setAttribute("aria-label",`Two aligned scales showing equivalent ratios. The lower scale counts ${ua} in steps of ${fmt(a)}, the upper counts ${ub} in steps of ${fmt(b)}. Each pair down the line — ${fmt(a)} to ${fmt(b)}, ${fmt(2*a)} to ${fmt(2*b)}, ${fmt(3*a)} to ${fmt(3*b)} — is the same ratio.`);
     tab.innerHTML=table(ks.slice(1).map(k=>k*a),ks.slice(1).map(k=>k*b),ua,ub,1);
     out.innerHTML=`${fmt(a)} : ${fmt(b)} = ${fmt(2*a)} : ${fmt(2*b)} = ${fmt(3*a)} : ${fmt(3*b)} = ${fmt(4*a)} : ${fmt(4*b)}.<br>
-      Both scales were multiplied by the same number, so the pairing never changed. ${g>1?`In simplest form this ratio is <b>${fmt(a/g)} : ${fmt(b/g)}</b>.`:`This ratio is already in simplest form — ${fmt(a)} and ${fmt(b)} share no factor but 1.`}<br>
+      Both scales were multiplied by the same number, so the pairing never changed. ${g!==1?`In simplest form this ratio is <b>${fmt(a/g)} : ${fmt(b/g)}</b>.`:`This ratio is already in simplest form — ${fmt(a)} and ${fmt(b)} share no factor but 1.`}<br>
       <span style="color:${MUT}">Every row of the table sits on one straight walk down the line. That is what "equivalent" means here — same walk, further along.</span>`;
   }
   $m.addEventListener("change",draw);
@@ -772,6 +807,70 @@ return {decimalGrid,rateLine};
 })();
 
 const TOOLS=window.__EXTRA_TOOLS__||{};
+/* ---------- NUMBER CHECK, shared by every tool ----------
+   A tool must never quietly swap the number someone typed for a different one
+   and answer that instead. Each number box states its limits in min, max and
+   step; this reads them, says in plain words what the box can take, and holds
+   the tool still until the number fits. Limits live in the markup, so a new
+   tool gets the check for free. */
+let checkId=0;
+function numberProblem(i){
+  const min=i.min===""?null:+i.min,max=i.max===""?null:+i.max;
+  const step=i.step==="any"?0:(i.step===""?1:+i.step),raw=i.value.trim(),n=Number(raw);
+  let bad=raw===""||!isFinite(n)||(min!==null&&n<min)||(max!==null&&n>max);
+  if(!bad&&step){const k=n/step;bad=Math.abs(k-Math.round(k))>1e-6;}
+  if(!bad)return"";
+  const places=step&&step<1?(String(step).split(".")[1]||"").length:0;
+  const kind=step===1?"a whole number":places?`a number with no more than ${places} decimal place${places>1?"s":""}`:"a number";
+  const range=min!==null&&max!==null?` from ${cm(min)} to ${cm(max)}`:min!==null?` that is ${cm(min)} or more`:"";
+  const lab=i.id?i.closest(".tool").querySelector(`label[for="${i.id}"]`):null;
+  const name=i.getAttribute("aria-label")||(lab?lab.textContent.trim():"this box");
+  return `Check “${name}”: it needs ${kind}${range}. The picture has not changed yet.`;
+}
+function guardNumbers(box){
+  const nums=[...box.querySelectorAll('input[type="number"]')];if(!nums.length)return;
+  const shown=i=>{for(let e=i;e&&e!==box;e=e.parentElement)if(e.hidden||e.style.display==="none")return false;return true;};
+  const good=new Map(nums.map(i=>[i,i.value]));
+  const lines=new Map();
+  nums.forEach(i=>{
+    const row=i.closest(".ctl");
+    if(!lines.has(row)){const p=el("p","numcheck");p.id="numcheck"+(++checkId);p.setAttribute("role","status");row.after(p);lines.set(row,p);}
+  });
+  /* rows marked data-separate feed their own answer, so they are checked alone */
+  const inScope=t=>{const row=t.closest(".ctl[data-separate]");return nums.filter(i=>shown(i)&&(row?i.closest(".ctl")===row:true));};
+  const badOnes=t=>inScope(t).filter(numberProblem);
+  function report(quiet){
+    lines.forEach((p,row)=>{
+      const b=nums.find(i=>i.closest(".ctl")===row&&shown(i)&&numberProblem(i)&&i!==quiet);
+      const t=b?numberProblem(b):"";if(p.textContent!==t)p.textContent=t;
+    });
+    nums.forEach(i=>{
+      if(shown(i)&&numberProblem(i)&&i!==quiet){i.setAttribute("aria-invalid","true");i.setAttribute("aria-describedby",lines.get(i.closest(".ctl")).id);}
+      else{i.removeAttribute("aria-invalid");i.removeAttribute("aria-describedby");if(!numberProblem(i))good.set(i,i.value);}
+    });
+  }
+  const restore=()=>nums.forEach(i=>{if(numberProblem(i))i.value=good.get(i);});
+  const hold=e=>{e.stopImmediatePropagation();e.preventDefault();};
+  const onField=e=>{
+    if(e.target.tagName==="SELECT"){restore();return;}
+    /* an empty box mid-typing is not a mistake yet, so wait until they leave it */
+    if(badOnes(e.target).length){hold(e);report(e.type==="input"&&e.target.value===""?e.target:null);}
+  };
+  box.addEventListener("input",onField,true);
+  box.addEventListener("change",onField,true);
+  box.addEventListener("click",e=>{
+    const b=e.target.closest("button");if(!b)return;
+    if(b.closest(".picker")||b.dataset.op==="undo"||b.dataset.op==="reset"){restore();return;}
+    const bad=badOnes(b);
+    if(bad.length){hold(e);report();bad[0].focus();}
+  },true);
+  ["input","change","click"].forEach(t=>box.addEventListener(t,()=>report()));
+}
+function place(id,host){
+  const n=host.children.length;TOOLS[id](host);
+  [...host.children].slice(n).forEach(guardNumbers);
+}
+
 Object.assign(TOOLS,__PROMOTED__,{placeValue,rounding,shift,stepper,power,barModel,factors});
 const NAMES=Object.assign(window.__EXTRA_NAMES__||{},{placeValue:"Place-value builder",rounding:"Rounding line",shift:"Shift machine",stepper:"Expression stepper",power:"Power blocks",barModel:"Bar model builder",factors:"Factor lab",decimalGrid:"Decimal grid",rateLine:"Rate line"});
 
@@ -799,14 +898,14 @@ Object.assign(window.MathTools,{
         const b=el("button","btn",NAMES[id]);b.setAttribute("aria-pressed",i===0?"true":"false");
         b.addEventListener("click",()=>{
           [...p.children].forEach(c=>c.setAttribute("aria-pressed","false"));
-          b.setAttribute("aria-pressed","true");slot.innerHTML="";TOOLS[id](slot);
+          b.setAttribute("aria-pressed","true");slot.innerHTML="";place(id,slot);
         });
         p.appendChild(b);
       });
-      TOOLS[ids[0]](slot);
+      place(ids[0],slot);
       return;
     }
-    ids.forEach(id=>TOOLS[id](host));
+    ids.forEach(id=>place(id,host));
   }
 });
 })();
