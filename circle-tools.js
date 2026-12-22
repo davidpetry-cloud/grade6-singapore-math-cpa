@@ -21,6 +21,16 @@ const OBJECTS=[
  {k:"roll of tape",   d:9.8,  c:30.5}
 ];
 
+/* Drawn at the width the screen really gives (one unit = one pixel), so text
+   stays 13px on a phone. Same helpers as curriculum-core.js. */
+const room=(svg,max=700)=>Math.max(240,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
+const wide=(t,fs=13)=>String(t).length*fs*.6;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
+const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
+const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+const halo=t=>t.replace(/<text/g,`<text ${HALO}`);
+
 function circleUnroll(host){
   const box=el("div","tool");
   box.innerHTML=`<h3>Unrolling a circle<span class="mins">tool</span></h3>
@@ -47,7 +57,8 @@ function circleUnroll(host){
     const d=Math.max(0.1,+$("#cud").value||1);
     const c=Math.max(0.1,+$("#cuc").value||1);
     const ratio=c/d;
-    const X0=60, W=580;
+    const VW=room(svg), X0=14, W=VW-28, inside=(x,t)=>clamp(x,wide(t)/2+1,VW-wide(t)/2-1);
+    svg.setAttribute("viewBox",`0 0 ${VW} 266`);
     /* the line is scaled so 4 diameter-lengths span the full width */
     const per = W/4;
     const cLen = Math.min(W, per*ratio);
@@ -55,11 +66,10 @@ function circleUnroll(host){
 
     let s="";
     /* the circle, drawn to a fixed display size regardless of real diameter */
-    const R=52, cx=110, cy=68;
+    const R=48, cx=VW<440?VW/2:110, cy=50;
     s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${INK}" stroke-width="2.5"/>`;
     s+=`<line x1="${cx-R}" y1="${cy}" x2="${cx+R}" y2="${cy}" stroke="${A}" stroke-width="2.5"/>`;
-    s+=`<text x="${cx}" y="${cy-8}" font-family="Lexend" font-size="12" fill="${tx(A)}" text-anchor="middle">d = ${r2(d)}</text>`;
-    s+=`<text x="${cx}" y="${cy+R+20}" font-family="Lexend" font-size="12" fill="${MUT}" text-anchor="middle">circumference ${r2(c)}</text>`;
+    s+=para(cx,cy-8,[`d = ${r2(d)}`],tx(A))+para(cx,cy+R+18,[`circumference ${r2(c)}`],MUT);
 
     /* the measuring line, marked in diameter-lengths */
     const LY=190;
@@ -67,7 +77,7 @@ function circleUnroll(host){
     for(let i=0;i<=4;i++){
       const x=X0+i*per;
       s+=`<line x1="${x}" y1="${LY-9}" x2="${x}" y2="${LY+9}" stroke="${INK}" stroke-width="2"/>`;
-      s+=`<text x="${x}" y="${LY+26}" font-family="Lexend" font-size="12" fill="${MUT}" text-anchor="middle">${i}d</text>`;
+      s+=para(x,LY+26,[`${i}d`],MUT);
       if(i<4){
         s+=`<line x1="${x+3}" y1="${LY+13}" x2="${x+per-3}" y2="${LY+13}" stroke="${A}" stroke-width="1" opacity=".5"/>`;
       }
@@ -75,12 +85,13 @@ function circleUnroll(host){
     /* the unrolled circumference laid along it */
     s+=`<rect class="bmseg" x="${X0}" y="${LY-24}" width="${cLen}" height="14" rx="3" fill="${T}" opacity=".85"${noAnim?"":' style="transform-origin:left center"'}/>`;
     s+=`<line x1="${X0+cLen}" y1="${LY-30}" x2="${X0+cLen}" y2="${LY+9}" stroke="${ROSE}" stroke-width="2"/>`;
-    s+=`<text x="${X0+cLen}" y="${LY-38}" font-family="Lexend" font-size="13" fill="${tx(ROSE)}" text-anchor="middle">lands here</text>`;
+    s+=halo(para(inside(X0+cLen,"lands here"),LY-36,["lands here"],tx(ROSE)));
     /* the leftover past 3d, called out */
     if(ratio>3&&ratio<4){
       const x3=X0+3*per;
       s+=`<path d="M${x3} ${LY+44} L${x3} ${LY+52} L${X0+cLen} ${LY+52} L${X0+cLen} ${LY+44}" fill="none" stroke="${ROSE}" stroke-width="1.5"/>`;
-      s+=`<text x="${(x3+X0+cLen)/2}" y="${LY+68}" font-family="Lexend" font-size="12" fill="${tx(ROSE)}" text-anchor="middle">a bit more: ${r2(ratio-3)} of a diameter</text>`;
+      const more=`${r2(ratio-3)} of a diameter more`;
+      s+=para(inside((x3+X0+cLen)/2,more),LY+70,[more],tx(ROSE));
     }
     svg.innerHTML=s;
     svg.setAttribute("aria-label",
@@ -100,6 +111,7 @@ function circleUnroll(host){
       <span style="color:var(--teal-text)">${off<0.08?"Whatever circle you pick, this number keeps coming out the same. That is why it earned its own name.":"Check both measurements, then unroll it again."}</span>`;
   }
   $("#cugo").addEventListener("click",draw);
+  svg.addEventListener("fit",draw);
   box.querySelectorAll("input").forEach(i=>i.addEventListener("input",draw));
   $("#cup").addEventListener("click",e=>{
     const b=e.target.closest("button[data-i]");if(!b)return;
@@ -146,20 +158,19 @@ function circleWedges(host){
 
     let s="";
     /* left: the intact circle, cut into wedges */
-    const cx=120, cy=90;
+    const VW=room(svg), stack=VW<560, cx=stack?VW/2:80, cy=stack?66:90;
     for(let i=0;i<n;i++){
       const fill = i%2 ? T : A;
       s+=`<path d="${wedgePath(cx,cy,R,i*per,(i+1)*per)}" fill="${fill}" opacity=".8" stroke="#F2E9DA" stroke-width="1"/>`;
     }
-    s+=`<text x="${cx}" y="${cy+R+24}" font-family="Lexend" font-size="12" fill="${MUT}" text-anchor="middle">radius ${r2(r)}</text>`;
-    s+=`<text x="${cx}" y="${cy+R+42}" font-family="Lexend" font-size="12" fill="${MUT}" text-anchor="middle">${n} wedges</text>`;
+    s+=para(cx,cy+R+20,[`radius ${r2(r)}`,`${n} wedges`],MUT);
 
     /* right: the same wedges fanned into a near-parallelogram */
-    const BX=270, BY=150, halfW=190, wW=(halfW*2)/(n/2);
+    const BX=stack?34:210, BY=stack?254:90, BW=VW-BX-16, wW=BW/(n/2+.5);
     for(let i=0;i<n;i++){
       const up = i%2===0;
       const slot=Math.floor(i/2);
-      const x = BX + slot*wW + (up?0:wW/2);
+      const x = BX - wW/4 + slot*wW + (up?0:wW/2);
       const fill = up ? A : T;
       /* each wedge drawn as a thin triangle of height R, alternating direction */
       const y0 = up ? BY+R : BY-R;
@@ -167,11 +178,13 @@ function circleWedges(host){
       s+=`<path class="bmseg" d="M${x} ${y0} L${x+wW} ${y0} L${x+wW/2} ${apex} Z" fill="${fill}" opacity=".8" stroke="#F2E9DA" stroke-width="1"/>`;
     }
     /* the bounding shape it is approaching */
-    s+=`<rect x="${BX}" y="${BY-R}" width="${halfW*2}" height="${R*2}" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/>`;
+    s+=`<rect x="${BX}" y="${BY-R}" width="${BW-wW/2}" height="${R*2}" fill="none" stroke="${INK}" stroke-width="2" stroke-dasharray="6 4"/>`;
     s+=`<line x1="${BX-14}" y1="${BY-R}" x2="${BX-14}" y2="${BY+R}" stroke="${P}" stroke-width="2"/>`;
-    s+=`<text x="${BX-22}" y="${BY}" font-family="Lexend" font-size="12" fill="${tx(P)}" text-anchor="middle" transform="rotate(-90 ${BX-22} ${BY})">height = r</text>`;
-    s+=`<line x1="${BX}" y1="${BY+R+22}" x2="${BX+halfW*2}" y2="${BY+R+22}" stroke="${P}" stroke-width="2"/>`;
-    s+=`<text x="${BX+halfW}" y="${BY+R+40}" font-family="Lexend" font-size="12" fill="${tx(P)}" text-anchor="middle">base = half the circumference = πr</text>`;
+    s+=`<text x="${BX-20}" y="${BY}" font-family="Lexend" font-size="13" fill="${tx(P)}" text-anchor="middle" transform="rotate(-90 ${BX-20} ${BY})">height = r</text>`;
+    s+=`<line x1="${BX}" y1="${BY+R+22}" x2="${BX+BW-wW/2}" y2="${BY+R+22}" stroke="${P}" stroke-width="2"/>`;
+    const base=fold("base = half the circumference = πr",BW);
+    s+=para(BX+(BW-wW/2)/2,BY+R+42,base,tx(P));
+    svg.setAttribute("viewBox",`0 0 ${VW} ${BY+R+50+(base.length-1)*18}`);
     svg.innerHTML=s;
 
     const area=Math.PI*r*r;
@@ -188,6 +201,7 @@ function circleWedges(host){
           ? "Nearly there. Each extra cut makes the wedge points narrower and the edges straighter."
           : "At this many wedges the difference from a true rectangle is too small to draw. That is the argument: it never quite becomes a rectangle, but it gets as close as you like."}</span>`;
   }
+  svg.addEventListener("fit",draw);
   box.querySelectorAll("input").forEach(i=>i.addEventListener("input",draw));
   draw();
 }

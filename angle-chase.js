@@ -7,6 +7,19 @@ const rm=()=>(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: r
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
 
+/* Drawn at the width the screen really gives (one unit = one pixel), so text
+   stays 13px on a phone. Same helpers as curriculum-core.js. */
+const room=(svg,max=700)=>Math.max(240,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
+const wide=(t,fs=13)=>String(t).length*fs*.6;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
+const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
+const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+const halo=t=>t.replace(/<text/g,`<text ${HALO}`);
+/* put an angle's name inside its corner: from the corner towards the middle */
+const corner=(pts,i,by,t,c)=>{const mx=pts.reduce((s,p)=>s+p[0],0)/pts.length,my=pts.reduce((s,p)=>s+p[1],0)/pts.length,[x,y]=pts[i],d=Math.hypot(mx-x,my-y);
+  return halo(para(x+(mx-x)/d*by,y+(my-y)/d*by+5,[t],tx(c),"middle",16));};
+
 /* Each scenario: an SVG-drawing function(known, unknown) and a chain of
    {rule, work, result} steps that lead from 'known' to 'unknown'. Angles are
    always whole numbers so the arithmetic is checkable at a glance. */
@@ -17,13 +30,16 @@ const SCENARIOS={
   build(k){ const b=180-k; return {vals:[k,b], steps:[
     {rule:"Angles on a straight line sum to 180°.", work:`180 − ${k}`, result:b}
   ]};},
-  draw(k,b){
-    return `<line x1="60" y1="150" x2="640" y2="150" stroke="${INK}" stroke-width="2"/>
-      <line x1="340" y1="150" x2="470" y2="40" stroke="${INK}" stroke-width="2"/>
-      <path d="M310 150 A30 30 0 0 1 ${340+30*Math.cos(Math.PI*(1-k/180))} ${150-30*Math.sin(Math.PI*(1-k/180))}" fill="none" stroke="${T}" stroke-width="2"/>
-      <text x="290" y="135" font-family="Lexend" font-size="16" fill="${tx(T)}">${k}°</text>
-      <path d="M${340+30*Math.cos(Math.PI*(1-k/180))} ${150-30*Math.sin(Math.PI*(1-k/180))} A30 30 0 0 1 370 150" fill="none" stroke="${b!=null?T:A}" stroke-width="2"/>
-      <text x="385" y="135" font-family="Lexend" font-size="16" fill="${tx(b!=null?T:A)}">${b!=null?b+"°":"?"}</text>`;
+  h:176,
+  draw(VW,k,b){
+    /* drawn to scale: the arm swings to the angle that was typed */
+    const rad=a=>Math.PI*a/180,cx=VW/2,cy=150,at=(d,r)=>[cx-r*Math.cos(rad(d)),cy-r*Math.sin(rad(d))];
+    const [ex,ey]=at(k,128),[p,q]=at(k,32),[ax,ay]=at(k/2,62),[bx,by]=at(k+(180-k)/2,62);
+    return `<line x1="4" y1="${cy}" x2="${VW-4}" y2="${cy}" stroke="${INK}" stroke-width="2"/>
+      <line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="${INK}" stroke-width="2"/>
+      <path d="M${cx-32} ${cy} A32 32 0 0 1 ${p} ${q}" fill="none" stroke="${T}" stroke-width="2.5"/>
+      <path d="M${p} ${q} A32 32 0 0 1 ${cx+32} ${cy}" fill="none" stroke="${b!=null?T:"#96630E"}" stroke-width="2.5"/>`+
+      halo(para(ax,ay+5,[k+"°"],tx(T),"middle",16)+para(bx,by+5,[b!=null?b+"°":"?"],tx(b!=null?T:A),"middle",16));
   }
  },
  point:{
@@ -35,8 +51,9 @@ const SCENARIOS={
     {rule:"Vertically opposite angles are equal.", work:`the angle opposite ${adj}° is also`, result:adj2}
   ]};},
   /* two crossing lines through the centre; four sectors k, adj, opp(=k), adj2(=adj) going round */
-  draw(k,opp,adj,adj2){
-    const rad=a=>Math.PI*a/180, cx=350,cy=150,r1=110,r2=45;
+  h:240,
+  draw(VW,k,opp,adj,adj2){
+    const rad=a=>Math.PI*a/180, cx=VW/2,cy=120,r1=112,r2=62;
     const P=a=>[cx+r1*Math.cos(rad(a)), cy-r1*Math.sin(rad(a))];
     const L=(a,rr)=>[cx+rr*Math.cos(rad(a)), cy-rr*Math.sin(rad(a))];
     const a0=25,a1=a0+k,a2=a1+(180-k),a3=a2+k; // a3+ (180-k) back to a0+360
@@ -47,7 +64,7 @@ const SCENARIOS={
     const labels=[[k,T,(a0+a1)/2],[adj!=null?adj:null,adj!=null?T:A,(a1+a2)/2],[opp!=null?opp:null,opp!=null?T:A,(a2+a3)/2],[adj2!=null?adj2:null,adj2!=null?T:A,(a3+a0+360)/2%360]];
     labels.forEach(([v,c,ang])=>{
       const [lx,ly]=L(ang,r2);
-      s+=`<text x="${lx}" y="${ly}" font-family="Lexend" font-size="15" fill="${tx(c)}" text-anchor="middle">${v!=null?v+"°":"?"}</text>`;
+      s+=halo(para(lx,ly+5,[v!=null?v+"°":"?"],tx(c),"middle",16));
     });
     return s;
   }
@@ -58,11 +75,12 @@ const SCENARIOS={
   build(a,b){ const c=180-a-b; return {vals:[a,b,c], steps:[
     {rule:"The angles in a triangle sum to 180°.", work:`180 − ${a} − ${b}`, result:c}
   ]};},
-  draw(a,b,c){
-    return `<polygon points="120,190 560,190 380,40" fill="none" stroke="${INK}" stroke-width="2"/>
-      <text x="155" y="175" font-family="Lexend" font-size="15" fill="${tx(T)}">${a}°</text>
-      <text x="500" y="175" font-family="Lexend" font-size="15" fill="${tx(T)}">${b}°</text>
-      <text x="370" y="65" font-family="Lexend" font-size="15" fill="${tx(c!=null?T:A)}">${c!=null?c+"°":"?"}</text>`;
+  h:226,
+  draw(VW,a,b,c){
+    const pts=[[VW*.06,190],[VW*.94,190],[VW*.6,14]];
+    return `<polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${INK}" stroke-width="2"/>`+
+      corner(pts,0,58,a+"°",T)+corner(pts,1,58,b+"°",T)+corner(pts,2,44,c!=null?c+"°":"?",c!=null?T:A)+
+      para(VW/2,216,["a sketch, not to scale"],MUT);
   }
  },
  quad:{
@@ -71,13 +89,13 @@ const SCENARIOS={
   build(a,b,c){ const d=360-a-b-c; return {vals:[a,b,c,d], steps:[
     {rule:"A diagonal splits the quadrilateral into two triangles (180° + 180° = 360°), so the four angles sum to 360°.", work:`360 − ${a} − ${b} − ${c}`, result:d}
   ]};},
-  draw(a,b,c,d){
-    return `<polygon points="120,190 520,150 460,40 160,60" fill="none" stroke="${INK}" stroke-width="2"/>
-      <line x1="120" y1="190" x2="460" y2="40" stroke="${MUT}" stroke-width="1" stroke-dasharray="4 4"/>
-      <text x="145" y="175" font-family="Lexend" font-size="14" fill="${tx(T)}">${a}°</text>
-      <text x="475" y="140" font-family="Lexend" font-size="14" fill="${tx(T)}">${b}°</text>
-      <text x="430" y="55" font-family="Lexend" font-size="14" fill="${tx(T)}">${c}°</text>
-      <text x="175" y="70" font-family="Lexend" font-size="14" fill="${tx(d!=null?T:A)}">${d!=null?d+"°":"?"}</text>`;
+  h:226,
+  draw(VW,a,b,c,d){
+    const pts=[[VW*.06,190],[VW*.94,164],[VW*.8,14],[VW*.18,34]];
+    return `<polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="none" stroke="${INK}" stroke-width="2"/>
+      <line x1="${pts[0][0]}" y1="${pts[0][1]}" x2="${pts[2][0]}" y2="${pts[2][1]}" stroke="${MUT}" stroke-width="1.5" stroke-dasharray="4 4"/>`+
+      corner(pts,0,46,a+"°",T)+corner(pts,1,46,b+"°",T)+corner(pts,2,40,c+"°",T)+corner(pts,3,38,d!=null?d+"°":"?",d!=null?T:A)+
+      para(VW/2,216,["a sketch, not to scale"],MUT);
   }
  }
 };
@@ -146,8 +164,15 @@ function angleChase(host){
       ? `A diagram for ${label}. Known angles: ${known}. Found so far: ${found}. One angle still marked with a question mark.`
       : `A diagram for ${label}. Known angles: ${known}. All angles now found: ${found}. Every angle is labelled with its value.`;
   }
+  /* the known angles, plus every one found so far */
+  function picture(found){
+    if(!scen||!chain.length)return;
+    const VW=room(svg),known=$m.value==="quad"?3:($m.value==="triangle"?2:1);
+    svg.setAttribute("viewBox",`0 0 ${VW} ${scen.h}`);
+    svg.innerHTML=scen.draw(VW,...vals.slice(0,known+found));
+  }
   function drawKnownOnly(){
-    svg.innerHTML = scen.draw(...vals.slice(0, $m.value==="quad"?3:($m.value==="triangle"?2:1)));
+    picture(0);
     svg.setAttribute("aria-label", ariaFor(0));
   }
 
@@ -168,15 +193,14 @@ function angleChase(host){
   function step(){
     if(!chain.length||shown>=chain.length)return;
     shown++;
-    /* redraw with all angles found so far revealed */
-    const shownVals = vals.slice(0, ($m.value==="quad"?3:($m.value==="triangle"?2:1)) + shown);
-    svg.innerHTML = scen.draw(...shownVals);
+    picture(shown);
     svg.setAttribute("aria-label", ariaFor(shown));
     renderSteps();
   }
 
   $m.addEventListener("change",()=>{vis();setup();});
   $("#acgo").addEventListener("click",setup);
+  svg.addEventListener("fit",()=>picture(shown));
   $("#acstep").addEventListener("click",step);
   $("#acreset").addEventListener("click",setup);
   vis();setup();
