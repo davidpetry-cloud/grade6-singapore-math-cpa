@@ -92,7 +92,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 ## Test before shipping a new unit
 
-`npm install jsdom` once, then:
+`npm ci` once, then:
 
 ```
 node test-unit.js unit-03-ratio-and-rate.html
