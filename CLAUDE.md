@@ -17,6 +17,7 @@ curriculum.css               all styling: tokens, layout, tool styles
 curriculum-core.js           lesson renderer + 7 shared manipulatives
 unit-template.html           start here for a new unit
 test-unit.js                 jsdom harness, parameterised by filename
+number-tricks.html           extra page: 13 number tricks with reasons (number-tricks.js draws it; pictures use theme variables, so dark mode is real)
 MANIFEST.md                  checksums + unit status snapshot
 unit-01-…html, unit-02-…html
 shared-world.svg             footer mark, animated (hub only); holds still with reduce motion

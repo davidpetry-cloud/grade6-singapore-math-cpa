@@ -67,6 +67,14 @@ into `curriculum-core.js` (as `decimalGrid` and `rateLine` were) rather than cop
 | `distBuilder` | unit 09, `dist-builder.js` | One dataset in three linked views: dot plot, histogram and summary measures; change the bin width, drag an outlier and watch the mean move while the median holds |
 | `coordPlane` | unit 10, `coord-plane.js` | Plot points and read their quadrant, reflect across an axis, and build a polygon to find its perimeter and area |
 
+## Number tricks page
+
+`number-tricks.html` is an extra beside the ten units, linked from the hub: five
+ways to multiply fast by using tens, and eight surprising number facts. Each one
+goes build it, draw it, write it, then why it works. To add a trick, add an entry
+to `TRICKS` in `number-tricks.js`. `number-tricks.test.js` works out every answer
+again by separate arithmetic.
+
 ## Look and feel
 
 The look follows David's "Budapest" direction (2026-10-16): hand-made, textured,

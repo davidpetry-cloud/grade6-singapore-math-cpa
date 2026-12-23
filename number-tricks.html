@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Tricks, and Why They Work | Grade 6 CPA</title>
+<meta name="description" content="Fast multiplication the Singapore way, the 11 trick, and surprising number facts, each with a picture and the reason it works.">
+<link rel="stylesheet" href="curriculum.css">
+<script src="theme-toggle.js"></script>
+<style>
+/* Only what this page adds; everything else comes from curriculum.css */
+.skip{position:absolute;left:16px;top:-80px;z-index:5;background:var(--card);color:var(--ink);padding:12px 18px;border-radius:var(--petal-sm);font-weight:600}
+.skip:focus{top:12px}
+.trick{max-width:860px;margin:0 auto}
+.trick h2:focus{outline:none}
+.daynav .group{align-self:center;flex:none;font-size:.8rem;font-weight:600;color:#fff;padding:0 10px 0 14px;max-width:104px;line-height:1.25}
+.daynav button{min-height:52px;justify-content:center;font-size:.86rem}
+/* wide screens show every trick at once, one row for each family */
+.daynav{scrollbar-width:thin;scrollbar-color:oklch(1 0 0 / .35) transparent}
+.daynav .turn{display:none}
+@media(min-width:1000px){.daynav{flex-wrap:wrap;overflow:visible}.daynav button{flex:0 1 auto;min-width:0;padding:10px 14px}
+  .daynav .turn{display:block;flex:0 0 100%;height:0}}
+.pair{display:inline-flex;align-items:center;gap:9px}
+.pic svg{width:100%;height:auto;display:block}
+.pic{padding:6px 0 2px}
+.work{list-style:none;margin:14px 0 0;padding:0;font-size:1.1rem;line-height:1.9;color:var(--ink-2)}
+.work b{color:var(--teal-text);font-weight:600}
+.work .small{font-size:.95rem;color:var(--muted)}
+.trick details{margin-top:6px}
+.trick summary{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:8px 18px;cursor:pointer;list-style:none;
+  font-weight:600;font-size:.95rem;color:var(--ink-2);background:var(--paper);border:1px solid var(--ink-3);border-radius:var(--petal-sm)}
+.trick summary::-webkit-details-marker{display:none}
+.trick summary::before{content:"+";font-weight:700;color:var(--amber-dk)}
+.trick details[open] summary::before{content:"−"}
+.trick summary:hover{border-color:var(--teal)}
+.trick details p{margin:14px 0 0}
+.trick .know{border-left:6px double var(--amber);padding:2px 0 2px 16px;margin:18px 0 0;color:var(--ink-2)}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr));gap:12px;margin:12px 0 0;padding:0;list-style:none}
+.pick a{display:block;height:100%;padding:14px 18px;color:var(--ink);text-decoration:none;background:var(--paper);border:1px solid var(--line);
+  border-left:6px double var(--teal);border-radius:var(--petal-sm);line-height:1.4}
+.pick.b a{border-left-color:var(--peri)}
+.pick a:hover{border-color:var(--ink-3)}
+.pick b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:600}
+.pick span{font-size:.92rem;color:var(--muted)}
+@media(max-width:480px){.trick .block{padding:20px 16px}}
+@media print{.skip,.trick .ctl{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to the trick</a>
+<header class="top">
+  <div class="wrap">
+    <div class="hdr-row">
+      <a class="back" href="singapore-math-6-hub.html">&larr; Curriculum overview</a>
+      <button type="button" class="theme-toggle" data-theme-toggle>🌙 Dark</button>
+    </div>
+    <h1>Number Tricks, and Why They Work</h1>
+    <p class="sub">Multiply fast by using tens. Then meet some numbers that behave in ways nobody expects. Every trick here has a reason you can see.</p>
+  </div>
+  <div class="wrap"><nav class="daynav" id="daynav" aria-label="Tricks"></nav></div>
+</header>
+<main class="wrap">
+  <div id="content" class="trick" tabindex="-1"></div>
+  <div class="pager trick">
+    <button id="prev" type="button">&larr; Previous</button>
+    <button id="next" type="button">Next &rarr;</button>
+  </div>
+</main>
+<noscript><p class="wrap">This page needs JavaScript to draw its pictures.</p></noscript>
+<script src="number-tricks.js"></script>
+<footer style="text-align:center;padding:20px 26px 34px;font-family:var(--mono);font-size:.76rem;color:var(--muted)">
+  <div class="kind"><img src="shared-world-still.svg" width="132" height="88" alt="Two people face to face, drawn exactly alike, with the world between them inside a ring of stars, and the Moon carrying a small olive branch."><p><b>We're wired to look out for each other.</b><br><i>Human by nature, kind by choice.</i></p></div>
+  Curriculum Designer &amp; Developer: David Petry, developed in collaboration with Claude (Anthropic), Sept. 2026
+</footer>
+</body>
+</html>
