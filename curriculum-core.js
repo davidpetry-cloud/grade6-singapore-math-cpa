@@ -25,7 +25,7 @@ const cm=n=>n.toLocaleString("en-US");
    screen pixel, so 13px text is 13px on a phone as well as a projector.
    room = that width, wide = roughly how wide some text runs, fold = text cut
    into lines that fit, para = those lines as SVG. */
-const room=(svg,max=700)=>Math.max(240,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
+const room=(svg,max=700)=>Math.max(200,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
 const wide=(t,fs=13)=>String(t).length*fs*.6;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
@@ -903,8 +903,10 @@ function guardNumbers(box){
   },true);
   ["input","change","click"].forEach(t=>box.addEventListener(t,()=>report()));
 }
+/* "integerLine:moves" opens a tool in the mode that day teaches */
+const base=id=>id.split(":")[0];
 function place(id,host){
-  const n=host.children.length;TOOLS[id](host);
+  const n=host.children.length,[name,mode]=id.split(":");TOOLS[name](host,mode);
   [...host.children].slice(n).forEach(box=>{guardNumbers(box);keepFit(box);});
 }
 /* turning a phone or zooming changes the room a drawing has: ask it to redraw */
@@ -927,7 +929,7 @@ Object.assign(window.MathTools,{
     if(ids==="all"){
       const map=(window.UNIT&&window.UNIT.tools)||{};
       const seen=[];
-      Object.keys(map).forEach(d=>{const v=map[d];if(Array.isArray(v))v.forEach(id=>{if(TOOLS[id]&&seen.indexOf(id)<0)seen.push(id);});});
+      Object.keys(map).forEach(d=>{const v=map[d];if(Array.isArray(v))v.map(base).forEach(id=>{if(TOOLS[id]&&seen.indexOf(id)<0)seen.push(id);});});
       ids=seen.length?seen:Object.keys(TOOLS);
     }else ids=ids||[];
     if(!ids.length)return;
@@ -939,7 +941,7 @@ Object.assign(window.MathTools,{
       host.appendChild(pick);
       const p=pick.querySelector(".picker"),slot=pick.querySelector(".slot");
       ids.forEach((id,i)=>{
-        const b=el("button","btn",NAMES[id]);b.setAttribute("aria-pressed",i===0?"true":"false");
+        const b=el("button","btn",NAMES[base(id)]);b.setAttribute("aria-pressed",i===0?"true":"false");
         b.addEventListener("click",()=>{
           [...p.children].forEach(c=>c.setAttribute("aria-pressed","false"));
           b.setAttribute("aria-pressed","true");slot.innerHTML="";place(id,slot);

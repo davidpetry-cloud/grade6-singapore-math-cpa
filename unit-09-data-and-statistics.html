@@ -52,6 +52,16 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", ROSE="#AA4429", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
 const r2=x=>Math.round(x*100)/100;
 
+/* Drawn at the width the screen really gives (one unit = one pixel), so text
+   stays 13px on a phone. Same helpers as curriculum-core.js. */
+const room=(svg,max=700)=>Math.max(200,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
+const wide=(t,fs=13)=>String(t).length*fs*.6;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
+const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
+const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+const halo=t=>t.replace(/<text/g,`<text ${HALO}`);
+
 const PRESETS=[
  {k:"even spread",   d:[2,3,3,4,4,4,5,5,5,5,6,6,6,7,7,8]},
  {k:"one outlier",   d:[3,3,4,4,4,5,5,5,5,6,6,6,7,7,20]},
@@ -78,16 +88,23 @@ function distBuilder(host){
   const box=el("div","tool");
   box.innerHTML=`<h3>Building a distribution<span class="mins">tool</span></h3>
     <p class="sense">sight · spread and shape</p>
-    <p class="how">Click the line to add a value; click a dot to take it away. The dot plot, the histogram and the summary measures all describe the same data — change it once and watch all three move.</p>
+    <p class="how">Tap the line to add a value and tap a dot to take it away, or type a value and use the buttons. The dot plot, the histogram and the summary measures all describe the same data — change it once and watch all three move.</p>
     <div class="ctl picker" id="dbp"></div>
     <div class="ctl">
       <label for="dbbin">bin width</label>
       <input id="dbbin" type="range" min="1" max="10" value="2" aria-label="histogram bin width" style="width:150px">
       <span id="dbbv" style="font-family:var(--mono);font-size:.9rem;color:var(--ink-2)">2</span>
-      <button class="btn sm" id="dbclear">Clear</button>
+      <button class="btn sm" data-op="undo" id="dbundo">Undo</button>
+      <button class="btn sm" data-op="reset" id="dbclear">Clear</button>
       <span id="dbn" style="font-family:var(--mono);font-size:.85rem;color:var(--muted)">0 values</span>
     </div>
-    <div class="stage-area"><svg viewBox="0 0 700 380" role="img" style="width:100%;height:auto"></svg></div>
+    <div class="ctl" data-separate>
+      <label for="dbv">value</label><input id="dbv" type="number" min="0" max="999" step="1" value="5" style="width:88px">
+      <button class="btn go" id="dbadd">Add</button>
+      <button class="btn" id="dbtake">Take away</button>
+    </div>
+    <p id="dbmsg" role="status" style="margin:0 0 10px;min-height:1.6em;font-size:.95rem;color:var(--ink-2)"></p>
+    <div class="stage-area"><svg viewBox="0 0 700 400" role="img" style="width:100%;height:auto"></svg></div>
     <div class="out" id="dbout"></div>
     <p class="note">Load "one outlier", then drag the bin width slider. The same fifteen numbers can look like one clump or like two, depending only on how you chose to group them — which is why the bin width is a decision, not a setting.</p>`;
   host.appendChild(box);
@@ -103,42 +120,44 @@ function distBuilder(host){
     lo=Math.max(0,Math.floor(mn-pad)); hi=Math.ceil(mx+pad);
     if(hi-lo<5)hi=lo+5;
   }
-  const X0=56, W=600;
+  const X0=22;
+  let VW=700, W=656, DY=150, TOP=40;
   const px=v=>X0+((v-lo)/(hi-lo))*W;
-  const nearestVal=x=>Math.round(lo+((x-X0)/W)*(hi-lo));
+  const nearestVal=x=>clamp(Math.round(lo+((x-X0)/W)*(hi-lo)),lo,hi);
+  const name=(x,y,t,col)=>halo(para(clamp(x,wide(t)/2+1,VW-wide(t)/2-1),y,[t],col));
 
   function draw(){
     const st=stats(data), bin=+$("#dbbin").value;
     $("#dbbv").textContent=bin;
     $("#dbn").textContent=`${data.length} value${data.length===1?"":"s"}`;
     rescale();
+    VW=room(svg);W=VW-2*X0;
     let s="";
 
     /* ---- dot plot ---- */
-    const DY=150;
-    s+=`<text x="${X0}" y="26" font-family="Lexend" font-size="12" fill="${MUT}">dot plot — one dot per value</text>`;
-    s+=`<line x1="${X0}" y1="${DY}" x2="${X0+W}" y2="${DY}" stroke="${INK}" stroke-width="1.5"/>`;
-    const step=Math.max(1,Math.ceil((hi-lo)/12));
-    for(let v=lo;v<=hi;v+=step){
-      s+=`<line x1="${px(v)}" y1="${DY-5}" x2="${px(v)}" y2="${DY+5}" stroke="${MUT}" stroke-width="1"/>`;
-      s+=`<text x="${px(v)}" y="${DY+20}" font-family="Lexend" font-size="11" fill="${MUT}" text-anchor="middle">${v}</text>`;
+    const cap1=fold("dot plot: one dot for each value",VW);
+    TOP=cap1.length*18+4;DY=TOP+132;
+    s+=para(1,15,cap1,MUT,"start");
+    s+=`<line x1="${X0-8}" y1="${DY}" x2="${X0+W+8}" y2="${DY}" stroke="${INK}" stroke-width="1.5"/>`;
+    const need=wide(hi)+10, step=[1,2,5,10,20,25,50,100,200,250,500].find(t=>W*t/(hi-lo)>=need)||hi-lo;
+    for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step){
+      s+=`<line x1="${px(v)}" y1="${DY-5}" x2="${px(v)}" y2="${DY+5}" stroke="${MUT}" stroke-width="1"/>`+para(px(v),DY+21,[v],MUT);
     }
     const stack=new Map();
+    const tallest=Math.max(1,...data.map(v=>data.filter(x=>x===v).length)), rise=Math.min(13,100/tallest);
     [...data].sort((a,b)=>a-b).forEach(v=>{
       const k=stack.get(v)||0; stack.set(v,k+1);
-      s+=`<circle class="dbdot" data-v="${v}" cx="${px(v)}" cy="${DY-10-k*13}" r="5.5" fill="${T}" stroke="#F2E9DA" stroke-width="1" style="cursor:pointer"/>`;
+      s+=`<circle class="dbdot" data-v="${v}" cx="${px(v)}" cy="${DY-10-k*rise}" r="5.5" fill="${T}" stroke="#F2E9DA" stroke-width="1" style="cursor:pointer"/>`;
     });
     /* mean as a balance point, median as a line */
     if(st){
-      s+=`<polygon points="${px(st.mean)},${DY+8} ${px(st.mean)-7},${DY+22} ${px(st.mean)+7},${DY+22}" fill="${A}"/>`;
-      s+=`<text x="${px(st.mean)}" y="${DY+36}" font-family="Lexend" font-size="11" fill="#7E520E" text-anchor="middle">mean</text>`;
-      s+=`<line x1="${px(st.median)}" y1="${DY-95}" x2="${px(st.median)}" y2="${DY-6}" stroke="${P}" stroke-width="2" stroke-dasharray="4 3"/>`;
-      s+=`<text x="${px(st.median)}" y="${DY-100}" stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke" font-family="Lexend" font-size="11" fill="${tx(P)}" text-anchor="middle">median</text>`;
+      s+=`<polygon points="${px(st.mean)},${DY+27} ${px(st.mean)-7},${DY+40} ${px(st.mean)+7},${DY+40}" fill="${A}" stroke="#96630E"/>`+name(px(st.mean),DY+55,"mean","#7E520E");
+      s+=`<line x1="${px(st.median)}" y1="${DY-108}" x2="${px(st.median)}" y2="${DY-6}" stroke="${P}" stroke-width="2" stroke-dasharray="4 3"/>`+name(px(st.median),DY-114,"median",tx(P));
     }
 
     /* ---- histogram ---- */
-    const HY=340, HH=110;
-    s+=`<text x="${X0}" y="${HY-HH-16}" font-family="Lexend" font-size="12" fill="${MUT}">histogram — values grouped into bins of ${bin}</text>`;
+    const cap2=fold(`histogram: bins ${bin} wide, each starting at the number under its left edge`,VW), HT=DY+86, HH=96, HY=HT+cap2.length*18+HH+8;
+    s+=para(1,HT,cap2,MUT,"start");
     if(st){
       const start=Math.floor(lo/bin)*bin;
       const bins=[];
@@ -147,19 +166,21 @@ function distBuilder(host){
       }
       const maxC=Math.max(1,...bins.map(b=>b.c));
       const bw=W/bins.length;
+      const each=Math.max(1,Math.ceil((wide(hi)+8)/bw)), gap=bw>6?1:0;
       bins.forEach((b,i)=>{
         const h=(b.c/maxC)*HH;
-        s+=`<rect class="bmseg" x="${X0+i*bw+1}" y="${HY-h}" width="${bw-2}" height="${h}" fill="${P}" opacity=".85"/>`;
-        if(b.c)s+=`<text x="${X0+i*bw+bw/2}" y="${HY-h-5}" font-family="Lexend" font-size="10" fill="${INK}" text-anchor="middle">${b.c}</text>`;
-        if(bins.length<=14)s+=`<text x="${X0+i*bw+bw/2}" y="${HY+15}" font-family="Lexend" font-size="9" fill="${MUT}" text-anchor="middle">${b.from}</text>`;
+        s+=`<rect class="bmseg" x="${X0+i*bw+gap}" y="${HY-h}" width="${bw-2*gap}" height="${h}" fill="${P}" opacity=".85"/>`;
+        if(b.c&&bw>wide(b.c)+1)s+=para(X0+i*bw+bw/2,HY-h-5,[b.c],INK);
+        if(i%each===0)s+=`<line x1="${X0+i*bw}" y1="${HY}" x2="${X0+i*bw}" y2="${HY+5}" stroke="${MUT}" stroke-width="1"/>`+para(X0+i*bw,HY+20,[b.from],MUT);
       });
       s+=`<line x1="${X0}" y1="${HY}" x2="${X0+W}" y2="${HY}" stroke="${INK}" stroke-width="1.5"/>`;
     }
+    svg.setAttribute("viewBox",`0 0 ${VW} ${HY+28}`);
     svg.innerHTML=s;
 
     if(!st){
-      svg.setAttribute("aria-label","An empty number line, ready for data values to be added by clicking.");
-      out.innerHTML=`<span style="color:${MUT}">Click the line to add values, or load one of the sets above.</span>`;
+      svg.setAttribute("aria-label","An empty number line, ready for data values to be added.");
+      out.innerHTML=`<span style="color:${MUT}">Tap the line or type a value to begin, or load one of the sets above.</span>`;
       return;
     }
     /* Scale the skew test against average distance from the mean, not the
@@ -182,19 +203,35 @@ function distBuilder(host){
         : `Mean and median are close, so no single value is dragging the average around.`}</span>`;
   }
 
+  const say=t=>{const m=$("#dbmsg");if(m.textContent!==t)m.textContent=t;};
+  let past=[];
+  const keep=()=>{past.push([...data]);if(past.length>80)past.shift();};
+  function add(v){
+    if(data.length>=60){say("The plot holds 60 values. Take one away first, or press Clear.");return;}
+    keep();data.push(v);say(`${v} added.`);draw();
+  }
+  function take(v){
+    const i=data.indexOf(v);
+    if(i<0){say(`There is no ${v} to take away.`);return;}
+    keep();data.splice(i,1);say(`One ${v} taken away.`);draw();
+  }
   svg.addEventListener("click",e=>{
     const dot=e.target.closest("circle[data-v]");
-    if(dot){const v=+dot.dataset.v; const i=data.indexOf(v); if(i>-1)data.splice(i,1); draw(); return;}
-    const r=svg.getBoundingClientRect();
-    const x=((e.clientX-r.left)/r.width)*700;
-    const y=((e.clientY-r.top)/r.height)*380;
-    if(y>60&&y<200){const v=nearestVal(x); if(v>=lo&&v<=hi&&data.length<60){data.push(v);draw();}}
+    if(dot){take(+dot.dataset.v);return;}
+    const r=svg.getBoundingClientRect(), k=VW/(r.width||VW);
+    const x=(e.clientX-r.left)*k, y=(e.clientY-r.top)*k;
+    if(y>TOP&&y<DY+44)add(nearestVal(x));
   });
-  $("#dbclear").addEventListener("click",()=>{data=[];draw();});
+  $("#dbadd").addEventListener("click",()=>add(+$("#dbv").value));
+  $("#dbtake").addEventListener("click",()=>take(+$("#dbv").value));
+  $("#dbv").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("#dbadd").click();}});
+  $("#dbundo").addEventListener("click",()=>{if(!past.length){say("Nothing to undo.");return;}data=past.pop();say("Last step undone.");draw();});
+  $("#dbclear").addEventListener("click",()=>{if(data.length)keep();data=[];say("Cleared. Undo brings it back.");draw();});
+  svg.addEventListener("fit",draw);
   $("#dbbin").addEventListener("input",draw);
   $("#dbp").addEventListener("click",e=>{
     const b=e.target.closest("button[data-i]");if(!b)return;
-    data=[...PRESETS[+b.dataset.i].d];draw();
+    keep();data=[...PRESETS[+b.dataset.i].d];say(`Loaded “${PRESETS[+b.dataset.i].k}”.`);draw();
   });
   draw();
 }

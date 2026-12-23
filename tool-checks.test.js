@@ -17,7 +17,7 @@ const kit=(w,id)=>{
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 (async()=>{
-const [w1,w2,w5,w6,w7]=await Promise.all(["unit-01-whole-numbers-and-operations.html","unit-02-fractions-and-decimals.html","unit-05-algebra.html","unit-06-angles-and-figures.html","unit-07-circles.html"].map(open));
+const [w1,w2,w5,w6,w7,w10]=await Promise.all(["unit-01-whole-numbers-and-operations.html","unit-02-fractions-and-decimals.html","unit-05-algebra.html","unit-06-angles-and-figures.html","unit-07-circles.html","unit-10-integers-and-coordinates.html"].map(open));
 
 console.log("\npower blocks: three factors, whatever the base");
 {const t=kit(w1,"power");
@@ -88,6 +88,29 @@ console.log("\nbalance, angles, circles");
  const c=kit(w7,"circleUnroll");c.set("#cuc","20");ok(/stopped before/.test(c.out())&&!/reached past/.test(c.out()),"a circumference of 2 diameters is not said to pass 3d");
  c.set("#cuc","60");ok(/ran on to 4d/.test(c.out()),"6 diameters runs past 4d");
  c.set("#cuc","31.4");ok(/reached past the 3d/.test(c.out()),"31.4 ÷ 10 passes 3d");}
+
+console.log("\nnumber line, both sides of zero (Unit 10, Days 1 to 6)");
+{const t=kit(w10,"integerLine"),day=i=>{w10.document.getElementById("daynav").children[i-1].click();return w10.document.querySelector("#toolmount #ilm").value;};
+ ok([1,2,3,4,5,6].map(day).join()==="point,moves,order,order,abs,tol","each day opens in the mode it teaches");
+ w10.document.getElementById("daynav").children[12].click();ok(w10.document.querySelectorAll("#toolmount .tool").length===2,"the review day offers the number line once, and the plane");
+ t.pick("#ilc","sea");t.set("#iln",-30);ok(/−30 means 30 m below sea level/.test(t.out())&&/opposite of −30 is 30/.test(t.out()),"−30 is 30 m below sea level; its opposite is 30");
+ t.pick("#ilc","temp");t.set("#iln",1);ok(/1 degree above/.test(t.out()),"1 degree, not 1 degrees");
+ t.set("#iln",0);ok(/own opposite/.test(t.out())&&!/−0/.test(t.h.textContent),"zero is its own opposite, never −0");
+ t.set("#iln",5000);ok(/from −?-?2,000 to 2,000/.test(t.said()),"5000 is refused in words");
+ t.pick("#ilm","moves");ok(/−20 \+ 8 − 15 = −27/.test(t.out()),"Day 2: −20 + 8 − 15 = −27");
+ t.set("#ils",-8);t.set("#il1",15);t.set("#il2",-3);ok(/= 4/.test(t.out())&&/4 is greater than −8/.test(t.out()),"−8 + 15 − 3 = 4, and 4 is greater");
+ t.pick("#ilm","order");ok(/−10 < −7 < −2 < 0 < 3 < 5/.test(t.out()),"Day 3: six numbers in order");
+ t.set("#ill","-3, 5, -8, 2, 0, -1, 4");ok(/gap of 13: 8 to reach zero, then 5 more/.test(t.out()),"a plain hyphen works as a minus; −8 to 5 is 13");
+ t.set("#ill","-8, 4");ok(/gap of 12/.test(t.out()),"Day 4: −8 to 4 is 12");
+ t.set("#ill","4, x");ok(/“x” is not a whole number/.test(t.said())&&/gap of 12/.test(t.out()),"a letter is explained and the picture stays");
+ t.set("#ill","4, <img src=x>");ok(!t.h.querySelector("img"),"typed text is never read as page code");
+ t.set("#ill","4, −");ok(t.said()==="","half a number while typing is not scolded");
+ t.set("#ill","7, 7");ok(/7 = 7/.test(t.out()),"equal numbers are joined with =");
+ t.pick("#ilm","abs");t.set("#ila",-65);t.set("#ilb",-40);ok(/\|−65\| = 65/.test(t.out())&&/−65 is less than −40/.test(t.out()),"Day 5: −65 is less than −40, and further from zero");
+ t.set("#ila",5);t.set("#ilb",-5);ok(/same distance/.test(t.out()),"5 and −5 are the same distance from zero");
+ const tol=(a,b,c)=>{t.set("#ilt",a);t.set("#ile",b);t.set("#ilx",c);return t.out();};t.pick("#ilm","tol");
+ ok(/= 4 ?4 ≤ 5, so it passes/.test(tol(500,5,496)),"Day 6: 496 passes");ok(/8 > 5, so it fails/.test(tol(500,5,508)),"508 fails");
+ ok(/2.5 > 2, so it fails/.test(tol(20,2,17.5)),"17.5 fails");ok(/0.03 ≤ 0.03, so it passes.*right on the edge/.test(tol(2,0.03,1.97)),"1.97 is exactly on the edge, and passes");}
 
 console.log(fail?`\n${fail} FAILURES`:"\nall passed");process.exit(fail?1:0);
 })().catch(e=>{console.log("LOAD ERROR",e);process.exit(1);});

@@ -9,7 +9,7 @@ const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", ROSE=
 
 /* Drawn at the width the screen really gives (one unit = one pixel), so text
    stays 13px on a phone. Same helpers as curriculum-core.js. */
-const room=(svg,max=700)=>Math.max(240,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
+const room=(svg,max=700)=>Math.max(200,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
 const wide=(t,fs=13)=>String(t).length*fs*.6;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};

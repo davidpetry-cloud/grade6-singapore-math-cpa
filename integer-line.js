@@ -8,7 +8,7 @@ const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=nu
 const T="#1F8A7D", TD="#136155", AD="#7E520E", PD="#4A5590", INK="#1B3A5C", MUT="#4A5D72", EDGE="#96630E";
 /* Drawn at the width the screen really gives (one unit = one pixel), so text
    stays 13px on a phone. Same helpers as curriculum-core.js. */
-const room=(svg,max=700)=>Math.max(240,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
+const room=(svg,max=700)=>Math.max(200,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
 const wide=(t,fs=13)=>String(t).length*fs*.6;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
@@ -117,7 +117,7 @@ function integerLine(host,start){
       <line x1="${lx}" y1="${Y(0)}" x2="${VW-4}" y2="${Y(0)}" stroke="${EDGE}" stroke-width="1.5" stroke-dasharray="5 4"/>`;
     ax.small.forEach(t=>{s+=`<line x1="${lx-4}" y1="${Y(t)}" x2="${lx+4}" y2="${Y(t)}" stroke="${MUT}" stroke-width="1"/>`;});
     ax.big.forEach(t=>{s+=`<line x1="${lx-7}" y1="${Y(t)}" x2="${lx+7}" y2="${Y(t)}" stroke="${INK}" stroke-width="2"/>`+para(lx-13,Y(t)+5,[n(t)],t===0?INK:MUT,"end");});
-    s+=halo(para(tx,Y(0)-8,[k.zero],AD,"start"));
+    const zero=fold(k.zero,w);s+=halo(para(tx,Y(0)-8-(zero.length-1)*18,zero,AD,"start"));
     const label=(val,t,c)=>{const r=fold(t,w,14);return halo(para(tx,clamp(Y(val)+5-(r.length-1)*9,16,H-6-(r.length-1)*19),r,c,"start",14));};
     if(x){
       s+=`<circle cx="${lx}" cy="${Y(-x)}" r="7" fill="#EBE1CF" stroke="${PD}" stroke-width="2.5"/>`+label(-x,`${n(-x)} is the opposite`,PD);
