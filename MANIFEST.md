@@ -37,43 +37,47 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 20,006 | `16375f5cb0097352` |
-| `README.md` | 8,235 | `fdaa20452f611491` |
-| `angle-chase.js` | 10,883 | `9f3c9ffe929ddd44` |
+| `CLAUDE.md` | 20,704 | `516cf12fdb942b17` |
+| `README.md` | 8,805 | `8864275dabf80af0` |
+| `angle-chase.js` | 12,044 | `135d7fd28450f885` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
-| `balance-scale.js` | 9,847 | `faf5b985216d822b` |
+| `balance-scale.js` | 10,953 | `2801ed8c57ccea85` |
 | `balance-scale.test.js` | 3,260 | `18d60ecff41e5566` |
-| `circle-tools.js` | 12,528 | `e7ef34332a5f41bf` |
+| `circle-tools.js` | 13,100 | `359b02d4eaea16b5` |
 | `circle-tools.test.js` | 3,842 | `458c1ec1afe4c5d9` |
-| `coord-plane.js` | 11,914 | `2610aaf9bb52d8fc` |
-| `coord-plane.test.js` | 4,877 | `07a1cf3ee596da1c` |
-| `curriculum-core.js` | 59,062 | `dd18095c654f6c01` |
-| `curriculum.css` | 33,046 | `39d2dc3c71aa9c32` |
-| `dist-builder.js` | 9,313 | `bb00c1a553fc8dcc` |
-| `dist-builder.test.js` | 3,911 | `0910cafcf6db26fc` |
+| `coord-plane.js` | 15,181 | `e0acc6fd1cab37b2` |
+| `integer-line.js` | 17,418 | `fbefa3230334fd50` |
+| `coord-plane.test.js` | 6,342 | `2799e846a18cf49c` |
+| `curriculum-core.js` | 61,494 | `dfea3eecd243ba24` |
+| `curriculum.css` | 33,001 | `3710cb388a50ab95` |
+| `dist-builder.js` | 11,663 | `f05c3d5dfe1113bf` |
+| `dist-builder.test.js` | 4,754 | `9c896f43bb2f3e5c` |
 | `net-fold-3d.js` | 546,173 | `b821900a338331a8` |
 | `net-fold-geometry.js` | 5,495 | `9751f04a7ef274d3` |
 | `net-fold-geometry.test.js` | 5,345 | `3f30d719a1e857b2` |
-| `net-fold.js` | 12,321 | `940bdd29007a1c08` |
+| `net-fold.js` | 12,321 | `d260d9fbda0188ba` |
 | `net-fold.test.js` | 7,044 | `aba29e98162242e1` |
-| `singapore-math-6-hub.html` | 30,681 | `89e973c5040ab1b5` |
+| `singapore-math-6-hub.html` | 32,191 | `6f4bb837aba70228` |
 | `test-unit.js` | 4,235 | `760c86dcdd48f57f` |
 | `theme-toggle.js` | 1,187 | `18c8994a2a613f0c` |
-| `tool-checks.test.js` | 7,573 | `9112063445af059a` |
+| `tool-checks.test.js` | 10,406 | `3c02695112ffc83a` |
 | `unit-01-whole-numbers-and-operations.html` | 63,352 | `443ff42414a1e5af` |
-| `unit-02-fractions-and-decimals.html` | 159,051 | `4604fa951a9e25c9` |
+| `unit-02-fractions-and-decimals.html` | 159,833 | `eec6ace93e38303f` |
 | `unit-03-ratio-and-rate.html` | 104,470 | `ef8a2e8750531acc` |
 | `unit-04-percentage.html` | 88,283 | `49e7a23d1b3a61f1` |
-| `unit-05-algebra.html` | 126,565 | `439e67466f156b09` |
-| `unit-06-angles-and-figures.html` | 95,516 | `73c586175169e10d` |
-| `unit-07-circles.html` | 93,524 | `75cf059467db1cbe` |
+| `unit-05-algebra.html` | 127,671 | `b09a84426a2b4d57` |
+| `unit-06-angles-and-figures.html` | 96,677 | `8852059877ba1185` |
+| `unit-07-circles.html` | 94,096 | `beb4570ae09f8763` |
 | `unit-08-volume.html` | 84,222 | `457d3bb7fcf95e52` |
-| `unit-09-data-and-statistics.html` | 104,086 | `5342371e2f766f14` |
-| `unit-10-integers-and-coordinates.html` | 94,639 | `5a888a10c1f7d9e9` |
+| `unit-09-data-and-statistics.html` | 106,436 | `6b3e2e0b3d67750c` |
+| `unit-10-integers-and-coordinates.html` | 98,087 | `8a260dd0b0c77936` |
 | `unit-template.html` | 5,860 | `65b0eff7c44c47f1` |
 | `shared-world.svg` | 19,834 | `3df3d75f35ceb91b` |
 | `shared-world-still.svg` | 17,634 | `b59ceea9f5d0eb8b` |
 | `shared-world.js` | 924 | `7f3b43d3acd15e18` |
+| `number-tricks.html` | 4,605 | `6ff2365bf66648ff` |
+| `number-tricks.js` | 30,165 | `731c41ce5bbec1d0` |
+| `number-tricks.test.js` | 6,096 | `a341232805879191` |
 
 ## Unit status
 
