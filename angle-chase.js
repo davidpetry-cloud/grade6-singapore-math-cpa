@@ -1,5 +1,5 @@
 /* angleChase — Unit 6 (Angles & Geometric Figures).
-   Modelled on Unit 1's stepper: reveal one reasoning step at a time, and name
+   Modeled on Unit 1's stepper: reveal one reasoning step at a time, and name
    the rule that licenses each step, not just the number it produces.
    Declare before curriculum-core.js. */
 window.__EXTRA_TOOLS__=Object.assign(window.__EXTRA_TOOLS__||{},(function(){
@@ -50,7 +50,7 @@ const SCENARIOS={
     {rule:"Angles on a straight line sum to 180°.", work:`180 − ${k}`, result:adj},
     {rule:"Vertically opposite angles are equal.", work:`the angle opposite ${adj}° is also`, result:adj2}
   ]};},
-  /* two crossing lines through the centre; four sectors k, adj, opp(=k), adj2(=adj) going round */
+  /* two crossing lines through the center; four sectors k, adj, opp(=k), adj2(=adj) going round */
   h:240,
   draw(VW,k,opp,adj,adj2){
     const rad=a=>Math.PI*a/180, cx=VW/2,cy=120,r1=112,r2=62;
@@ -162,7 +162,7 @@ function angleChase(host){
     const found=chain.slice(0,shownCount).map(s=>s.result+"°").join(", ");
     return shownCount<chain.length
       ? `A diagram for ${label}. Known angles: ${known}. Found so far: ${found}. One angle still marked with a question mark.`
-      : `A diagram for ${label}. Known angles: ${known}. All angles now found: ${found}. Every angle is labelled with its value.`;
+      : `A diagram for ${label}. Known angles: ${known}. All angles now found: ${found}. Every angle is labeled with its value.`;
   }
   /* the known angles, plus every one found so far */
   function picture(found){

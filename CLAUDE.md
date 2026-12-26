@@ -132,6 +132,9 @@ trades looks against readability, readability wins.
 - **Work every problem before it ships.** Each question must have an answer and
   read only one way: "6 times as many, and 350 more" can mean two things; "6 times
   as many. That is 350 more" can't. Add puzzles to `problem-checks.test.js`.
+- **US spelling** on every page and in every tool: labeled, liter, meter, center,
+  color, recognize, practice. `problem-checks.test.js` checks for the common
+  British forms.
 - **A tool never quietly changes the number someone typed.** Give every number
   box true `min`, `max` and `step` limits; the shared check in
   `curriculum-core.js` (`guardNumbers`) then explains the limit in plain words

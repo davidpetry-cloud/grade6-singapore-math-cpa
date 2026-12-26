@@ -14,10 +14,10 @@ const ways=(n,o)=>n.length===1?[n[0]]:o.flatMap((op,i)=>ways(n.slice(0,i+1),o.sl
 day(5).worksheet.find(s=>/Place the brackets/.test(s.t)).items.forEach(q=>{const [l,r]=q.split("=");
   ok(ways(l.match(/\d+/g).map(Number),l.match(/[+−×÷]/g)).some(v=>Math.abs(v-+r)<1e-9),q);});
 
-console.log("\nrounding, theatre and comparison problems");
+console.log("\nrounding, theater and comparison problems");
 {const to=(n,p)=>Math.floor((n+p/2)/p)*p,n=nums(find(/Nadia/))[0];
  ok(to(to(to(n,10),100),1000)===5000&&to(n,1000)===4000,`Nadia: ${n} step by step gives 5,000, but the answer is 4,000`);}
-{const [q,a]=day(7).guided[1],[t,x,y]=nums(q);ok(t-x-y===+a&&/two-night/.test(q),`theatre: ${t} − ${x} − ${y} = ${a}`);}
+{const [q,a]=day(7).guided[1],[t,x,y]=nums(q);ok(t-x-y===+a&&/two-night/.test(q),`theater: ${t} − ${x} − ${y} = ${a}`);}
 [[/stickers as Omar\. That/,6,350],[/car costs/,8,7000],[/large warehouse/,3,480],[/boxes as a shop/,4,1350]].forEach(([re,k,d])=>{const q=find(re);
  ok(nums(q)[0]===k&&nums(q)[1]===d&&d%(k-1)===0,`${k} times as many, ${d} more: one unit is ${d/(k-1)}`);});
 ok(!all.some(([,t])=>/times as (many|much)[^.]*, and [\d,]+ more/.test(t)),"no comparison can be read two ways");
@@ -69,7 +69,19 @@ ok(!Q.some(q=>/Diagram [A-E]/.test(q.t)),"no question points to a diagram that i
 ok(/same height/.test(ask(6,10,/triangle and a rectangle/)),"the triangle and rectangle share a height");
 ok(/y = x \+ 5 from part A/.test(ask(5,16,/Use your graph/)),"the graph to read is named");
 ok(!Q.some(q=>q.u===9&&/\|\|\|\|(?!<\/s>)/.test(q.t.replace(/four marks'>\|\|\|\|/g,""))),"a gate of five never looks like four marks");
-ok(!Q.some(q=>q.u===2&&/(charges|costs|spends|has|earns|split a|at) \d+(\.\d\d)?( (bill|per (kg|litre|metre))|\. (She|He) )/.test(q.t)),"money in Unit 2 has a $ sign");
+ok(!Q.some(q=>q.u===2&&/(charges|costs|spends|has|earns|split a|at) \d+(\.\d\d)?( (bill|per (kg|liter|meter))|\. (She|He) )/.test(q.t)),"money in Unit 2 has a $ sign");
 {const m=ask(8,4,/base is square/);ok(Number.isInteger(Math.sqrt(nums(m)[0]*1000/nums(m)[1])),"the square base has a whole-number side");}
+
+console.log("\nUnits 1, 4 and 5: the last small fixes");
+ok(![7,8,10].some(d=>text(day(d)).some(t=>/raised \d|collected \d|share \d[\d,]*\.|is 7,000 more|Sam saved.*Together (they saved )?\d/.test(t))),"money in Unit 1 has a $ sign");
+ok(new Set([.6,.55,13/20]).size===3&&/0\.6, 55%, 13\/20/.test(ask(4,2,/smallest to largest/)),"the three numbers to order are all different");
+{const q=ask(5,18,/ribbon is cut into three/),m=q.match(/is (\d+) m longer.*is (\d+) m long\..*answers (\d+) m, (\d+) m and (\d+) m/)?.slice(1).map(Number)||[];
+ ok(m[3]===2*m[2]&&m[4]===m[2]+m[0]&&m[2]+m[3]+m[4]===m[1],`the ribbon answer to check is right: ${m[2]} + ${m[3]} + ${m[4]} = ${m[1]}`);}
+
+console.log("\nUS spelling on every page");
+{const UK=/(?<![A-Za-z])((pre|un|re)?label+led|(un)?labelling|(re)?model+led|modelling|travelled|totalling|cancelled|cancelling|signalled|levelled|levelling|\w*(met|lit|cent|theat)res?|centred|(un|two-)?colou?r(?<!color)\w*|(favou|flavou|behaviou|neighbou|honou)r\w*|practis\w+|judgements?|kin?aesthetic|maths|gr[e]y(scale)?|per cent|(analy|cataly)s(e|ed|es|ing)|(emphas|equal|external|factor|formal|general|memor|organ|reorgan|real|recogn|summar|synthes|verbal|visual|minim|maxim)is(e|ed|es|er|ing|ation|ational|abl[ey]))(?![A-Za-z])/gi;
+ const files=fs.readdirSync(".").filter(f=>/\.html$/.test(f)||(/\.js$/.test(f)&&!/\.test\.js$|^net-fold-(3d|geometry)/.test(f)));
+ files.forEach(f=>{const hit=[...new Set((fs.readFileSync(f,"utf8").match(UK)||[]))];if(hit.length)ok(false,`${f}: ${hit.slice(0,8).join(", ")}`);});
+ ok(UK.test("labelled")&&files.length>20,`${files.length} files checked`);}
 
 console.log(fail?`\n${fail} FAILURES`:"\nall passed");process.exit(fail?1:0);

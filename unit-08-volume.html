@@ -39,7 +39,7 @@
 </main>
 
 <!-- Unit-specific manipulative. Must load before curriculum-core.js.
-     net-fold-geometry.js is the fold maths; net-fold-3d.js is the 3D preview
+     net-fold-geometry.js is the fold math; net-fold-3d.js is the 3D preview
      (Three.js, built from src/ by npm run build:3d), deferred because netFold
      only reaches for it when a student presses Fold it. See docs/3d-tools.md. -->
 <script src="net-fold-geometry.js"></script>
@@ -81,7 +81,7 @@ window.LESSONS=
    readaloud:["Say the picture aloud: 'A box drawn in three dimensions, four cubes long, two cubes deep and three cubes tall. The bottom layer of eight cubes is shaded, and the two layers above it are drawn in outline.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · cubic units",
    moves:["Write volume as a count with cubic units: 24 cm³.","Compare with area's squared units and length's plain units.","Find volumes from stated layer structures.","Explain why the unit is cubed."],
-   say:[["Teacher","Length is centimetres. Area is centimetres squared. Volume is?"],["Expected","Centimetres cubed."],["Teacher","Because you multiplied three lengths. The little three in the unit is a count of how many directions you measured."]],
+   say:[["Teacher","Length is centimeters. Area is centimeters squared. Volume is?"],["Expected","Centimeters cubed."],["Teacher","Because you multiplied three lengths. The little three in the unit is a count of how many directions you measured."]],
    watch:["Students who write cm² for volume. The exponent counts the dimensions multiplied — ask how many measurements went into the answer."]}
  ],
  guided:[["A box holds 6 cubes per layer, 4 layers. Find the volume.","24 cubic units"],["A box holds 12 cubes per layer, 3 layers.","36 cubic units"],["Why is volume measured in cubic units?","Three lengths were multiplied, so the unit carries a three."],["A prism is 5 by 2 by 3 cubes. How many in one layer?","10, with 3 layers"]],
@@ -91,7 +91,7 @@ window.LESSONS=
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["Explain why counting in layers is faster than counting every cube individually.","A box is 4 by 3 by 5. Describe two different ways of splitting it into layers, and show both give the same volume.","Why can't a box holding 24 cubes always be described by just one set of dimensions? Give two possibilities."]}],
  exit:["A prism has 10 cubes per layer and 4 layers. Find the volume.","A prism is 3 by 4 by 2. Find the volume.","Explain why volume is measured in cubic units."],
- crit:"Mastery: both correct with cubic units, and item 3 explaining three dimensions. Reteach with physical filling if layers are not being used — counting one cube at a time works but does not generalise to the formula on day two.",
+ crit:"Mastery: both correct with cubic units, and item 3 explaining three dimensions. Reteach with physical filling if layers are not being used — counting one cube at a time works but does not generalize to the formula on day two.",
  support:["Keep cubes available for building every prism before calculating.","Restrict to prisms with a small layer count before larger ones.","Provide isometric dot paper with the prism outline pre-drawn."],
  extend:["A box holds 36 cubes. List every possible set of whole-number dimensions.","If you double one dimension, what happens to the volume? Test with cubes."],
  access:["Touch: physically filling and emptying a box is the definition of volume, available without any notation.","Vision: isometric drawings shade one layer distinctly so the layer structure is visible, not inferred.","Language: 'cubic' and 'cubed' are used for the same idea; post both alongside 'three measurements multiplied'.","Motor: pre-built prisms can be counted and described by students who find stacking difficult."]
@@ -108,13 +108,13 @@ window.LESSONS=
    moves:["Build a 4 by 3 by 2 prism from cubes.","Identify what each dimension counts: cubes along, cubes deep, layers up.","Multiply length by width to get one layer's count, then by height.","Rebuild with the prism on its side and confirm the volume is unchanged."],
    say:[["Teacher","Four along, three deep. How many in the bottom layer?"],["Expected","Twelve."],["Teacher","That is the base area. Now two layers high."],["Expected","Twenty-four."],["Teacher","Now turn the prism on its side and count again."],["Expected","Still twenty-four."],["Teacher","So it does not matter which dimension you call the height. Multiplication does not care about the order."]],
    watch:["Students who think the formula only works if the prism sits a particular way up. Rotating it and recounting settles this physically."]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · labelled prism",
-   moves:["Draw a prism with l, w and h labelled on the correct edges.","Shade the base and label its area as l × w.","Write V = lwh and V = Bh side by side.","Draw the same prism rotated and confirm the same volume."],
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · labeled prism",
+   moves:["Draw a prism with l, w and h labeled on the correct edges.","Shade the base and label its area as l × w.","Write V = lwh and V = Bh side by side.","Draw the same prism rotated and confirm the same volume."],
    say:[["Teacher","Label the three edges. Shade the base. What is the base area?"],["Teacher","Two formulas, same thing. V equals l w h, and V equals base area times height."],["Teacher","Why have both?"],["Expected","The second one works for other shapes too, maybe."],["Teacher","Good instinct. Hold that until day five."]],
-   readaloud:["Say the picture aloud: 'A rectangular prism drawn in three dimensions. Its bottom edge is labelled l, its depth w, and its vertical edge h. The base face is shaded and labelled with the words base area.'"]},
+   readaloud:["Say the picture aloud: 'A rectangular prism drawn in three dimensions. Its bottom edge is labeled l, its depth w, and its vertical edge h. The base face is shaded and labeled with the words base area.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · applying the formula",
    moves:["Calculate volumes from three given dimensions.","Use V = Bh when the base area is given instead.","Handle decimal dimensions.","Include cubic units on every answer."],
-   say:[["Teacher","Multiply all three, in any order you like. Then the unit — cubic centimetres."],["Teacher","This one gives the base area as 18 and the height as 4. Do you need the length and width separately?"],["Expected","No, base area already has them multiplied."]],
+   say:[["Teacher","Multiply all three, in any order you like. Then the unit — cubic centimeters."],["Teacher","This one gives the base area as 18 and the height as 4. Do you need the length and width separately?"],["Expected","No, base area already has them multiplied."]],
    watch:["Students who add dimensions rather than multiplying. Ask what adding would count — it counts nothing meaningful here, while multiplying counts cubes."]}
  ],
  guided:[["4 by 3 by 5. Find the volume.","60 cubic units"],["Base area 20, height 6.","120 cubic units"],["2.5 by 4 by 3.","30 cubic units"],["Why does V = Bh give the same as V = lwh?","Base area is already length times width."]],
@@ -122,10 +122,10 @@ window.LESSONS=
   {t:"A · Three dimensions",d:"Include cubic units.",items:["5 by 4 by 3 cm","6 by 6 by 2 cm","10 by 3 by 4 cm","7 by 2 by 5 cm","8 by 8 by 8 cm","12 by 5 by 2 cm"]},
   {t:"B · Base area and height",d:"Use V = Bh.",items:["B = 24 cm², h = 5 cm","B = 36 cm², h = 3 cm","B = 15 cm², h = 8 cm","B = 50 cm², h = 2 cm"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["A tank is 40 cm by 30 cm by 25 cm. Find its volume in cubic centimetres.","Explain why the order of multiplication does not matter for volume, using the rotating prism idea.","A prism has volume 48 cm³ and a base area of 12 cm². Find its height."]}],
+   items:["A tank is 40 cm by 30 cm by 25 cm. Find its volume in cubic centimeters.","Explain why the order of multiplication does not matter for volume, using the rotating prism idea.","A prism has volume 48 cm³ and a base area of 12 cm². Find its height."]}],
  exit:["6 by 5 by 4. Find the volume.","Base area 30, height 7. Find the volume.","Explain what the base area counts."],
  crit:"Mastery: both correct with cubic units, and item 3 identifying cubes in one layer. Reteach with cubes if dimensions are added — the physical layer structure shows why multiplication is the right operation.",
- support:["Provide the formula card with a labelled prism diagram.","Restrict to whole-number dimensions before decimals.","Keep cubes available for building any prism under 60 cubes."],
+ support:["Provide the formula card with a labeled prism diagram.","Restrict to whole-number dimensions before decimals.","Keep cubes available for building any prism under 60 cubes."],
  extend:["A prism has volume 72 cm³. Find three different possible sets of dimensions.","If all three dimensions double, what happens to the volume? Predict, then check."],
  access:["Touch: rotating a built prism and recounting makes the order-independence concrete.","Vision: the base is shaded on every prism diagram so 'base area' is never ambiguous.","Attention: writing the base area as its own step before multiplying by height gives a checkpoint.","Memory: naming V = Bh now prepares day five without introducing it as new content there."]
 },
@@ -155,7 +155,7 @@ window.LESSONS=
   {t:"A · Fractional edges",d:"Estimate first.",items:["1½ by 2 by 4","2½ by 3 by 2","3½ by 2 by 2","1½ by 1½ by 4","2¼ by 4 by 2","4½ by 2 by 3"]},
   {t:"B · Decimal edges",d:"Estimate first.",items:["2.5 by 4 by 3","1.5 by 6 by 2","3.2 by 5 by 2","0.5 by 8 by 4"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["Explain why eight half-unit cubes fill one whole unit cube, not two.","A box is 2½ by 3½ by 2. Find its volume two ways: by splitting into whole and partial parts, and by multiplying directly.","A fish tank is 0.5 m by 0.4 m by 0.3 m. Find its volume in cubic metres, then say whether that number is convenient and what unit might be better."]}],
+   items:["Explain why eight half-unit cubes fill one whole unit cube, not two.","A box is 2½ by 3½ by 2. Find its volume two ways: by splitting into whole and partial parts, and by multiplying directly.","A fish tank is 0.5 m by 0.4 m by 0.3 m. Find its volume in cubic meters, then say whether that number is convenient and what unit might be better."]}],
  exit:["2½ by 4 by 2. Find the volume.","1.5 by 4 by 2. Find the volume.","Explain how many half-unit cubes fill one whole cube."],
  crit:"Mastery: both correct, and item 3 giving eight with a reason. Reteach if only whole parts are multiplied — the split-into-two-pieces picture makes the missing slice visible.",
  support:["Provide the split diagram pre-drawn so only calculation remains.","Restrict to one fractional dimension before two.","Permit decimals throughout if fraction arithmetic is the obstacle."],
@@ -164,36 +164,36 @@ window.LESSONS=
 },
 {
  day:4, short:"Volume problems", title:"Volume in real contexts",
- objective:"Solve volume problems in real contexts, including capacity, and convert between cubic units and litres.",
+ objective:"Solve volume problems in real contexts, including capacity, and convert between cubic units and liters.",
  standards:["6.G.A.2","6.RP.A.3"],
- vocab:[["Capacity","How much a container holds, usually in litres or millilitres."],["1000 cm³ = 1 litre","The conversion linking volume to capacity."],["1 cm³ = 1 millilitre","The smaller version of the same relationship."],["Context decides the unit","Cubic metres for a room, litres for a jug."]],
+ vocab:[["Capacity","How much a container holds, usually in liters or milliliters."],["1000 cm³ = 1 liter","The conversion linking volume to capacity."],["1 cm³ = 1 milliliter","The smaller version of the same relationship."],["Context decides the unit","Cubic meters for a room, liters for a jug."]],
  materials:["Measuring jugs","Water","Various containers","Rulers","Calculators"],
- warmup:{mins:5,text:"Hold up a 1-litre jug and a 10 cm cube if available. Ask whether the cube would hold more or less than the jug. They hold exactly the same. Say: that is not a coincidence, and today's conversion depends on it."},
+ warmup:{mins:5,text:"Hold up a 1-liter jug and a 10 cm cube if available. Ask whether the cube would hold more or less than the jug. They hold exactly the same. Say: that is not a coincidence, and today's conversion depends on it."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · filling and measuring",
-   moves:["Measure a rectangular container's inside dimensions and calculate its volume in cm³.","Fill it with water and pour into a measuring jug.","Compare the calculated cm³ with the measured millilitres.","Confirm 1 cm³ equals 1 mL."],
-   say:[["Teacher","You calculated 600 cubic centimetres. Now fill it and measure."],["Expected","About 600 millilitres."],["Teacher","So a cubic centimetre and a millilitre are the same amount of space, measured two different ways. That is why the conversion is so clean."]],
+   moves:["Measure a rectangular container's inside dimensions and calculate its volume in cm³.","Fill it with water and pour into a measuring jug.","Compare the calculated cm³ with the measured milliliters.","Confirm 1 cm³ equals 1 mL."],
+   say:[["Teacher","You calculated 600 cubic centimeters. Now fill it and measure."],["Expected","About 600 milliliters."],["Teacher","So a cubic centimeter and a milliliter are the same amount of space, measured two different ways. That is why the conversion is so clean."]],
    watch:["Students who measure outside dimensions rather than inside. Container walls have thickness — the volume that holds water is the inside, and on a thin plastic box the difference is small but on a thick one it matters."]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · the litre cube",
-   moves:["Draw a 10 by 10 by 10 cube and calculate its volume as 1000 cm³.","Label it as 1 litre.","Draw a conversion strip: cm³ to mL to litres.","Convert three volumes in both directions."],
-   say:[["Teacher","Ten by ten by ten is a thousand cubic centimetres. And that is one litre, exactly."],["Teacher","So converting cubic centimetres to litres is dividing by a thousand — which is a Unit 2 shift of three columns."]],
-   readaloud:["Say the picture aloud: 'A cube drawn with each edge labelled ten centimetres. Inside it is written one thousand cubic centimetres, and beneath it, equals one litre.'"]},
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · the liter cube",
+   moves:["Draw a 10 by 10 by 10 cube and calculate its volume as 1000 cm³.","Label it as 1 liter.","Draw a conversion strip: cm³ to mL to liters.","Convert three volumes in both directions."],
+   say:[["Teacher","Ten by ten by ten is a thousand cubic centimeters. And that is one liter, exactly."],["Teacher","So converting cubic centimeters to liters is dividing by a thousand — which is a Unit 2 shift of three columns."]],
+   readaloud:["Say the picture aloud: 'A cube drawn with each edge labeled ten centimeters. Inside it is written one thousand cubic centimeters, and beneath it, equals one liter.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · converting and solving",
-   moves:["Calculate a container's volume and convert to litres.","Solve a problem giving capacity and asking for a missing dimension.","Handle a problem in cubic metres and convert to litres.","Choose a sensible unit for the final answer and justify it."],
-   say:[["Teacher","A tank of 45,000 cubic centimetres. Would you report it that way?"],["Expected","Forty-five litres sounds better."],["Teacher","The arithmetic does not care, but the reader does. Pick the unit that makes the number readable."]],
-   watch:["Students who divide by 100 instead of 1000 converting cm³ to litres. Three dimensions means three factors of ten — link it to the cube picture."]}
+   moves:["Calculate a container's volume and convert to liters.","Solve a problem giving capacity and asking for a missing dimension.","Handle a problem in cubic meters and convert to liters.","Choose a sensible unit for the final answer and justify it."],
+   say:[["Teacher","A tank of 45,000 cubic centimeters. Would you report it that way?"],["Expected","Forty-five liters sounds better."],["Teacher","The arithmetic does not care, but the reader does. Pick the unit that makes the number readable."]],
+   watch:["Students who divide by 100 instead of 1000 converting cm³ to liters. Three dimensions means three factors of ten — link it to the cube picture."]}
  ],
- guided:[["A box 20 by 15 by 10 cm. Volume in cm³ and litres.","3000 cm³ = 3 L"],["A tank holds 12 L. Volume in cm³?","12,000 cm³"],["A container 30 by 20 by 25 cm. Capacity in litres.","15 L"],["Why is 1 cm³ equal to 1 mL?","They describe the same amount of space in different measuring systems."]],
+ guided:[["A box 20 by 15 by 10 cm. Volume in cm³ and liters.","3000 cm³ = 3 L"],["A tank holds 12 L. Volume in cm³?","12,000 cm³"],["A container 30 by 20 by 25 cm. Capacity in liters.","15 L"],["Why is 1 cm³ equal to 1 mL?","They describe the same amount of space in different measuring systems."]],
  worksheet:[
-  {t:"A · Volume then litres",d:"Give both units.",items:["10 by 10 by 10 cm","20 by 10 by 5 cm","25 by 20 by 10 cm","30 by 30 by 10 cm","15 by 10 by 8 cm","40 by 25 by 20 cm"]},
+  {t:"A · Volume then liters",d:"Give both units.",items:["10 by 10 by 10 cm","20 by 10 by 5 cm","25 by 20 by 10 cm","30 by 30 by 10 cm","15 by 10 by 8 cm","40 by 25 by 20 cm"]},
   {t:"B · Working backwards",d:"Find the missing dimension.",items:["V = 2 L, base 20 by 10 cm, find height","V = 6 L, base 30 by 20 cm, find height","V = 500 mL, base 10 by 10 cm, find height","V = 12 L, height 30 cm, base is square — find its side"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["A fish tank is 60 by 30 by 40 cm. How many litres does it hold? Would you fill it to the brim? Explain.","Explain why converting cm³ to litres means dividing by 1000, linking it to the 10 by 10 by 10 cube.","A watering can holds 5 litres. Design a rectangular container with that capacity, giving sensible dimensions."]}],
- exit:["A box 20 by 20 by 10 cm. Find the volume in litres.","A tank holds 8 L. What is that in cm³?","Explain why 1000 cm³ makes 1 litre."],
+   items:["A fish tank is 60 by 30 by 40 cm. How many liters does it hold? Would you fill it to the brim? Explain.","Explain why converting cm³ to liters means dividing by 1000, linking it to the 10 by 10 by 10 cube.","A watering can holds 5 liters. Design a rectangular container with that capacity, giving sensible dimensions."]}],
+ exit:["A box 20 by 20 by 10 cm. Find the volume in liters.","A tank holds 8 L. What is that in cm³?","Explain why 1000 cm³ makes 1 liter."],
  crit:"Mastery: both conversions correct, and item 3 referring to the 10 cm cube. Reteach if dividing by 100 — the cube picture with three edges of ten is the argument.",
- support:["Provide the conversion strip as a permanent reference.","Restrict to cm³ and litres before introducing cubic metres.","Permit calculators throughout."],
- extend:["How many litres in a cubic metre? Work it out from the definitions rather than looking it up.","A swimming pool is 25 m by 10 m by 2 m. How many litres? Comment on the size of your answer."],
- access:["Touch: filling a measured container and pouring into a jug verifies the conversion physically rather than accepting it.","Vision: the litre cube is drawn with all three edges labelled, so the thousand is visibly three tens multiplied.","Memory: the divide-by-1000 shift is named as Unit 2 day fifteen's shift machine, three columns.","Language: 'volume' and 'capacity' are near-synonyms here; state that capacity usually means what a container holds, in litres."]
+ support:["Provide the conversion strip as a permanent reference.","Restrict to cm³ and liters before introducing cubic meters.","Permit calculators throughout."],
+ extend:["How many liters in a cubic meter? Work it out from the definitions rather than looking it up.","A swimming pool is 25 m by 10 m by 2 m. How many liters? Comment on the size of your answer."],
+ access:["Touch: filling a measured container and pouring into a jug verifies the conversion physically rather than accepting it.","Vision: the liter cube is drawn with all three edges labeled, so the thousand is visibly three tens multiplied.","Memory: the divide-by-1000 shift is named as Unit 2 day fifteen's shift machine, three columns.","Language: 'volume' and 'capacity' are near-synonyms here; state that capacity usually means what a container holds, in liters."]
 },
 {
  day:5, short:"Other prisms", title:"Volume of prisms with other bases",
@@ -204,17 +204,17 @@ window.LESSONS=
  warmup:{mins:5,text:"Hold up a triangular prism, or draw one. Ask whether V = lwh will work. It will not — there is no single width. Ask what stays the same all the way along the solid. The triangle does, and that is the base."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · same slice throughout",
-   moves:["Examine a triangular prism and identify the cross-section that repeats.","Stack identical triangular card pieces to build a prism and count the layers.","Note that each layer has the triangle's area.","Generalise: volume is the repeated area times how many deep."],
+   moves:["Examine a triangular prism and identify the cross-section that repeats.","Stack identical triangular card pieces to build a prism and count the layers.","Note that each layer has the triangle's area.","Generalize: volume is the repeated area times how many deep."],
    say:[["Teacher","Slice it anywhere along its length. What shape do you get?"],["Expected","The same triangle every time."],["Teacher","So it is like stacking identical triangles. Area of the triangle, times how far it goes."],["Teacher","That is V equals B h, and you met it on day two."]],
    watch:["Students who use the triangle's side lengths as if they were width and depth. The base is an area, found with the triangle formula from Unit 6 — it is one number, not two."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · base then length",
-   moves:["Draw a triangular prism with the base triangle labelled.","Calculate the base area with the Unit 6 formula.","Multiply by the prism's length.","Repeat for a prism with an L-shaped base, splitting the base into rectangles."],
+   moves:["Draw a triangular prism with the base triangle labeled.","Calculate the base area with the Unit 6 formula.","Multiply by the prism's length.","Repeat for a prism with an L-shaped base, splitting the base into rectangles."],
    say:[["Teacher","Base area first, always. Then the length it runs for."],["Teacher","This one has an L-shaped base. What do you do?"],["Expected","Split it into two rectangles and add."],["Teacher","Unit 6's decomposition, applied to the base. Then multiply once."]],
-   readaloud:["Say the picture aloud: 'A prism whose end face is a triangle with base six centimetres and height four centimetres. The prism extends ten centimetres back, with the triangular cross-section repeating along its whole length.'"]},
+   readaloud:["Say the picture aloud: 'A prism whose end face is a triangle with base six centimeters and height four centimeters. The prism extends ten centimeters back, with the triangular cross-section repeating along its whole length.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · two-step calculation",
    moves:["Calculate triangular prism volumes: base area then times length.","Calculate a composite-base prism volume.","Write each step on its own line.","Check the answer against a rough estimate."],
    say:[["Teacher","Two steps, written separately. If you try to do it in one line you will lose the halving."],["Teacher","Why does a triangular prism hold half what a rectangular one of the same dimensions holds?"],["Expected","Because the triangle is half the rectangle."]],
-   watch:["Students who forget to halve when finding a triangular base area. Writing the base area as its own labelled line makes the omission visible."]}
+   watch:["Students who forget to halve when finding a triangular base area. Writing the base area as its own labeled line makes the omission visible."]}
  ],
  guided:[["Triangular base: b = 6, h = 4. Prism length 10.","Base 12, volume 120 cubic units"],["Triangular base: b = 8, h = 5. Length 6.","Base 20, volume 120"],["L-shaped base area 30. Length 7.","210"],["Why does V = Bh work for any prism?","Because the same cross-section repeats all the way through."]],
  worksheet:[
@@ -227,7 +227,7 @@ window.LESSONS=
  crit:"Mastery: correct volume with the base area shown as its own step, and item 3 noting that any cross-section shape works. Reteach if the triangle halving is omitted — requiring the base area on its own line is the fix.",
  support:["Provide the base area pre-calculated so only the multiplication remains.","Restrict to triangular bases before composite ones.","Keep the Unit 6 area formulas visible."],
  extend:["A prism has a trapezoid base. Find its volume given the trapezoid's dimensions.","Is a cylinder a prism? Argue both sides using the cross-section idea."],
- access:["Touch: stacking identical card triangles makes the repeated-cross-section idea physical.","Memory: this reuses Unit 6's triangle area and decomposition — name both connections explicitly.","Attention: the two-step format with the base area labelled separately prevents the halving being lost.","Vision: the repeating cross-section is drawn at both ends of the prism so the 'same all the way through' claim is visible."]
+ access:["Touch: stacking identical card triangles makes the repeated-cross-section idea physical.","Memory: this reuses Unit 6's triangle area and decomposition — name both connections explicitly.","Attention: the two-step format with the base area labeled separately prevents the halving being lost.","Vision: the repeating cross-section is drawn at both ends of the prism so the 'same all the way through' claim is visible."]
 },
 {
  day:6, short:"Volume practice", title:"Mixed volume problems",
@@ -247,13 +247,13 @@ window.LESSONS=
    readaloud:["Say the page aloud: 'Four solids in a two-by-two grid. The first is a plain box. The second is a triangular prism. The third is an L-shaped composite with a dashed splitting line drawn. The fourth is a box with one dimension marked as unknown.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · solving and checking",
    moves:["Solve the four problems with one step per line.","Estimate before each calculation.","Check each answer for plausibility against the context.","Justify the method chosen in one sentence each."],
-   say:[["Teacher","A shoebox with a volume of 60,000 cubic centimetres. Is that plausible?"],["Expected","That's sixty litres — way too big for a shoebox."],["Teacher","So the plausibility check caught it. Something went wrong by a factor of ten somewhere."]],
+   say:[["Teacher","A shoebox with a volume of 60,000 cubic centimeters. Is that plausible?"],["Expected","That's sixty liters — way too big for a shoebox."],["Teacher","So the plausibility check caught it. Something went wrong by a factor of ten somewhere."]],
    watch:["Students who accept an implausible answer because the arithmetic looked right. Require a sentence on whether the size makes sense for the object described."]}
  ],
  guided:[["Box 10 by 8 by 5.","400 cubic units"],["Triangular prism, base area 24, length 9.","216"],["Composite: 6 by 4 by 3 plus 4 by 4 by 2.","72 + 32 = 104"],["V = 120, base 6 by 4. Find the height.","5"]],
  worksheet:[
-  {t:"A · Mixed, unlabelled",d:"State the method, then solve.",wide:true,
-   items:["A box measures 12 cm by 8 cm by 6 cm. Find its volume.","A triangular prism has base 10 cm, base height 6 cm, and length 12 cm. Find its volume.","A solid is made of a 10 by 6 by 4 block with a 4 by 4 by 4 cube on top. Find the total volume.","A tank has volume 18 litres and a base of 30 cm by 20 cm. Find its height."]},
+  {t:"A · Mixed, unlabeled",d:"State the method, then solve.",wide:true,
+   items:["A box measures 12 cm by 8 cm by 6 cm. Find its volume.","A triangular prism has base 10 cm, base height 6 cm, and length 12 cm. Find its volume.","A solid is made of a 10 by 6 by 4 block with a 4 by 4 by 4 cube on top. Find the total volume.","A tank has volume 18 liters and a base of 30 cm by 20 cm. Find its height."]},
   {t:"B · Plausibility",d:"State whether each answer is sensible for the object.",items:["a shoebox, 6000 cm³","a swimming pool, 50 cm³","a mug, 350 cm³","a room, 30 m³"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["Explain how you decide whether a problem needs lwh, Bh, or a decomposition.","A composite solid can often be split in more than one way. Show two splits of the same solid and confirm they give the same volume.","A box has volume 240 cm³ and a square base. Its height is 15 cm. Find the base side length."]}],
@@ -265,7 +265,7 @@ window.LESSONS=
 },
 {
  day:7, short:"Nets", title:"Nets: unfolding a solid",
- objective:"Recognise which flat arrangements fold into a cube, and explain why a given arrangement fails.",
+ objective:"Recognize which flat arrangements fold into a cube, and explain why a given arrangement fails.",
  standards:["6.G.A.4"],
  vocab:[["Net","A flat arrangement that folds into a solid without gaps or overlaps."],["Fold line","An edge where two faces meet when folded."],["Overlap","When two faces land on the same place — the net fails."],["Eleven nets","There are exactly eleven distinct nets for a cube."]],
  materials:["Squared paper","Scissors and tape","Pre-cut square tiles for arranging","Net-folding tool"],
@@ -278,7 +278,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · the fold tool",
    moves:["Use the net-folding tool to test the arrangements tried on paper.","Read the tool's reason for each failure and compare with what happened physically.","Load the preset failures and read why each fails.","Find three valid nets using the tool before cutting any more paper."],
    say:[["Teacher","The tool tells you which rule you broke. Try the strip of six."],["Expected","It says two faces land in the same place."],["Teacher","Which is exactly what happened when you folded it. The tool is not magic — it is doing what your hands did, faster."]],
-   readaloud:["Say the tool aloud: 'A grid with six shaded squares arranged in a cross shape. After folding, each square is labelled with the cube face it becomes: front, back, top, bottom, left and right.'"]},
+   readaloud:["Say the tool aloud: 'A grid with six shaded squares arranged in a cross shape. After folding, each square is labeled with the cube face it becomes: front, back, top, bottom, left and right.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · the three conditions",
    moves:["State the three conditions: exactly six squares, all edge-connected, no two landing on the same face.","Test given arrangements against each condition in turn.","Explain a failure by naming which condition it breaks.","Note that there are exactly eleven valid cube nets."],
    say:[["Teacher","Three conditions. Check them in order — count, connected, no overlap."],["Teacher","Why check the count first?"],["Expected","Because it's quickest and rules things out fast."]],
@@ -295,12 +295,12 @@ window.LESSONS=
  exit:["Is a 2 by 3 block a valid cube net? Name the condition it breaks.","Sketch one valid cube net.","State the three conditions for a valid net."],
  crit:"Mastery: the failure correctly explained by condition, and a valid net sketched. Reteach with physical folding if failures are named vaguely — the tool gives the reason, but folding makes it memorable.",
  support:["Provide pre-cut square tiles for arranging without drawing.","Give the three conditions as a printed checklist to work through in order.","Use the tool before cutting paper, so failures cost nothing."],
- extend:["Find all eleven cube nets. Organise them by shape family — how many of each kind?","Design a net for a triangular prism. How many faces does it need, and what shapes?"],
+ extend:["Find all eleven cube nets. Organize them by shape family — how many of each kind?","Design a net for a triangular prism. How many faces does it need, and what shapes?"],
  access:["Touch: cutting and folding real paper is the definitive test, and the tool is a faster preview of the same thing.","Motor: the tool lets students who find cutting difficult test many nets quickly by clicking.","Vision: folded face labels appear directly on each square, and failing squares are shaded distinctly.","Language: 'net' is a technical term unrelated to its everyday meaning; say explicitly that it means an unfolded solid."]
 },
 {
  day:8, short:"Surface area", title:"Surface area from a net",
- objective:"Find the surface area of a rectangular prism by adding the areas of its faces, using the net as the organiser.",
+ objective:"Find the surface area of a rectangular prism by adding the areas of its faces, using the net as the organizer.",
  standards:["6.G.A.4"],
  vocab:[["Surface area","The total area of all the faces — how much wrapping paper it takes."],["Face","One flat side of a solid."],["Opposite faces","On a rectangular prism, faces come in three matching pairs."],["Square units","Surface area is an area, so its units are squared, not cubed."]],
  materials:["Squared paper","Boxes to unfold","Scissors","Calculators","Net-folding tool"],
@@ -310,13 +310,13 @@ window.LESSONS=
    moves:["Unfold a box into its net.","Measure each face and calculate its area.","Add all six face areas.","Fold it back and confirm the six faces are all accounted for."],
    say:[["Teacher","Six faces, six areas, added together. Measure each one."],["Teacher","Do any of them match?"],["Expected","They come in pairs — three pairs of two."],["Teacher","So you only need three measurements, then double each. That is a real shortcut and you found it by looking."]],
    watch:["Students who count only the faces visible in a drawing, missing the hidden three. Unfolding the real box shows all six at once, which is precisely why nets help here."]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · net as organiser",
-   moves:["Draw the net of a prism with each face's dimensions labelled.","Calculate and label each face's area on the net.","Add them for the total.","Identify the three matching pairs and write the shortcut form."],
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · net as organizer",
+   moves:["Draw the net of a prism with each face's dimensions labeled.","Calculate and label each face's area on the net.","Add them for the total.","Identify the three matching pairs and write the shortcut form."],
    say:[["Teacher","Label every face's area on the net. Now you can see all six at once — nothing hidden."],["Teacher","Three pairs. So the total is two lots of each."],["Expected","2lw plus 2lh plus 2wh."]],
-   readaloud:["Say the picture aloud: 'A net of a rectangular prism laid flat in a cross arrangement. Each of the six rectangles is labelled with its dimensions and its area, with matching pairs carrying identical values.'"]},
+   readaloud:["Say the picture aloud: 'A net of a rectangular prism laid flat in a cross arrangement. Each of the six rectangles is labeled with its dimensions and its area, with matching pairs carrying identical values.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · the formula",
    moves:["Write surface area as 2lw + 2lh + 2wh.","Calculate for three prisms.","Calculate for a cube as 6s².","State units as squared, not cubed."],
-   say:[["Teacher","Three pairs, each doubled. And for a cube, all six faces are identical, so it is just six times one face."],["Teacher","Units?"],["Expected","Squared — it's an area."],["Teacher","If your surface area answer is in cubic centimetres, you have calculated a volume by mistake."]],
+   say:[["Teacher","Three pairs, each doubled. And for a cube, all six faces are identical, so it is just six times one face."],["Teacher","Units?"],["Expected","Squared — it's an area."],["Teacher","If your surface area answer is in cubic centimeters, you have calculated a volume by mistake."]],
    watch:["Students who use cubic units for surface area, or who confuse the surface area and volume formulas. The units check catches both — require them written."]}
  ],
  guided:[["Prism 4 by 3 by 2. Find the surface area.","2(12) + 2(8) + 2(6) = 52 square units"],["Cube of side 5. Find the surface area.","6 × 25 = 150 square units"],["Prism 6 by 4 by 5.","2(24)+2(30)+2(20) = 148"],["Why does surface area use squared units?","It is a total of flat areas, and area is two lengths multiplied."]],
@@ -327,9 +327,9 @@ window.LESSONS=
    items:["A box is 20 by 15 by 10 cm. Find the surface area, and say how much wrapping paper you would buy allowing for overlap.","Explain why a rectangular prism's faces come in three matching pairs.","Two prisms have the same volume but different surface areas. Find an example and explain how that is possible."]}],
  exit:["Prism 5 by 3 by 2. Find the surface area.","Cube of side 4. Find the surface area.","Explain why surface area uses squared units."],
  crit:"Mastery: both correct with squared units, and item 3 explaining it is a total of areas. Reteach if faces are missed — unfolding a real box lays all six out at once and is the fastest correction.",
- support:["Provide the net pre-drawn with each face labelled for dimensions.","Restrict to cubes before general prisms.","Require all six face areas listed before adding."],
+ support:["Provide the net pre-drawn with each face labeled for dimensions.","Restrict to cubes before general prisms.","Require all six face areas listed before adding."],
  extend:["A cube has surface area 96 cm². Find its edge length and its volume.","Which rectangular prism with volume 64 cm³ has the smallest surface area? Try several."],
- access:["Touch: unfolding a real box makes all six faces simultaneously visible and countable.","Vision: matching pairs are labelled with identical values on the net so the pairing is visible.","Attention: listing all six areas before adding gives a checkable intermediate step.","Language: 'surface area' contains 'area' — point this out as the clue to its units."]
+ access:["Touch: unfolding a real box makes all six faces simultaneously visible and countable.","Vision: matching pairs are labeled with identical values on the net so the pairing is visible.","Attention: listing all six areas before adding gives a checkable intermediate step.","Language: 'surface area' contains 'area' — point this out as the clue to its units."]
 },
 {
  day:9, short:"SA of prisms", title:"Surface area of triangular and composite prisms",
@@ -344,7 +344,7 @@ window.LESSONS=
    say:[["Teacher","Unfold it. What shapes do you see?"],["Expected","Two triangles and three rectangles."],["Teacher","The three rectangles all have the same length — the prism's length. Their widths are the triangle's three sides."],["Teacher","So each side of the triangle becomes the width of one rectangle. That is worth seeing before you calculate."]],
    watch:["Students who assume the three rectangles are identical. They share a length but have different widths, one per side of the triangle — unless the triangle is equilateral."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · the net laid out",
-   moves:["Draw the net of a triangular prism with all five faces labelled.","Mark each rectangle's width as one side of the triangle.","Calculate the two triangle areas and the three rectangle areas.","Total them."],
+   moves:["Draw the net of a triangular prism with all five faces labeled.","Mark each rectangle's width as one side of the triangle.","Calculate the two triangle areas and the three rectangle areas.","Total them."],
    say:[["Teacher","Label each rectangle with which triangle side it came from. Now you cannot miss one or use the wrong width."],["Teacher","The two triangles — do you calculate both?"],["Expected","They're identical, so calculate one and double it."]],
    readaloud:["Say the picture aloud: 'A net of a triangular prism laid flat. Three rectangles sit in a row, all the same length. A triangle is attached above the middle rectangle and another below it.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · total surface area",
@@ -364,7 +364,7 @@ window.LESSONS=
  crit:"Mastery: correct total and item 3 explaining that joined faces are not on the surface. Reteach by handling a real composite model — asking which faces could be painted settles it immediately.",
  support:["Provide the net pre-drawn with all five faces outlined.","Restrict to isosceles triangles where two rectangles match.","Require a face count written before any calculation."],
  extend:["Find the surface area of a prism with a trapezoid cross-section. How many faces?","Two identical prisms are joined in two different ways. Do both give the same surface area? Investigate."],
- access:["Touch: unfolding a card prism shows all five faces and their true dimensions at once.","Vision: each rectangle on the net is labelled with which triangle side gave its width.","Attention: counting faces before calculating gives a fixed first action that also catches omissions.","Language: 'lateral faces' is introduced alongside 'the rectangular sides' rather than instead of it."]
+ access:["Touch: unfolding a card prism shows all five faces and their true dimensions at once.","Vision: each rectangle on the net is labeled with which triangle side gave its width.","Attention: counting faces before calculating gives a fixed first action that also catches omissions.","Language: 'lateral faces' is introduced alongside 'the rectangular sides' rather than instead of it."]
 },
 {
  day:10, short:"SA vs volume", title:"Choosing between surface area and volume",
@@ -381,7 +381,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · mark what is measured",
    moves:["Draw each problem's solid and mark what is being measured.","Shade the interior for volume; outline the faces for surface area.","Write the expected units before calculating.","Solve each and check the units match."],
    say:[["Teacher","Mark the diagram first. Filled in, or outlined?"],["Teacher","And write the units you expect. If you expect cm² and get cm³, you used the wrong formula."]],
-   readaloud:["Say the page aloud: 'Four boxes in a row. The first and third are shaded solid throughout, labelled cubic centimetres. The second and fourth have their faces outlined in bold, labelled square centimetres.'"]},
+   readaloud:["Say the page aloud: 'Four boxes in a row. The first and third are shaded solid throughout, labeled cubic centimeters. The second and fourth have their faces outlined in bold, labeled square centimeters.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · solving both types",
    moves:["Solve two volume and two surface area problems from the sorted cards.","State the formula chosen and the signal word that prompted it.","Handle a problem asking for both about the same solid.","Check every answer's units."],
    say:[["Teacher","This one asks how much water it holds and how much paint to cover it. Two calculations, same box."],["Teacher","Which gets cubic units?"],["Expected","The water."]],
@@ -390,7 +390,7 @@ window.LESSONS=
  guided:[["Painting a box 5 by 4 by 3. Which measure?","Surface area: 94 square units"],["Filling the same box with sand.","Volume: 60 cubic units"],["Wrapping a present.","Surface area"],["How much water a tank holds.","Volume"]],
  worksheet:[
   {t:"A · Which measure",d:"State volume or surface area, then solve.",wide:true,
-   items:["A tank 50 by 30 by 40 cm — how much water does it hold, in litres?","A box 20 by 15 by 10 cm is to be wrapped. How much paper?","A room 4 m by 3 m by 2.5 m is to be painted on all four walls and the ceiling. What area?","A crate 1 m by 0.8 m by 0.6 m — what volume of grain fits inside?"]},
+   items:["A tank 50 by 30 by 40 cm — how much water does it hold, in liters?","A box 20 by 15 by 10 cm is to be wrapped. How much paper?","A room 4 m by 3 m by 2.5 m is to be painted on all four walls and the ceiling. What area?","A crate 1 m by 0.8 m by 0.6 m — what volume of grain fits inside?"]},
   {t:"B · Both measures",d:"Calculate both for each solid.",items:["4 by 3 by 2 cm","6 by 6 by 6 cm","10 by 5 by 4 cm","8 by 3 by 3 cm"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["List four signal words for volume and four for surface area, from the problems you have seen.","Explain how the units of your answer tell you whether you used the right formula.","A cube's side doubles. What happens to its volume, and what happens to its surface area? Are they the same factor?"]}],
@@ -426,7 +426,7 @@ window.LESSONS=
   {t:"A · Missing height",d:"Show the division.",items:["V = 72, base 6 by 3","V = 120, base 10 by 4","V = 90, base area 18","V = 200, base 10 by 5","V = 36, base 3 by 3","V = 480, base 20 by 8"]},
   {t:"B · Cubes",d:"Find the edge length.",items:["V = 8","V = 64","V = 125","SA = 24","SA = 96","SA = 150"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["A tank holds 24 litres and has a base of 40 cm by 30 cm. Find its height in centimetres.","Explain why finding a cube's edge from its surface area needs two steps, not one.","A box has volume 100 cm³ and a square base of side 5 cm. Find its height."]}],
+   items:["A tank holds 24 liters and has a base of 40 cm by 30 cm. Find its height in centimeters.","Explain why finding a cube's edge from its surface area needs two steps, not one.","A box has volume 100 cm³ and a square base of side 5 cm. Find its height."]}],
  exit:["V = 84, base 7 by 3. Find the height.","A cube has volume 64. Find its edge.","Explain how you check an answer when working backwards."],
  crit:"Mastery: both correct with a forward check shown, and item 3 describing multiplying back. Reteach if dividing by one edge rather than the base area — the cube-building activity makes layers concrete.",
  support:["Provide the equation pre-written with the division set up.","Restrict to finding a height before cube edges.","Keep the Unit 5 balance diagram visible."],
@@ -464,7 +464,7 @@ window.LESSONS=
    items:["Explain why joining two solids reduces the total surface area but not the total volume.","A small cube sits on a large block. Explain which faces of each are on the surface and which are not.","Two identical cubes can be joined face to face. Is there any other way to join them that gives a different surface area? Explain."]}],
  exit:["Two 2-cubes joined. Find the volume and surface area.","Explain why two faces are lost, not one.","Which measure is unchanged by joining?"],
  crit:"Mastery: both measures correct, and item 2 explaining one face lost from each piece. Reteach with physical joining and face-counting — the count from twelve to ten is the argument.",
- support:["Provide the composite pre-split with each piece's dimensions labelled.","Restrict to volume before surface area.","Use cubes so faces can be counted physically."],
+ support:["Provide the composite pre-split with each piece's dimensions labeled.","Restrict to volume before surface area.","Use cubes so faces can be counted physically."],
  extend:["Three cubes are joined in a row, then in an L. Do both have the same surface area? Investigate.","Design a composite solid with volume 100 cm³ and the smallest surface area you can manage."],
  access:["Touch: counting faces before and after joining is the whole argument and needs no notation.","Vision: the join is shaded on every diagram so the hidden face is visible as a concept.","Attention: doing volume fully before starting surface area avoids interleaving two different rules.","Memory: 'volume adds, surface area does not' is short enough to recall under pressure."]
 },
@@ -474,16 +474,16 @@ window.LESSONS=
  standards:["6.G.A.2","6.G.A.4","6.EE.B.7"],
  vocab:[["Specification","The requirement the design must meet."],["Constraint","A limit: maximum height, whole-number dimensions, minimum capacity."],["Trade-off","Two designs both meeting the spec, differing in some other way."],["Efficient","Using less material for the same capacity."]],
  materials:["Squared paper","Card, scissors, tape","Unit cubes","Calculators"],
- warmup:{mins:5,text:"Ask for a box holding exactly 24 cubic centimetres. Collect three different answers from the room. Say: all correct, all different. So the spec does not determine the design, and that is what makes today a design problem rather than a calculation."},
+ warmup:{mins:5,text:"Ask for a box holding exactly 24 cubic centimeters. Collect three different answers from the room. Say: all correct, all different. So the spec does not determine the design, and that is what makes today a design problem rather than a calculation."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · building to a spec",
    moves:["Build three different prisms all holding 24 cubes.","Record each one's dimensions.","Calculate each one's surface area.","Identify which uses the least material."],
    say:[["Teacher","Three boxes, same volume. Now find each one's surface area."],["Expected","They're different."],["Teacher","Which uses least material?"],["Expected","The one closest to a cube."],["Teacher","That is a real finding, and it is why shipping boxes are shaped the way they are."]],
    watch:["Students who assume a bigger volume always means a bigger surface area. Within a fixed volume, the shape determines the surface area, and the relationship is not simple."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · comparing designs",
-   moves:["Draw three designs for the same volume with their dimensions labelled.","Calculate and label each surface area.","Rank them by material used.","Draw a design meeting an added constraint, such as a maximum height."],
+   moves:["Draw three designs for the same volume with their dimensions labeled.","Calculate and label each surface area.","Rank them by material used.","Draw a design meeting an added constraint, such as a maximum height."],
    say:[["Teacher","Now add a constraint: the box must be no taller than 3 cm. Which of your designs still work?"],["Teacher","Constraints narrow the options. That is what makes design harder than calculation, and more interesting."]],
-   readaloud:["Say the page aloud: 'Three boxes drawn side by side, all labelled as holding twenty-four cubic centimetres. Their dimensions are two by three by four, one by four by six, and two by two by six, with surface areas of fifty-two, sixty-eight and fifty-six.'"]},
+   readaloud:["Say the page aloud: 'Three boxes drawn side by side, all labeled as holding twenty-four cubic centimeters. Their dimensions are two by three by four, one by four by six, and two by two by six, with surface areas of fifty-two, sixty-eight and fifty-six.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · justifying a design",
    moves:["Design a container to a stated volume with stated constraints.","Calculate its surface area and compare with an alternative.","Write a justification naming the constraint satisfied and the trade-off accepted.","Test whether a design meets every stated requirement."],
    say:[["Teacher","Your answer is a design plus a justification. The dimensions alone do not tell me why you chose them."],["Teacher","And check every constraint, not just the volume. A design meeting one requirement and failing another is not a solution."]],
@@ -500,7 +500,7 @@ window.LESSONS=
  crit:"Mastery: a valid design with correct surface area and a second alternative offered. Reteach if constraints are ignored — the checklist habit is the fix, not more calculation practice.",
  support:["Provide a constraint checklist to tick before submitting.","Restrict to volume-only specs before adding constraints.","Permit cube-building to test designs physically."],
  extend:["Find the most material-efficient box for a volume of 1000 cm³. Is it always a cube?","Design packaging for six cylindrical cans. What shape wastes least space?"],
- access:["Touch: building candidate designs from cubes lets a student test a spec without calculating first.","Attention: the constraint checklist externalises the requirements rather than requiring them be held in mind.","Language: 'specification', 'constraint' and 'trade-off' are design vocabulary; introduce each with a worked example.","Vision: competing designs are drawn side by side at the same scale so the comparison is visual."]
+ access:["Touch: building candidate designs from cubes lets a student test a spec without calculating first.","Attention: the constraint checklist externalizes the requirements rather than requiring them be held in mind.","Language: 'specification', 'constraint' and 'trade-off' are design vocabulary; introduce each with a worked example.","Vision: competing designs are drawn side by side at the same scale so the comparison is visual."]
 },
 {
  day:14, short:"Mixed practice", title:"Mixed volume and surface area problems",
@@ -508,7 +508,7 @@ window.LESSONS=
  standards:["6.G.A.2","6.G.A.4"],
  vocab:[["Method selection","Deciding which of the unit's approaches applies — today's actual skill."],["Signal words","Fill, hold, paint, wrap, cover, capacity."],["Justify","State why the chosen method fits."],["Check","Plausibility and units, on every answer."]],
  materials:["Mixed problem cards","Unit cubes","Net-folding tool","Calculators"],
- warmup:{mins:5,text:"Post five unlabelled problems spanning the unit — volume, surface area, a net, a composite, and a working-backwards problem. Ask students to sort by method, not to solve. Compare sortings and discuss disagreements."},
+ warmup:{mins:5,text:"Post five unlabeled problems spanning the unit — volume, surface area, a net, a composite, and a working-backwards problem. Ask students to sort by method, not to solve. Compare sortings and discuss disagreements."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · sorting by method",
    moves:["Sort problem cards into five method piles.","Compare with another pair and discuss differences.","Identify the signal words that drove each decision.","Build a class signal-word list."],
@@ -525,10 +525,10 @@ window.LESSONS=
  ],
  guided:[["Box 6 by 4 by 5, painted. Which measure?","Surface area: 148"],["Same box, filled with water.","Volume: 120 cm³ = 0.12 L"],["Two 3-cubes joined, surface area.","90"],["V = 96, base 8 by 3. Find the height.","4"]],
  worksheet:[
-  {t:"A · Mixed, unlabelled",d:"Name the method, then solve.",wide:true,
-   items:["A crate 80 by 60 by 50 cm — how many litres does it hold?","A box 15 by 10 by 8 cm is to be wrapped. How much paper?","A cube has volume 216 cm³. Find its edge and its surface area.","A 6 by 4 by 3 block has a 2 by 2 by 2 cube joined on top. Find the total volume."]},
+  {t:"A · Mixed, unlabeled",d:"Name the method, then solve.",wide:true,
+   items:["A crate 80 by 60 by 50 cm — how many liters does it hold?","A box 15 by 10 by 8 cm is to be wrapped. How much paper?","A cube has volume 216 cm³. Find its edge and its surface area.","A 6 by 4 by 3 block has a 2 by 2 by 2 cube joined on top. Find the total volume."]},
   {t:"B · Harder",d:"Estimate first, then solve.",wide:true,
-   items:["A tank holds 30 litres with a base of 50 cm by 30 cm. Find its height.","A triangular prism has triangle base 8 cm, height 3 cm, and length 12 cm. Find its volume and surface area given triangle sides 5, 5, 8.","Two 4 by 4 by 4 cubes are joined. Find the volume and surface area."]},
+   items:["A tank holds 30 liters with a base of 50 cm by 30 cm. Find its height.","A triangular prism has triangle base 8 cm, height 3 cm, and length 12 cm. Find its volume and surface area given triangle sides 5, 5, 8.","Two 4 by 4 by 4 cubes are joined. Find the volume and surface area."]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["List three signal words and say which method each points to.","Write two problems about the same box, one volume and one surface area.","Which method did you find most reliable this unit, and why?"]}],
  exit:["Box 5 by 4 by 3, painted. Find the surface area.","Same box, filled. Find the volume.","Name one signal word and the method it points to."],
@@ -552,15 +552,15 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · one diagram per topic",
    moves:["On a single page, draw one diagram for each of the five station topics.","Annotate each with its formula and units.","Keep the page as the revision sheet.","Identify any diagram that could not be drawn and return to that station."],
    say:[["Teacher","One page, five diagrams, five formulas. Better than any notes you could copy."],["Teacher","A diagram you cannot draw names the topic to go back to."]],
-   readaloud:["Say the page aloud: 'Five diagrams across two rows. A prism split into layers; a prism with a fractional edge marked; a flat net of six squares; a net with each face's area labelled; and a composite solid with its join shaded.'"]},
+   readaloud:["Say the page aloud: 'Five diagrams across two rows. A prism split into layers; a prism with a fractional edge marked; a flat net of six squares; a net with each face's area labeled; and a composite solid with its join shaded.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · assessment",
    moves:["Complete the written assessment covering all fifteen days.","Self-mark section A against a displayed key.","Record scores by topic on the self-assessment grid.","Identify two weakest topics and write one specific next step for each."],
-   say:[["Teacher","Self-mark honestly. Confusing volume with surface area on your own paper is the same mix-up you’d mark wrong on someone else’s."],["Teacher","One specific next step per weak topic. 'Practise volume' is not a step. 'Rebuild three prisms from cubes and check the formula' is."]],
+   say:[["Teacher","Self-mark honestly. Confusing volume with surface area on your own paper is the same mix-up you’d mark wrong on someone else’s."],["Teacher","One specific next step per weak topic. 'Practice volume' is not a step. 'Rebuild three prisms from cubes and check the formula' is."]],
    watch:["Students whose self-assessment doesn’t match their station work. Check whether they’re confusing volume with surface area before assuming the arithmetic is the problem."]}
  ],
- guided:[["Prism 5 by 4 by 3. Volume and surface area.","60 cubic units; 94 square units"],["A box 20 by 20 by 10 cm. Capacity in litres.","4 L"],["Is a strip of six squares a valid cube net?","No — faces overlap."],["Two 3-cubes joined. Surface area.","90"]],
+ guided:[["Prism 5 by 4 by 3. Volume and surface area.","60 cubic units; 94 square units"],["A box 20 by 20 by 10 cm. Capacity in liters.","4 L"],["Is a strip of six squares a valid cube net?","No — faces overlap."],["Two 3-cubes joined. Surface area.","90"]],
  worksheet:[
-  {t:"A · Volume",d:"Include cubic units.",items:["6 by 5 by 4","base area 24, height 5","2½ by 4 by 2","triangular base area 18, length 7","V from 30 by 20 by 10 cm in litres","3 by 3 by 3"]},
+  {t:"A · Volume",d:"Include cubic units.",items:["6 by 5 by 4","base area 24, height 5","2½ by 4 by 2","triangular base area 18, length 7","V from 30 by 20 by 10 cm in liters","3 by 3 by 3"]},
   {t:"B · Surface area",d:"Include squared units.",items:["4 by 3 by 2","cube of side 5","6 by 4 by 3","cube of side 2","10 by 2 by 5","cube of side 7"]},
   {t:"C · Nets and composites",d:"Show every step.",wide:true,
    items:["Sketch two different valid cube nets and explain why a 2 by 3 block is not one.","A 6 by 4 by 2 block has a 2 by 2 by 2 cube on top. Find the volume and surface area.","A box has volume 144 cm³ and a base of 12 cm by 3 cm. Find its height."]},
