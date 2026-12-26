@@ -807,7 +807,7 @@ function rateLine(host){
       out.innerHTML=`${q(b,ub)} for ${q(a,ua)}. Step back along the line to <b>1 ${ua}</b>.<br>
         Unit rate: <b>${q(r,ub)} per ${ua}</b> &nbsp;(${fmt(b)} ÷ ${fmt(a)})<br>
         The other one: <b>${q(a/b,ua)} per ${ub}</b> &nbsp;(${fmt(a)} ÷ ${fmt(b)})<br>
-        <span style="color:${MUT}">Both are unit rates for the same situation. Which one you want depends on the question — read it before you divide, because dividing the wrong way round gives a number that looks fine.</span>`;
+        <span style="color:${MUT}">Both are unit rates for the same situation. Which one you want depends on the question — read it before you divide, because dividing the wrong way around gives a number that looks fine.</span>`;
       return;
     }
 

@@ -78,10 +78,13 @@ ok(new Set([.6,.55,13/20]).size===3&&/0\.6, 55%, 13\/20/.test(ask(4,2,/smallest 
 {const q=ask(5,18,/ribbon is cut into three/),m=q.match(/is (\d+) m longer.*is (\d+) m long\..*answers (\d+) m, (\d+) m and (\d+) m/)?.slice(1).map(Number)||[];
  ok(m[3]===2*m[2]&&m[4]===m[2]+m[0]&&m[2]+m[3]+m[4]===m[1],`the ribbon answer to check is right: ${m[2]} + ${m[3]} + ${m[4]} = ${m[1]}`);}
 
-console.log("\nUS spelling on every page");
+console.log("\nUS spelling and words on every page");
 {const UK=/(?<![A-Za-z])((pre|un|re)?label+led|(un)?labelling|(re)?model+led|modelling|travelled|totalling|cancelled|cancelling|signalled|levelled|levelling|\w*(met|lit|cent|theat)res?|centred|(un|two-)?colou?r(?<!color)\w*|(favou|flavou|behaviou|neighbou|honou)r\w*|practis\w+|judgements?|kin?aesthetic|maths|gr[e]y(scale)?|per cent|(analy|cataly)s(e|ed|es|ing)|(emphas|equal|external|factor|formal|general|memor|organ|reorgan|real|recogn|summar|synthes|verbal|visual|minim|maxim)is(e|ed|es|er|ing|ation|ational|abl[ey]))(?![A-Za-z])/gi;
  const files=fs.readdirSync(".").filter(f=>/\.html$/.test(f)||(/\.js$/.test(f)&&!/\.test\.js$|^net-fold-(3d|geometry)/.test(f)));
  files.forEach(f=>{const hit=[...new Set((fs.readFileSync(f,"utf8").match(UK)||[]))];if(hit.length)ok(false,`${f}: ${hit.slice(0,8).join(", ")}`);});
- ok(UK.test("labelled")&&files.length>20,`${files.length} files checked`);}
+ ok(UK.test("labelled")&&files.length>20,`${files.length} files checked`);
+ const words=/\b(petrol|cinema|autumn|sweets|nought|at the till|call-out|revision (sheet|priority)|squared paper|(show|check|own|written|the) working[.,?]|year [4-7] student|\d+ marks\)|self-mark\w*|(all the way|other way|wrong way|distance) round|lots of (\d|\$|x|n|each)|measuring jugs?|tick (box|each))/gi;
+ files.forEach(f=>{const hit=[...new Set((fs.readFileSync(f,"utf8").match(words)||[]))];if(hit.length)ok(false,`${f}: ${hit.slice(0,8).join(", ")}`);});
+ words.lastIndex=0;ok(words.test("7 lots of 9"),"US words too: gas, zero, graph paper, points, groups of");}
 
 console.log(fail?`\n${fail} FAILURES`:"\nall passed");process.exit(fail?1:0);
