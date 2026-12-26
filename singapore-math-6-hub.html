@@ -51,6 +51,8 @@ a{color:var(--ink-2)}
 @media(prefers-reduced-motion:reduce){.animate .bar-seg{animation:none}}
 
 /* ---------- sections ---------- */
+main{padding:0}
+main:focus{outline:none}
 section{padding:64px 0}
 .sec-head{margin:0 0 8px;font-family:var(--serif);font-weight:600;font-size:2rem;letter-spacing:-.01em;color:var(--ink)}
 .sec-sub{margin:0 0 34px;color:var(--muted);max-width:62ch}
@@ -331,10 +333,11 @@ a.unit:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to the units</a>
 
 <header class="hero">
   <div class="wrap">
-    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Toggle dark mode" style="margin-bottom:18px">🌙 Dark</button>
+    <button type="button" class="theme-toggle" data-theme-toggle aria-label="Dark mode" style="margin-bottom:18px">🌙 Dark</button>
   </div>
   <div class="wrap hero-grid">
     <div>
@@ -367,6 +370,7 @@ a.unit:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   </div>
 </header>
 
+<main id="main" tabindex="-1">
 <section class="year">
   <div class="wrap">
     <h2 class="sec-head">The year, drawn to scale</h2>
@@ -374,7 +378,7 @@ a.unit:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
     <div class="scale"><span>Week 1</span><span>Week 15</span><span>Week 30</span></div>
     <div class="yearbar" id="yearbar" role="tablist" aria-label="Curriculum units by teaching weeks"></div>
     <div class="brace" id="brace"></div>
-    <div class="readout" id="readout" role="region" aria-live="polite"></div>
+    <div class="readout" id="readout" role="tabpanel" tabindex="0"></div>
     <p class="sec-sub" style="margin-top:22px;font-size:.9rem">Six additional weeks are held back for cumulative review, reteaching and assessment, distributed across the year rather than banked at the end.</p>
   </div>
 </section>
@@ -458,6 +462,8 @@ a.unit:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
   </div>
 </section>
 
+</main>
+
 <footer><div class="wrap">Grade 6 Mathematics — Singapore CPA Curriculum. Keep unit files in the same folder as this page for the links to open.</div></footer>
 
 <script>
@@ -489,7 +495,7 @@ const readout=document.getElementById("readout");
 UNITS.forEach((u,i)=>{
   const b=document.createElement("button");
   b.className="useg"; b.style.background=u.c; b.style.flex=u.w;
-  b.setAttribute("role","tab"); b.setAttribute("aria-selected","false");
+  b.type="button"; b.id="year-"+u.n; b.setAttribute("role","tab"); b.setAttribute("aria-controls","readout");
   b.innerHTML=`<span class="n">${u.n}</span><span class="w">${u.w} wks</span>`;
   b.setAttribute("aria-label",`Unit ${u.n}: ${u.title}. ${u.w} weeks, ${u.days} days.`);
   b.addEventListener("click",()=>select(i));
@@ -498,9 +504,18 @@ UNITS.forEach((u,i)=>{
   const s=document.createElement("span"); s.style.flex=u.w; s.textContent=u.w>2?u.days+"d":""; brace.appendChild(s);
 });
 
+/* one stop for the Tab key; the arrow keys walk along the year */
+bar.addEventListener("keydown",e=>{
+  const n=UNITS.length,i=[...bar.children].indexOf(document.activeElement);if(i<0)return;
+  const to={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[e.key];
+  if(to===undefined)return;
+  e.preventDefault();bar.children[to].focus();
+});
+
 function select(i){
   const u=UNITS[i];
-  [...bar.children].forEach((el,j)=>el.setAttribute("aria-selected",j===i?"true":"false"));
+  [...bar.children].forEach((el,j)=>{el.setAttribute("aria-selected",j===i?"true":"false");el.tabIndex=j===i?0:-1;});
+  readout.setAttribute("aria-labelledby",bar.children[i].id);
   readout.style.borderLeftColor=u.c;
   readout.innerHTML=`<h3>Unit ${u.n} — ${u.title}</h3><p>${u.blurb}</p>
     <div class="tags">${u.tags.map(t=>`<span class="tag">${t}</span>`).join("")}
@@ -529,7 +544,7 @@ if(!(window.matchMedia("(prefers-reduced-motion: reduce)").matches)){
 })();
 </script>
 <footer style="text-align:center;padding:24px 26px 40px;font-family:var(--mono);font-size:.78rem;color:var(--muted)">
-  <div class="kind"><div class="kind-art"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shared-world-still.svg"><img id="kind-img" src="shared-world.svg" data-anim="shared-world.svg" data-still="shared-world-still.svg" width="132" height="88" alt="Two people face to face, drawn exactly alike, with the world between them inside a ring of stars, and the Moon carrying a small olive branch."></picture><button type="button" class="kind-toggle" aria-controls="kind-img" data-pause="Pause animation" data-play="Play animation" hidden>Pause animation</button></div><p><b>We're wired to look out for each other.</b><br><i>Human by nature, kind by choice.</i></p></div>
+  <div class="kind"><div class="kind-art"><picture><source media="(prefers-reduced-motion: reduce)" srcset="shared-world-still.svg"><img id="kind-img" src="shared-world-still.svg" data-anim="shared-world.svg" data-still="shared-world-still.svg" width="132" height="88" alt="Two people face to face, drawn exactly alike, with the world between them inside a ring of stars, and the Moon carrying a small olive branch."></picture><button type="button" class="kind-toggle" aria-controls="kind-img" data-pause="Pause animation" data-play="Play animation" hidden>Play animation</button></div><p><b>We're wired to look out for each other.</b><br><i>Human by nature, kind by choice.</i></p></div>
   Curriculum Designer &amp; Developer: David Petry, developed in collaboration with Claude (Anthropic), Sept. 2026
 </footer>
 <script src="shared-world.js" defer></script>

@@ -1,7 +1,9 @@
 # MANIFEST — Grade 6 Singapore Math (CPA)
 
 **Bundle version:** complete (through-u10)
-**Built:** 2026-12-22 — tools explain numbers they can't use instead of
+**Built:** 2026-12-26 — every day has its own address, guided answers stay hidden
+until asked for, keyboard focus follows the lesson, and the footer mark rests until
+played. Earlier: 2026-12-22 — tools explain numbers they can't use instead of
 swapping them, power blocks shows three factors for every base, unused controls
 stay hidden, and gridlines and labels are easier to see. Earlier: 2026-12-10 — the hub's animated footer mark gets a Pause/Play button and holds still under reduce motion. Earlier the same day: footer mark and tagline ("We're wired to look out for each other.") on the hub and every unit page, from two self-contained SVG files. Earlier: 2026-10-20 — light theme moved to warm sandstone (no bright
 white), and sizes brought to Apple's Human Interface Guidelines
@@ -37,8 +39,8 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 20,704 | `516cf12fdb942b17` |
-| `README.md` | 8,805 | `8864275dabf80af0` |
+| `CLAUDE.md` | 21,039 | `ef2c8191fe7c1b9e` |
+| `README.md` | 9,016 | `0df54f05ce13b990` |
 | `angle-chase.js` | 12,044 | `135d7fd28450f885` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
 | `balance-scale.js` | 10,953 | `2801ed8c57ccea85` |
@@ -48,8 +50,8 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `coord-plane.js` | 15,181 | `e0acc6fd1cab37b2` |
 | `integer-line.js` | 17,418 | `fbefa3230334fd50` |
 | `coord-plane.test.js` | 6,342 | `2799e846a18cf49c` |
-| `curriculum-core.js` | 61,494 | `dfea3eecd243ba24` |
-| `curriculum.css` | 33,001 | `3710cb388a50ab95` |
+| `curriculum-core.js` | 63,162 | `a9df5d75095e6855` |
+| `curriculum.css` | 33,785 | `ff979e616683bac6` |
 | `dist-builder.js` | 11,663 | `f05c3d5dfe1113bf` |
 | `dist-builder.test.js` | 4,754 | `9c896f43bb2f3e5c` |
 | `net-fold-3d.js` | 546,173 | `b821900a338331a8` |
@@ -57,27 +59,28 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `net-fold-geometry.test.js` | 5,345 | `3f30d719a1e857b2` |
 | `net-fold.js` | 12,321 | `d260d9fbda0188ba` |
 | `net-fold.test.js` | 7,044 | `aba29e98162242e1` |
-| `singapore-math-6-hub.html` | 32,191 | `6f4bb837aba70228` |
+| `singapore-math-6-hub.html` | 32,790 | `72ca4e05ee4110be` |
 | `test-unit.js` | 4,235 | `760c86dcdd48f57f` |
-| `theme-toggle.js` | 1,187 | `18c8994a2a613f0c` |
+| `theme-toggle.js` | 1,279 | `3aa9efd4a21a4573` |
 | `tool-checks.test.js` | 10,406 | `3c02695112ffc83a` |
-| `unit-01-whole-numbers-and-operations.html` | 63,352 | `443ff42414a1e5af` |
-| `unit-02-fractions-and-decimals.html` | 159,833 | `eec6ace93e38303f` |
-| `unit-03-ratio-and-rate.html` | 104,470 | `ef8a2e8750531acc` |
-| `unit-04-percentage.html` | 88,283 | `49e7a23d1b3a61f1` |
-| `unit-05-algebra.html` | 127,671 | `b09a84426a2b4d57` |
-| `unit-06-angles-and-figures.html` | 96,677 | `8852059877ba1185` |
-| `unit-07-circles.html` | 94,096 | `beb4570ae09f8763` |
-| `unit-08-volume.html` | 84,222 | `457d3bb7fcf95e52` |
-| `unit-09-data-and-statistics.html` | 106,436 | `6b3e2e0b3d67750c` |
-| `unit-10-integers-and-coordinates.html` | 98,087 | `8a260dd0b0c77936` |
-| `unit-template.html` | 5,860 | `65b0eff7c44c47f1` |
+| `unit-01-whole-numbers-and-operations.html` | 63,345 | `7a7ff5fd6391c3d9` |
+| `unit-02-fractions-and-decimals.html` | 159,849 | `30c33ca0e2a92060` |
+| `unit-03-ratio-and-rate.html` | 104,463 | `f46f9e7a6de1c32c` |
+| `unit-04-percentage.html` | 88,276 | `d459b8e5abb23673` |
+| `unit-05-algebra.html` | 127,664 | `33c7aca240881b7d` |
+| `unit-06-angles-and-figures.html` | 96,670 | `b71c0518754a24ae` |
+| `unit-07-circles.html` | 94,089 | `c966311a17fc711e` |
+| `unit-08-volume.html` | 84,215 | `b0dda10f87369039` |
+| `unit-09-data-and-statistics.html` | 106,429 | `51e635925ce87924` |
+| `unit-10-integers-and-coordinates.html` | 98,080 | `ba1bcdfc2a46ab5b` |
+| `unit-template.html` | 5,853 | `b3445f5bbd71f15a` |
 | `shared-world.svg` | 19,834 | `3df3d75f35ceb91b` |
 | `shared-world-still.svg` | 17,634 | `b59ceea9f5d0eb8b` |
-| `shared-world.js` | 924 | `7f3b43d3acd15e18` |
-| `number-tricks.html` | 4,605 | `6ff2365bf66648ff` |
-| `number-tricks.js` | 30,165 | `731c41ce5bbec1d0` |
+| `shared-world.js` | 1,028 | `2ba6054e3cab8271` |
+| `number-tricks.html` | 4,334 | `5c77ab0569e830c6` |
+| `number-tricks.js` | 30,349 | `9c5bcdf1121a662c` |
 | `number-tricks.test.js` | 6,096 | `a341232805879191` |
+| `navigation.test.js` | 5,539 | `086ecf54952434c5` |
 
 ## Unit status
 

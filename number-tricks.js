@@ -297,6 +297,7 @@ function show(i,moved){
 }
 const at=()=>{const i=PAGES.findIndex(p=>"#"+p.id===location.hash);return i;};
 function go(i){location.hash=PAGES[i].id;}
+document.querySelector(".skip").addEventListener("click",e=>{e.preventDefault();const h=content.querySelector("h2");h.focus({preventScroll:true});h.scrollIntoView({block:"start"});});
 prev.addEventListener("click",()=>{if(cur>0)go(cur-1);});
 next.addEventListener("click",()=>{if(cur<PAGES.length-1)go(cur+1);});
 window.addEventListener("hashchange",()=>{const i=at();if(i>-1&&i!==cur)show(i,true);});

@@ -1,6 +1,8 @@
-/* Footer mark: lets a reader pause or play the animated sky (WCAG 2.2.2).
+/* Footer mark: at rest until a reader presses Play; the same button stops it
+   (WCAG 2.2.2, and nothing on these pages moves by itself).
    "Reduce motion" needs no script: the page's <picture> serves the still image.
-   Remembers nothing between visits. */
+   Every visit starts at rest, so there is
+   nothing to remember or store. */
 (function () {
   var btn = document.querySelector(".kind-toggle");
   if (!btn) return;
@@ -8,7 +10,7 @@
   if (!img) return;
   var anim = img.getAttribute("data-anim"), still = img.getAttribute("data-still");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var playing = true;
+  var playing = false;
   function show() { btn.hidden = reduce.matches; }
   function render() {
     img.src = playing ? anim : still;
