@@ -221,6 +221,8 @@ ol.probs li,ul.probs li{margin-bottom:9px;font-size:1rem}
 .ws-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:7px 20px;margin:0;padding:0;list-style:none;counter-reset:q}
 .ws-items li{font-size:1rem;padding-left:26px;position:relative;font-family:var(--mono)}
 .ws-items li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;color:var(--muted);font-size:.85rem}
+/* the digit a question asks about: weight alone is easy to miss */
+.ws-items b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
 .ws-items.wide{grid-template-columns:1fr}
 .ws-items.wide li{font-family:var(--sans);margin-bottom:8px}
 

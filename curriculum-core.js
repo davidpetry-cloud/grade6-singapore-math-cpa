@@ -36,7 +36,7 @@ function placeValue(host){
   const box=el("div","tool");
   box.innerHTML=`<h3>Place-value builder<span class="mins">tool</span></h3>
     <p class="sense">touch · trading</p>
-    <p class="how">Add discs to any column. When a column reaches ten, the discs trade automatically for one disc in the column to its left — the same move students make by hand. Nothing is ever "added as a zero".</p>
+    <p class="how">Add discs to any column. When a column reaches ten, those ten discs trade for one disc in the column to the left, just as you do by hand. Nothing is ever "added as a zero".</p>
     <div class="ctl">
       <button class="btn go" data-a="ex1">Build 3,450,000</button>
       <button class="btn" data-a="ex2">Build 7,070,700</button>
@@ -225,7 +225,7 @@ function stepper(host){
   const box=el("div","tool");
   box.innerHTML=`<h3>Expression stepper<span class="mins">tool</span></h3>
     <p class="sense">symbol · one step at a time</p>
-    <p class="how">One operation per line, exactly as students are asked to write it. The highlighted operation is the one about to happen, and the label says why it goes next.</p>
+    <p class="how">Each line does one operation, just as you write it on paper. The highlighted operation comes next, and the label says why.</p>
     <div class="ctl">
       <label for="ex">expression</label>
       <input id="ex" type="text" value="4 + 3 * 2">
