@@ -22,7 +22,7 @@ MANIFEST.md                  checksums + unit status snapshot
 unit-01-…html, unit-02-…html
 shared-world.svg             footer mark, animated (hub only); holds still with reduce motion
 shared-world-still.svg       footer mark, still (unit pages)
-shared-world.js              Pause/Play button for the hub's animated mark (WCAG 2.2.2); remembers nothing
+shared-world.js              Play/Pause button for the hub's mark, which rests until played (WCAG 2.2.2); stores nothing
 ```
 
 Everything stays in one folder. Links and shared assets break otherwise.
@@ -113,6 +113,11 @@ trades looks against readability, readability wins.
 - **Reduced motion is respected.** Check
   `window.matchMedia("(prefers-reduced-motion: reduce)").matches` before
   animating.
+- **Nothing moves by itself.** Motion starts when someone asks for it.
+- **Every day has an address** (`unit-….html#day-7`). A new lesson moves focus to
+  its heading, and the page title names the day (`navigation.test.js`).
+- **Guided answers start hidden,** because the page may be projected; print shows
+  them all.
 - **Colour is never the only cue.** Pair it with labels, patterns, or length.
   Guide lines drawn over mixed backgrounds must pick their stroke by what they
   sit on — a white line vanishes on unshaded paper. This has bitten us once.

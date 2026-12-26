@@ -548,7 +548,7 @@ function decimalGrid(host){
         <option value="mul">multiplying</option>
       </select>
       <label for="dga">first</label><input id="dga" type="number" value="0.4" step="0.01" min="0" max="9">
-      <span id="dgops" hidden><select id="dgop"><option value="+">+</option><option value="-">−</option></select></span>
+      <span id="dgops" hidden><select id="dgop" aria-label="Operation"><option value="+">+</option><option value="-">−</option></select></span>
       <span id="dgb2" hidden><label for="dgb">second</label><input id="dgb" type="number" value="0.25" step="0.01" min="0" max="9"></span>
       <button class="btn go" id="dggo">Shade it</button>
     </div>
@@ -959,15 +959,32 @@ Object.assign(window.MathTools,{
 /* ===== lesson renderer ===== */
 (function(){
 const nav=document.getElementById("daynav"),content=document.getElementById("content"),side=document.getElementById("side");
-let cur=0;
+let cur=-1;
 const U=window.UNIT||{number:1,minutes:55,tools:{}};
 
 LESSONS.forEach((L,i)=>{
   const b=document.createElement("button");
   b.innerHTML=`<span class="d">Day ${L.day}</span><span>${L.short}</span>`;
-  b.addEventListener("click",()=>show(i));
+  b.addEventListener("click",()=>go(i));
   nav.appendChild(b);
 });
+
+/* Each day has its own address (…html#day-7), so a refresh stays put, Back works
+   and a teacher can link to one lesson. */
+const at=()=>location.hash?LESSONS.findIndex(L=>"#day-"+L.day===location.hash):0;
+/* draw first, then set the address; hashchange sees nothing left to do */
+function go(i){if(i!==cur)show(i);land();location.hash="day-"+LESSONS[i].day;}
+window.addEventListener("hashchange",()=>{const i=at();if(i>-1&&i!==cur){show(i);land();}});
+const pageTitle=document.title;
+const calm=()=>!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* A new lesson starts at its heading, for eyes, keyboard and screen reader alike */
+function land(){
+  const h=content.querySelector("h2");h.focus({preventScroll:true});
+  window.scrollTo({top:0,behavior:calm()?"auto":"smooth"});
+}
+const skip=document.createElement("a");skip.className="skip";skip.href="#content";skip.textContent="Skip to the lesson";
+skip.addEventListener("click",e=>{e.preventDefault();const h=content.querySelector("h2");h.focus({preventScroll:true});h.scrollIntoView({block:"start"});});
+document.body.prepend(skip);
 
 function stageBlock(s){
   return `<div class="block ${s.k}">
@@ -987,7 +1004,7 @@ function show(i){
   content.innerHTML=`
   <div class="hd">
     <p class="eyebrow">Unit ${U.number} · Day ${L.day} of ${LESSONS.length} · ${U.minutes} minutes</p>
-    <h2>${L.title}</h2>
+    <h2 tabindex="-1">${L.title}</h2>
     <div class="obj"><p><b>Objective.</b> ${L.objective}</p></div>
   </div>
 
@@ -1003,7 +1020,8 @@ function show(i){
   <div class="block">
     <h3>Guided practice<span class="mins">${U.guidedMins||8} min</span></h3>
     <p class="sense">whole class · whiteboards</p>
-    <ol class="probs">${L.guided.map(([q,a])=>`<li>${q}<span class="ans">→ ${a}</span></li>`).join("")}</ol>
+    <button type="button" class="btn" id="ansbtn" aria-controls="guided">Show answers</button>
+    <ol class="probs closed" id="guided">${L.guided.map(([q,a])=>`<li>${q}<span class="ans">→ ${a}</span></li>`).join("")}</ol>
   </div>
 
   <div class="block w">
@@ -1033,9 +1051,14 @@ function show(i){
 
   document.getElementById("prev").disabled=i===0;
   document.getElementById("next").disabled=i===LESSONS.length-1;
-  window.scrollTo({top:0,behavior:(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)?"auto":"smooth"});
+  /* students may be looking at the same screen, so answers wait to be asked for */
+  const ab=document.getElementById("ansbtn"),gl=document.getElementById("guided");
+  ab.addEventListener("click",()=>{ab.textContent=gl.classList.toggle("closed")?"Show answers":"Hide answers";});
+  document.title=`Day ${L.day}: ${L.short.replace(/<[^>]+>/g,"")} | ${pageTitle}`;
+  const tab=nav.children[i];
+  nav.scrollLeft=tab.offsetLeft-nav.offsetLeft-(nav.clientWidth-tab.offsetWidth)/2;
 }
-document.getElementById("prev").addEventListener("click",()=>show(cur-1));
-document.getElementById("next").addEventListener("click",()=>show(cur+1));
-show(0);
+document.getElementById("prev").addEventListener("click",()=>{if(cur>0)go(cur-1);});
+document.getElementById("next").addEventListener("click",()=>{if(cur<LESSONS.length-1)go(cur+1);});
+show(Math.max(0,at()));
 })();

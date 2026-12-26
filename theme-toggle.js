@@ -10,8 +10,9 @@
 
   function sync(btn){
     var dark=root.getAttribute("data-theme")==="dark";
-    btn.setAttribute("aria-pressed", String(dark));
+    /* the button names the theme it switches to, on screen and aloud */
     btn.textContent = dark ? "☀ Light" : "🌙 Dark";
+    btn.setAttribute("aria-label", dark ? "Light mode" : "Dark mode");
   }
 
   document.addEventListener("DOMContentLoaded", function(){

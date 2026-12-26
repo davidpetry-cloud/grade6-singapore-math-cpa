@@ -22,6 +22,10 @@ docs/3d-tools.md                   design standard for 3D tools
 
 Keep every file in the same folder or the links and shared assets break.
 
+**Linking to one lesson:** add the day to the unit's address, for example
+`unit-07-circles.html#day-3`. Guided practice answers stay hidden until you press
+**Show answers**; printed copies always include them.
+
 ## Building a new unit
 
 1. Copy `unit-template.html` to `unit-NN-slug.html`.

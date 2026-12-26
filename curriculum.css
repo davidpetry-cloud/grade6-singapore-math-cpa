@@ -127,6 +127,11 @@ html{font-size:106.25%}
 body{margin:0;background:var(--paper);color:var(--text);font-family:var(--sans);font-size:1rem;line-height:1.62;-webkit-font-smoothing:antialiased;transition:background-color .2s,color .2s;
   /* a word too long for its column (at 200% text) breaks instead of spilling */
   overflow-wrap:break-word}
+/* first stop for the keyboard: jump past the header and the day buttons */
+.skip{position:absolute;left:16px;top:-90px;z-index:5;background:var(--card);color:var(--ink);padding:12px 18px;border-radius:14px 4px 14px 4px;font-weight:600;min-height:44px}
+.skip:focus{top:12px}
+/* headings take focus when a lesson opens; they are not controls, so no ring */
+h2[tabindex="-1"]:focus{outline:none}
 :focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:3px}
 a{color:var(--ink-2)}
 /* Exponents never drop below the 12.5px floor (a browser's default shrinks a
@@ -203,6 +208,9 @@ main{padding:34px 0 70px}
 
 ol.probs,ul.probs{margin:0;padding-left:20px}
 ol.probs li,ul.probs li{margin-bottom:9px;font-size:1rem}
+/* hidden on screen until asked for; the printed teacher copy always has them */
+@media screen{.probs.closed .ans{display:none}}
+#ansbtn{margin:0 0 14px}
 .ans{font-family:var(--mono);font-size:1em;font-weight:600;color:var(--teal-text);margin-left:6px}
 
 .ws-sec{margin-bottom:18px}
@@ -260,7 +268,7 @@ ol.probs li,ul.probs li{margin-bottom:9px;font-size:1rem}
   }
   .top{background:#fff;color:#000;border-bottom:2px solid #000;background-image:none}
   .top h1,.facts b{color:#000}.facts,.top .sub{color:#333}
-  .daynav,.pager,.printbtn,.back,.theme-toggle{display:none}
+  .daynav,.pager,.printbtn,.back,.theme-toggle,.skip,#ansbtn{display:none}
   body{background:#fff;font-size:11pt}
   .block,.card{break-inside:avoid;border:1px solid #999}
   .exit{background:#fff;color:#000;border:1px solid #999}
@@ -290,7 +298,7 @@ header.top h1{font-optical-sizing:auto;letter-spacing:-.025em}
 header.top .facts{gap:10px}
 /* solid, so the rosette pattern never shows through text */
 header.top .facts > span{padding:6px 12px;border:1px solid oklch(1 0 0 / .16);border-radius:var(--petal-sm);background:color-mix(in oklch, var(--header-bg), white 7%)}
-.daynav{border-top:1px solid oklch(1 0 0 / .12);gap:4px;padding-top:8px;scroll-snap-type:x proximity}
+.daynav{border-top:1px solid oklch(1 0 0 / .12);gap:4px;padding-top:8px;scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:oklch(1 0 0 / .35) transparent}
 .daynav button{border-radius:12px 12px 0 0;scroll-snap-align:start;transition:color .2s, background .25s, transform .3s var(--ease)}
 .daynav button:hover{background:oklch(1 0 0 / .06)}
 .daynav button[aria-current="true"]{background:oklch(1 0 0 / .1);border-bottom-width:4px}
@@ -503,3 +511,5 @@ input[type=range]{min-height:44px;background:transparent}
 .kind-art picture{display:block}
 .kind-toggle{min-height:44px;padding:0 16px;font-family:var(--sans);font-size:.85rem;font-weight:600;color:var(--ink);background:var(--card);border:2px solid var(--ink-3);border-radius:999px;cursor:pointer}
 .kind-toggle:hover{background:var(--paper)}
+/* on phones the words go under the picture instead of into a sliver beside it */
+@media(max-width:480px){.kind{flex-direction:column;text-align:center}}
