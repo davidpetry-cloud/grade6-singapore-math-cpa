@@ -57,7 +57,7 @@ function mount(host, cells) {
     <p class="note" id="${id}-keys" style="margin-top:6px">Drag the picture, or click it and use the arrow keys, to turn it.</p>
     <div class="ctl" style="margin-top:12px">
       <label for="${id}-r">Fold</label>
-      <input type="range" id="${id}-r" min="0" max="100" step="1" value="0" style="flex:1 1 160px;min-height:44px;accent-color:#1F8A7D">
+      <input type="range" id="${id}-r" min="0" max="100" step="1" value="0" style="flex:1 1 160px;min-height:44px;accent-color:var(--teal)">
       <output for="${id}-r" id="${id}-o" style="font-family:var(--mono);min-width:4ch">0%</output>
       <button type="button" class="btn go" data-a="up">Fold up</button>
       <button type="button" class="btn" data-a="flat">Lay flat</button>
@@ -88,6 +88,14 @@ function mount(host, cells) {
 
   const faceGeo = new PlaneGeometry(0.97, 0.97), edgeGeo = new EdgesGeometry(new PlaneGeometry(1, 1));
   const edgeMat = new LineBasicMaterial({ color: INK });
+  /* the edges must show against the page, so they follow the theme */
+  const paint = () => {
+    const c = getComputedStyle(host).getPropertyValue("--d-ink").trim();
+    edgeMat.color.set(/^#[0-9a-f]{6}$/i.test(c) ? c : INK);
+  };
+  paint();
+  const theme = new MutationObserver(() => { paint(); draw(); });
+  theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   const plain = new MeshStandardMaterial({ color: TEAL, roughness: .65, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   const hatched = new MeshStandardMaterial({ color: 0xffffff, map: hatch(), roughness: .65, side: DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
   const holders = tree.map(node => {
@@ -221,6 +229,7 @@ function mount(host, cells) {
   function destroy() {
     cancelAnimationFrame(anim); cancelAnimationFrame(frame);
     if (ro) ro.disconnect();
+    theme.disconnect();
     faceGeo.dispose(); edgeGeo.dispose(); edgeMat.dispose(); plain.dispose();
     if (hatched.map) hatched.map.dispose();
     hatched.dispose();

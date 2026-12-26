@@ -48,7 +48,7 @@
 window.__EXTRA_TOOLS__=Object.assign(window.__EXTRA_TOOLS__||{},(function(){
 const rm=()=>(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
-const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", ROSE="#AA4429", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
+const T="var(--d-teal)", A="var(--d-amber)", P="var(--d-peri)", INK="var(--d-ink)", MUT="var(--d-muted)", ROSE="var(--d-rose)", tx=c=>({"var(--d-teal)":"var(--d-teal-text)","var(--d-amber)":"var(--d-amber-text)","var(--d-peri)":"var(--d-peri-text)","var(--d-rose)":"var(--d-rose-text)"})[c]||c;
 const LETTERS="ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 /* Drawn at the width the screen really gives (one unit = one pixel), so text
    stays 13px on a phone. Same helpers as curriculum-core.js. */
@@ -57,7 +57,7 @@ const wide=(t,fs=13)=>String(t).length*fs*.6;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
 const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
-const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+const HALO='stroke="var(--d-ground)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
 const halo=t=>t.replace(/<text/g,`<text ${HALO}`);
 
 function quadrant(x,y){
@@ -120,8 +120,8 @@ function coordPlane(host){
     let s="";
     for(let i=-RANGE;i<=RANGE;i++){
       const major=i===0;
-      s+=`<line x1="${px(i)}" y1="${py(-RANGE)}" x2="${px(i)}" y2="${py(RANGE)}" stroke="${major?INK:'#857D6A'}" stroke-width="${major?2:1}"/>`;
-      s+=`<line x1="${px(-RANGE)}" y1="${py(i)}" x2="${px(RANGE)}" y2="${py(i)}" stroke="${major?INK:'#857D6A'}" stroke-width="${major?2:1}"/>`;
+      s+=`<line x1="${px(i)}" y1="${py(-RANGE)}" x2="${px(i)}" y2="${py(RANGE)}" stroke="${major?INK:'var(--d-grid)'}" stroke-width="${major?2:1}"/>`;
+      s+=`<line x1="${px(-RANGE)}" y1="${py(i)}" x2="${px(RANGE)}" y2="${py(i)}" stroke="${major?INK:'var(--d-grid)'}" stroke-width="${major?2:1}"/>`;
     }
     for(let i=-RANGE;i<=RANGE;i+=CELL<14?4:2){
       if(i!==0)s+=`<text x="${px(i)}" y="${py(0)+18}" ${HALO} font-family="Lexend" font-size="13" fill="${MUT}" text-anchor="middle">${i}</text>`;
@@ -134,7 +134,7 @@ function coordPlane(host){
   /* on a narrow screen the name alone: the pair is in the list below */
   function dot(x,y,fill,label){
     const t=label?(VW<420?label:`${label} (${x}, ${y})`):"";
-    return `<circle cx="${px(x)}" cy="${py(y)}" r="6.5" fill="${fill}" stroke="#F2E9DA" stroke-width="1.5"/>` +
+    return `<circle cx="${px(x)}" cy="${py(y)}" r="6.5" fill="${fill}" stroke="var(--d-card)" stroke-width="1.5"/>` +
       (t?`<text x="${clamp(px(x),wide(t,14)/2+1,VW-wide(t,14)/2-1)}" y="${py(y)+(y>=7?24:-12)}" ${HALO} font-family="Lexend" font-size="14" font-weight="600" fill="${tx(fill)}" text-anchor="middle">${t}</text>`:"");
   }
 

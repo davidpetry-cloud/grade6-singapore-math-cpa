@@ -1,7 +1,7 @@
 # MANIFEST — Grade 6 Singapore Math (CPA)
 
 **Bundle version:** complete (through-u10)
-**Built:** 2026-12-26 — every day has its own address, guided answers stay hidden
+**Built:** 2026-12-26 — the tools have true dark versions. Earlier the same day: every day has its own address, guided answers stay hidden
 until asked for, keyboard focus follows the lesson, and the footer mark rests until
 played. Earlier: 2026-12-22 — tools explain numbers they can't use instead of
 swapping them, power blocks shows three factors for every base, unused controls
@@ -39,40 +39,40 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 21,039 | `ef2c8191fe7c1b9e` |
-| `README.md` | 9,016 | `0df54f05ce13b990` |
-| `angle-chase.js` | 12,044 | `135d7fd28450f885` |
+| `CLAUDE.md` | 21,231 | `92bbdcdf0e1d6dcb` |
+| `README.md` | 9,042 | `982087700d0c5517` |
+| `angle-chase.js` | 12,165 | `d6b20e5107d0f5c4` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
-| `balance-scale.js` | 10,953 | `2801ed8c57ccea85` |
+| `balance-scale.js` | 11,081 | `2a175363bd27f8dc` |
 | `balance-scale.test.js` | 3,260 | `18d60ecff41e5566` |
-| `circle-tools.js` | 13,100 | `359b02d4eaea16b5` |
+| `circle-tools.js` | 13,227 | `8021d349117e0600` |
 | `circle-tools.test.js` | 3,842 | `458c1ec1afe4c5d9` |
-| `coord-plane.js` | 15,181 | `e0acc6fd1cab37b2` |
-| `integer-line.js` | 17,418 | `fbefa3230334fd50` |
+| `coord-plane.js` | 15,314 | `1cd2321dfa27b31f` |
+| `integer-line.js` | 17,515 | `72385c5287f1575e` |
 | `coord-plane.test.js` | 6,342 | `2799e846a18cf49c` |
-| `curriculum-core.js` | 63,162 | `a9df5d75095e6855` |
-| `curriculum.css` | 33,785 | `ff979e616683bac6` |
-| `dist-builder.js` | 11,663 | `f05c3d5dfe1113bf` |
+| `curriculum-core.js` | 63,424 | `91aef4b5656d4fa8` |
+| `curriculum.css` | 33,806 | `55e27c3597d8bb20` |
+| `dist-builder.js` | 11,808 | `dd38bed27eb1329b` |
 | `dist-builder.test.js` | 4,754 | `9c896f43bb2f3e5c` |
-| `net-fold-3d.js` | 546,173 | `b821900a338331a8` |
+| `net-fold-3d.js` | 546,428 | `f7e48eab3a4debde` |
 | `net-fold-geometry.js` | 5,495 | `9751f04a7ef274d3` |
 | `net-fold-geometry.test.js` | 5,345 | `3f30d719a1e857b2` |
-| `net-fold.js` | 12,321 | `d260d9fbda0188ba` |
+| `net-fold.js` | 12,424 | `c395d134cc2df8f0` |
 | `net-fold.test.js` | 7,044 | `aba29e98162242e1` |
 | `singapore-math-6-hub.html` | 32,790 | `72ca4e05ee4110be` |
 | `test-unit.js` | 4,235 | `760c86dcdd48f57f` |
 | `theme-toggle.js` | 1,279 | `3aa9efd4a21a4573` |
 | `tool-checks.test.js` | 10,406 | `3c02695112ffc83a` |
 | `unit-01-whole-numbers-and-operations.html` | 63,345 | `7a7ff5fd6391c3d9` |
-| `unit-02-fractions-and-decimals.html` | 159,849 | `30c33ca0e2a92060` |
-| `unit-03-ratio-and-rate.html` | 104,463 | `f46f9e7a6de1c32c` |
+| `unit-02-fractions-and-decimals.html` | 150,967 | `4e78cb1c1fe738d3` |
+| `unit-03-ratio-and-rate.html` | 93,864 | `33d88a2f48a3ea5b` |
 | `unit-04-percentage.html` | 88,276 | `d459b8e5abb23673` |
-| `unit-05-algebra.html` | 127,664 | `33c7aca240881b7d` |
-| `unit-06-angles-and-figures.html` | 96,670 | `b71c0518754a24ae` |
-| `unit-07-circles.html` | 94,089 | `c966311a17fc711e` |
+| `unit-05-algebra.html` | 127,792 | `48093749f957352a` |
+| `unit-06-angles-and-figures.html` | 96,791 | `1c74ce321cfe0cd9` |
+| `unit-07-circles.html` | 94,216 | `e657f2d234acea1f` |
 | `unit-08-volume.html` | 84,215 | `b0dda10f87369039` |
-| `unit-09-data-and-statistics.html` | 106,429 | `51e635925ce87924` |
-| `unit-10-integers-and-coordinates.html` | 98,080 | `ba1bcdfc2a46ab5b` |
+| `unit-09-data-and-statistics.html` | 106,574 | `3da14b643b9d0ef3` |
+| `unit-10-integers-and-coordinates.html` | 98,213 | `6b6e5253f076b7e3` |
 | `unit-template.html` | 5,853 | `b3445f5bbd71f15a` |
 | `shared-world.svg` | 19,834 | `3df3d75f35ceb91b` |
 | `shared-world-still.svg` | 17,634 | `b59ceea9f5d0eb8b` |
@@ -81,6 +81,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `number-tricks.js` | 30,349 | `9c5bcdf1121a662c` |
 | `number-tricks.test.js` | 6,096 | `a341232805879191` |
 | `navigation.test.js` | 5,539 | `086ecf54952434c5` |
+| `tool-colours.test.js` | 2,907 | `8d275d365306edee` |
 
 ## Unit status
 

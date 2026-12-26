@@ -5,7 +5,7 @@
    with "integerLine:moves" in UNIT.tools. Declare before curriculum-core.js. */
 window.__EXTRA_TOOLS__=Object.assign(window.__EXTRA_TOOLS__||{},(function(){
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
-const T="#1F8A7D", TD="#136155", AD="#7E520E", PD="#4A5590", INK="#1B3A5C", MUT="#4A5D72", EDGE="#96630E";
+const T="var(--d-teal)", TD="var(--d-teal-text)", AD="var(--d-amber-text)", PD="var(--d-peri-text)", INK="var(--d-ink)", MUT="var(--d-muted)", EDGE="var(--d-amber-line)";
 /* Drawn at the width the screen really gives (one unit = one pixel), so text
    stays 13px on a phone. Same helpers as curriculum-core.js. */
 const room=(svg,max=700)=>Math.max(200,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
@@ -13,7 +13,7 @@ const wide=(t,fs=13)=>String(t).length*fs*.6;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
 const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
-const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+const HALO='stroke="var(--d-ground)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
 const halo=t=>t.replace(/<text/g,`<text ${HALO}`);
 const fix=v=>+v.toFixed(6);
 /* a true minus sign, the one the lessons print */
@@ -103,7 +103,7 @@ function integerLine(host,start){
     ax.big.forEach(t=>{const z=t===0;s+=`<line x1="${X(t)}" y1="${y-(z?12:7)}" x2="${X(t)}" y2="${y+(z?12:7)}" stroke="${INK}" stroke-width="${z?3:2}"/>`+para(X(t),y+27,[n(t)],z?INK:MUT);});
     return {X,svg:s};
   }
-  const spot=(x,y,c=T)=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="#F2E9DA" stroke-width="2"/>`;
+  const spot=(x,y,c=T)=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" stroke="var(--d-card)" stroke-width="2"/>`;
   const at=(x,y,t,c,fs=13)=>halo(para(clamp(x,wide(t,fs)/2+2,VW-wide(t,fs)/2-2),y,[t],c,"middle",fs));
   /* a bracket with its name above it */
   const span=(x1,x2,y,t,c)=>`<path d="M${x1} ${y+8} L${x1} ${y} L${x2} ${y} L${x2} ${y+8}" fill="none" stroke="${c}" stroke-width="2"/>`+at((x1+x2)/2,y-7,t,c,14);
@@ -120,7 +120,7 @@ function integerLine(host,start){
     const zero=fold(k.zero,w);s+=halo(para(tx,Y(0)-8-(zero.length-1)*18,zero,AD,"start"));
     const label=(val,t,c)=>{const r=fold(t,w,14);return halo(para(tx,clamp(Y(val)+5-(r.length-1)*9,16,H-6-(r.length-1)*19),r,c,"start",14));};
     if(x){
-      s+=`<circle cx="${lx}" cy="${Y(-x)}" r="7" fill="#EBE1CF" stroke="${PD}" stroke-width="2.5"/>`+label(-x,`${n(-x)} is the opposite`,PD);
+      s+=`<circle cx="${lx}" cy="${Y(-x)}" r="7" fill="var(--d-ground)" stroke="${PD}" stroke-width="2.5"/>`+label(-x,`${n(-x)} is the opposite`,PD);
       s+=label(x,`${n(x)}: ${k.say(a,x<0)}`,TD);
     }
     s+=spot(lx,Y(x));
@@ -198,7 +198,7 @@ function integerLine(host,start){
   function drawTol(){
     const t=v("#ilt"), e=v("#ile"), x=v("#ilx"), dev=fix(Math.abs(x-t)), ok=dev<=e, Y=128;
     const reach=Math.max(e*2,dev*1.25,t||e||dev?0:1)||1;
-    const L=level([fix(t-reach),fix(t+reach),t],Y), X=L.X, c=ok?TD:"#9A3B22";
+    const L=level([fix(t-reach),fix(t+reach),t],Y), X=L.X, c=ok?TD:"var(--d-rose-text)";
     const lo=n(t-e), hi=n(t+e), xl=X(fix(t-e)), xr=X(fix(t+e));
     let s=`<rect x="${xl}" y="${Y-30}" width="${Math.max(2,xr-xl)}" height="30" fill="${T}" fill-opacity=".28" stroke="${TD}" stroke-width="1.5"/>`;
     if(e)s+=halo(para(Math.max(xl-5,wide(lo)),Y-14,[lo],TD,"end")+para(Math.min(xr+5,VW-wide(hi)),Y-14,[hi],TD,"start"));

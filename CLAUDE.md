@@ -82,16 +82,18 @@ trades looks against readability, readability wins.
 - Never fill a badge with `--ink`/`--ink-2`/`--ink-3` under white text: those
   tokens flip light in dark mode. Use `--header-bg`.
 - Light theme is warm sandstone, never bright white: page `--paper` #EBE1CF,
-  cards `--card` #F2E9DA. White is for print only. Drawings in the tools use
-  #F2E9DA where they once used #fff.
-- Coloured text in tool drawings goes through `tx()`, which swaps a fill
-  colour for its darker text twin (teal #136155, amber #7E520E, periwinkle
-  #4A5590, terracotta #9A3B22) so labels pass 4.5:1 on sandstone.
-- Interactive tools stay a light "paper" surface in dark mode (`.tool`).
+  cards `--card` #F2E9DA. White is for print only.
+- **Tools have true light and dark versions.** Drawings use the `--d-` colours in
+  `curriculum.css`, never a hex value (`tool-colours.test.js`), so they change
+  the moment the theme does. A new colour needs a light and a dark value. Print
+  always gets the light set.
+- Coloured text in tool drawings goes through `tx()`, which swaps a fill colour
+  for its `-text` twin so labels pass 4.5:1. Text on a filled shape is `--d-on`;
+  on an `--ink-2` button it is `--on-ink`. Both flip with the theme.
 - Lines a reader has to follow, such as gridlines, need 3:1 against the
-  drawing's sandstone (#857D6A). Numbers that sit on a gridline get a sandstone
-  outline (`paint-order="stroke"`). White labels sit only on fills that give
-  them 4.5:1 (#136155, #4A5590, `--bar-2` to `--bar-4`).
+  drawing's background (`--d-grid`). Numbers that sit on a gridline get an outline
+  in that background colour, `--d-ground` (`paint-order="stroke"`). Labels in `--d-on` sit only on fills
+  that give them 4.5:1 (the `-text` twins, `--bar-2` to `--bar-4`).
 - Sizes follow Apple's Human Interface Guidelines (a point is a CSS pixel):
   body text 17px (`html{font-size:106.25%}`, so 1rem = 17px and the reader's
   own browser text size still applies); nothing under 12.5px, this project's

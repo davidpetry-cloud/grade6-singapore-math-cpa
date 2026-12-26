@@ -143,15 +143,15 @@ function rounding(host){
     svg.setAttribute("aria-label",`Number line from ${cm(lo)} to ${cm(hi)}, midpoint ${cm(mid)}. The number ${cm(n)} is marked ${n>=mid?"right":"left"} of the midpoint.`);
     svg.setAttribute("viewBox",`0 0 ${W} 122`);
     svg.innerHTML=`
-      <line x1="${pad}" y1="62" x2="${W-pad}" y2="62" stroke="#33557A" stroke-width="2"/>
-      <line x1="${pad}" y1="50" x2="${pad}" y2="74" stroke="#33557A" stroke-width="2"/>
-      <line x1="${W-pad}" y1="50" x2="${W-pad}" y2="74" stroke="#33557A" stroke-width="2"/>
-      <line x1="${W/2}" y1="44" x2="${W/2}" y2="80" stroke="#96630E" stroke-width="2" stroke-dasharray="5 4"/>
-      ${para(pad,92,[cm(lo)],"#4A5D72")}${para(W-pad,92,[cm(hi)],"#4A5D72")}
-      ${para(W/2,114,[`midpoint ${cm(mid)}`],"#7E520E")}
-      <polygon points="${mx},56 ${mx-7},38 ${mx+7},38" fill="#136155"/>
-      <rect x="${cx-chip/2}" y="12" width="${chip}" height="26" rx="4" fill="#136155"/>
-      ${para(cx,30,[say],"#fff")}`;
+      <line x1="${pad}" y1="62" x2="${W-pad}" y2="62" stroke="var(--d-axis)" stroke-width="2"/>
+      <line x1="${pad}" y1="50" x2="${pad}" y2="74" stroke="var(--d-axis)" stroke-width="2"/>
+      <line x1="${W-pad}" y1="50" x2="${W-pad}" y2="74" stroke="var(--d-axis)" stroke-width="2"/>
+      <line x1="${W/2}" y1="44" x2="${W/2}" y2="80" stroke="var(--d-amber-line)" stroke-width="2" stroke-dasharray="5 4"/>
+      ${para(pad,92,[cm(lo)],"var(--d-muted)")}${para(W-pad,92,[cm(hi)],"var(--d-muted)")}
+      ${para(W/2,114,[`midpoint ${cm(mid)}`],"var(--d-amber-text)")}
+      <polygon points="${mx},56 ${mx-7},38 ${mx+7},38" fill="var(--d-teal-text)"/>
+      <rect x="${cx-chip/2}" y="12" width="${chip}" height="26" rx="4" fill="var(--d-teal-text)"/>
+      ${para(cx,30,[say],"var(--d-on)")}`;
     out.innerHTML=rounded
       ? `${cm(n)} is ${n>=mid?"at or right of":"left of"} the midpoint, so it rounds to <b>${cm(target)}</b>.`
       : `${cm(n)} sits between ${cm(lo)} and ${cm(hi)}. Midpoint is ${cm(mid)}. Which end is it closer to?`;
@@ -392,8 +392,8 @@ function barModel(host){
 
   const fits=(label,w)=>wide(label,14)+6<=w;
   function bar(x,y,w,h,fill,label){
-    return `<rect class="bmseg" x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="3" style="fill:${fill}" stroke="#F2E9DA" stroke-width="1.5"/>`+
-      (fits(label,w)?para(x+w/2,y+h/2+5,[label],"#fff","middle",14):"");
+    return `<rect class="bmseg" x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="3" style="fill:${fill}" stroke="var(--d-card)" stroke-width="1.5"/>`+
+      (fits(label,w)?para(x+w/2,y+h/2+5,[label],"var(--d-on)","middle",14):"");
   }
   function draw(){
     if($m.value==="pw"&&+q("#bp").value>+q("#bw").value){
@@ -496,7 +496,7 @@ function factors(host){
       <div>factors of ${b}<br>${fb.map(x=>sh.includes(x)?`<span class="sh">${x}</span>`:x).join(" ")}</div>`;
     gout.innerHTML=`Shared factors: ${sh.join(", ")} → <b>GCF = ${gcf}</b>.<br>
       ${lcm<=100?"First square shaded in both colours":"No square is shaded in both colours, because the first shared multiple is past 100"} → <b>LCM = ${lcm}</b>.<br>
-      <span style="color:#4A5D72">Size check: the GCF is never larger than ${Math.min(a,b)}, and the LCM is never smaller than ${Math.max(a,b)}.</span>`;
+      <span style="color:var(--d-muted)">Size check: the GCF is never larger than ${Math.min(a,b)}, and the LCM is never smaller than ${Math.max(a,b)}.</span>`;
   }
   box.querySelector("#fgo").addEventListener("click",buildRects);
   box.querySelector("#fn").addEventListener("input",buildRects);
@@ -513,7 +513,7 @@ const rm=()=>(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: r
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
 const lcm=(a,b)=>a*b/gcd(a,b);
-const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", LINE="var(--line)", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
+const T="var(--d-teal)", A="var(--d-amber)", P="var(--d-peri)", INK="var(--d-ink)", MUT="var(--d-muted)", LINE="var(--line)", tx=c=>({"var(--d-teal)":"var(--d-teal-text)","var(--d-amber)":"var(--d-amber-text)","var(--d-peri)":"var(--d-peri-text)","var(--d-rose)":"var(--d-rose-text)"})[c]||c;
 /* mixed-number string from an improper fraction */
 function mixed(n,d){
   const g=gcd(n,d)||1,N=n/g,D=d/g;
@@ -561,7 +561,7 @@ function decimalGrid(host){
   const r2=x=>Math.round(x*100)/100;
 
   function grid(x,y,S,val,fill,label,second,fill2){
-    const c=S/10;let s=`<rect x="${x}" y="${y}" width="${S}" height="${S}" fill="#F2E9DA" stroke="${INK}" stroke-width="1.5"/>`;
+    const c=S/10;let s=`<rect x="${x}" y="${y}" width="${S}" height="${S}" fill="var(--d-card)" stroke="${INK}" stroke-width="1.5"/>`;
     const cells=Math.round(Math.min(1,val)*100);
     for(let i=0;i<cells;i++){
       const r=Math.floor(i/10),k=i%10;
@@ -572,7 +572,7 @@ function decimalGrid(host){
       for(let i=0;i<c2;i++){
         const r=Math.floor((99-i)/10),k=(99-i)%10;
         s+=`<rect class="bmseg" x="${x+k*c}" y="${y+r*c}" width="${c}" height="${c}" fill="${fill2}" opacity=".9"/>`;
-        for(let t=2;t<c;t+=5)s+=`<line x1="${x+k*c+t}" y1="${y+r*c}" x2="${x+k*c+t-c}" y2="${y+r*c+c}" stroke="#F2E9DA" stroke-width="1" opacity=".5"/>`;
+        for(let t=2;t<c;t+=5)s+=`<line x1="${x+k*c+t}" y1="${y+r*c}" x2="${x+k*c+t-c}" y2="${y+r*c+c}" stroke="var(--d-card)" stroke-width="1" opacity=".5"/>`;
       }
     }
     for(let i=1;i<10;i++){
@@ -625,7 +625,7 @@ function decimalGrid(host){
     if(m==="mul"){
       const under=VW<440,GX=30,GY=4,c=S/10;
       const ac=Math.round(Math.min(1,a)*10),bc=Math.round(Math.min(1,b)*10);
-      let s=`<rect x="${GX}" y="${GY}" width="${S}" height="${S}" fill="#F2E9DA" stroke="${INK}" stroke-width="1.5"/>`;
+      let s=`<rect x="${GX}" y="${GY}" width="${S}" height="${S}" fill="var(--d-card)" stroke="${INK}" stroke-width="1.5"/>`;
       s+=`<rect x="${GX}" y="${GY}" width="${S}" height="${ac*c}" fill="${T}" opacity=".28"/>`;
       s+=`<rect x="${GX}" y="${GY}" width="${bc*c}" height="${S}" fill="${A}" opacity=".28"/>`;
       s+=`<rect class="bmseg" x="${GX}" y="${GY}" width="${bc*c}" height="${ac*c}" fill="${INK}"/>`;
@@ -727,7 +727,7 @@ function rateLine(host){
   /* Each scale carries its name on its own line, so the ticks get the full
      width. Units join the numbers where there is room; on a phone the name
      alone says them. */
-  const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+  const HALO='stroke="var(--d-ground)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
   const X0=34;
   let W=632;
   function scale(y,name,nameY,vals,unit,colour,below,hi){
@@ -749,13 +749,13 @@ function rateLine(host){
     for(let i=0;i<n;i++){
       const x=X0+(i/(n-1))*W;
       const on=hi===i;
-      s+=`<line x1="${x}" y1="${yTop+8}" x2="${x}" y2="${yBot-8}" stroke="${on?"#96630E":MUT}" stroke-width="${on?2.5:1}" stroke-dasharray="${on?"":"3 4"}"/>`;
+      s+=`<line x1="${x}" y1="${yTop+8}" x2="${x}" y2="${yBot-8}" stroke="${on?"var(--d-amber-line)":MUT}" stroke-width="${on?2.5:1}" stroke-dasharray="${on?"":"3 4"}"/>`;
     }
     return s;
   }
   function table(rowsA,rowsB,ua,ub,hi){
     const th=`padding:6px 8px;font-family:var(--mono);font-size:.78rem;vertical-align:bottom;color:${MUT};font-weight:400;text-align:left;border-bottom:1px solid ${LINE}`;
-    const td=i=>`padding:6px 8px;font-family:var(--mono);font-size:.9rem;color:${INK};border-bottom:1px solid ${LINE};${i===hi?`background:#FAEDD6;font-weight:600`:""}`;
+    const td=i=>`padding:6px 8px;font-family:var(--mono);font-size:.9rem;color:${INK};border-bottom:1px solid ${LINE};${i===hi?`background:var(--d-tint);font-weight:600`:""}`;
     let h=`<table style="border-collapse:collapse;width:100%"><caption style="caption-side:top;text-align:left;font-family:var(--mono);font-size:.8rem;color:${MUT};padding-bottom:6px">equivalent ratios</caption><thead><tr>
       <th scope="col" style="${th}">${ua}</th><th scope="col" style="${th}">${ub}</th><th scope="col" style="${th}">${ub} per 1 ${ua}</th></tr></thead><tbody>`;
     rowsA.forEach((v,i)=>{
@@ -821,7 +821,7 @@ function rateLine(host){
     s+=scale(124,ua,186,ks.map(k=>k*a),ua,INK,true,2);
     /* multiplier bracket between the first and the highlighted pair */
     const x2=X0+(2/(n-1))*W;
-    s+=`<path d="M${X0+(1/(n-1))*W} 156 L${X0+(1/(n-1))*W} 164 L${x2} 164 L${x2} 156" fill="none" stroke="#96630E" stroke-width="1.5"/>`;
+    s+=`<path d="M${X0+(1/(n-1))*W} 156 L${X0+(1/(n-1))*W} 164 L${x2} 164 L${x2} 156" fill="none" stroke="var(--d-amber-line)" stroke-width="1.5"/>`;
     svg.innerHTML=s;
     svg.setAttribute("aria-label",`Two aligned scales showing equivalent ratios. The lower scale counts ${ua} in steps of ${fmt(a)}, the upper counts ${ub} in steps of ${fmt(b)}. Each pair down the line — ${fmt(a)} to ${fmt(b)}, ${fmt(2*a)} to ${fmt(2*b)}, ${fmt(3*a)} to ${fmt(3*b)} — is the same ratio.`);
     tab.innerHTML=table(ks.slice(1).map(k=>k*a),ks.slice(1).map(k=>k*b),ua,ub,1);

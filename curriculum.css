@@ -95,28 +95,29 @@
   --lift-hi: 0 1px 0 oklch(1 0 0 / .07) inset, 0 30px 48px -22px oklch(0 0 0 / .8);
   --bar-1:#3FBFA9; --bar-2:#5FA8DB; --bar-3:#A98CE8; --bar-4:#E8926B; --bar-5:#E9AD55;
 }
-/* Interactive manipulatives draw with hardcoded hex in raw SVG (7 tool
-   files, predating dark mode) — theirs is the one part of the page
-   that stays a light "paper" surface in dark mode rather than trying
-   to re-theme hand-drawn diagrams. Pinning the tokens here (the light theme's
-   values) means every var()-based label inside a .tool card matches that
-   paper surface too, and tools look the same in both themes. */
-:root[data-theme="dark"] .tool{
-  --ink:   oklch(0.25 0.05 255); --ink-2: oklch(0.34 0.07 252); --ink-3: oklch(0.44 0.07 250);
-  --teal:  oklch(0.52 0.09 182); --teal-pale: oklch(0.895 0.045 182); --teal-text: oklch(0.45 0.08 182);
-  --amber: oklch(0.75 0.13 72);  --amber-dk: oklch(0.50 0.10 68);   --amber-pale: oklch(0.90 0.055 80);
-  --peri:  oklch(0.51 0.09 275); --peri-pale: oklch(0.895 0.035 275); --peri-text: oklch(0.45 0.08 275);
-  --rose:  oklch(0.52 0.14 36);  --rose-pale: oklch(0.90 0.04 45);   --rose-text: oklch(0.45 0.13 36);
-  --paper: oklch(0.913 0.026 82); --card: oklch(0.937 0.022 81); --line: oklch(0.80 0.03 78);
-  --text:  oklch(0.27 0.04 255); --muted: oklch(0.43 0.035 250);
-  --bar-1:#1F8A7D; --bar-2:#2872A6; --bar-3:#7B5EC7; --bar-4:#B54F2B; --bar-5:#E4A03C;
+/* The drawings inside the tools. Tools name these, never a hex value, so a
+   picture changes with the theme the moment it is switched. Plain hues are fills
+   and lines; -text twins pass 4.5:1 as text; --d-on is text on a filled shape.
+   The dark set is for screens only: print always gets the light one. */
+:root{
+  --on-ink:#fff; --d-on:#fff;
+  --d-ground:#EBE1CF; --d-card:#F2E9DA; --d-tint:#FAEDD6; --d-hover:#E5D9C3;
+  --d-ink:#1B3A5C; --d-axis:#33557A; --d-muted:#4A5D72; --d-grid:#857D6A; --d-edge:#66778B;
+  --d-teal:#1F8A7D; --d-teal-text:#136155; --d-press:#0E7A6D;
+  --d-amber:#E4A03C; --d-amber-text:#7E520E; --d-amber-line:#96630E;
+  --d-peri:#6B7FB3; --d-peri-text:#4A5590;
+  --d-rose:#AA4429; --d-rose-text:#9A3B22; --d-rose-2:#8E3A22;
 }
-/* Tools stay a light paper card in dark mode ; give their
-   focus ring the dark amber that shows on white */
-:root[data-theme="dark"] .tool{--focus: oklch(0.55 0.11 68)}
-/* ...and their own text colour: without it, unstyled text in a tool inherits
-   the page's light dark-mode text onto the white card (1.3:1). */
-:root[data-theme="dark"] .tool{color:var(--text)}
+@media screen{:root[data-theme="dark"]{
+  --on-ink:#0F2338; --d-on:#0F1B2A;
+  --d-ground:var(--paper); --d-card:var(--card); --d-tint:var(--amber-pale); --d-hover:#2B3744;
+  --d-ink:#DCE4EC; --d-axis:#B4C4D4; --d-muted:#A9B5C1; --d-grid:#66727F; --d-edge:#7C8A9A;
+  --d-teal:#3FBFA9; --d-teal-text:#7FDCCB; --d-press:#5FD3BF;
+  --d-amber:#E9AD55; --d-amber-text:#F0C784; --d-amber-line:#D9A14A;
+  --d-peri:#93A3DB; --d-peri-text:#B9C3EE;
+  --d-rose:#E8926B; --d-rose-text:#F2B394; --d-rose-2:#D27C55;
+}}
+@media print{:root{--d-ground:#fff;--d-card:#fff}}
 *{box-sizing:border-box}
 /* Sizes follow Apple's Human Interface Guidelines (David, 2026-10-20): body text
    17px, so 1rem = 17px. A percentage, not px, so a reader's own browser text size
@@ -265,6 +266,7 @@ ol.probs li,ul.probs li{margin-bottom:9px;font-size:1rem}
     --peri:#6B7FB3;--peri-pale:#E4E9F4;
     --rose:#AA4429;--rose-pale:#F7E6DF;--rose-text:#8F331A;
     --paper:#fff;--card:#fff;--line:#999;--text:#000;--muted:#333;
+    --bar-1:#1F8A7D;--bar-2:#2872A6;--bar-3:#7B5EC7;--bar-4:#B54F2B;--bar-5:#E4A03C;
   }
   .top{background:#fff;color:#000;border-bottom:2px solid #000;background-image:none}
   .top h1,.facts b{color:#000}.facts,.top .sub{color:#333}
@@ -358,6 +360,8 @@ header.top .facts > span{padding:6px 12px;border:1px solid oklch(1 0 0 / .16);bo
 .tool .sense{font-family:var(--mono);font-size:.85rem;font-weight:600;color:var(--teal-text);margin:0 0 4px}
 .tool .how{font-size:.92rem;color:var(--muted);margin:0 0 18px}
 .ctl{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:16px}
+/* boxes that come and go together keep the same spacing as the rest of the row */
+.ctl>span[id]{display:inline-flex;flex-wrap:wrap;gap:9px;align-items:center}
 .ctl label{font-family:var(--mono);font-size:.8rem;color:var(--muted)}
 .ctl input[type=number],.ctl input[type=text],.ctl select{
   font-family:var(--mono);font-size:.95rem;padding:7px 9px;border:1px solid var(--line);
@@ -370,7 +374,7 @@ input[type=range]{min-height:44px;background:transparent}
 .btn{font-family:var(--sans);font-size:.86rem;font-weight:600;padding:8px 14px;border-radius:6px;
   border:1px solid var(--line);background:var(--paper);color:var(--ink-2);cursor:pointer;min-height:44px}
 .btn:hover{border-color:var(--ink-3)}
-.btn.go{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.btn.go{background:var(--ink-2);border-color:var(--ink-2);color:var(--on-ink)}
 .btn.go:hover{background:var(--ink)}
 .btn.amb{background:var(--amber);border-color:var(--amber);color:#2B1B04}
 .btn.sm{padding:5px 10px;font-size:.8rem;min-width:44px}
@@ -391,7 +395,7 @@ input[type=range]{min-height:44px;background:transparent}
 .pvcol .bin{min-height:132px;border:1px dashed var(--line);border-radius:6px;background:var(--card);
   display:flex;flex-wrap:wrap-reverse;align-content:flex-start;gap:3px;padding:5px;justify-content:center}
 .pvcol.hot .bin{border-color:var(--amber);background:var(--amber-pale)}
-.disc{width:17px;height:17px;border-radius:50%;background:var(--teal);border:1px solid #17685E;flex:0 0 auto}
+.disc{width:17px;height:17px;border-radius:50%;background:var(--teal);border:1px solid var(--teal-text);flex:0 0 auto}
 .disc.pop{animation:pop .3s ease both}
 @keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
 .pvcol .btns{display:flex;gap:3px;margin-top:6px;justify-content:center}
@@ -457,24 +461,24 @@ input[type=range]{min-height:44px;background:transparent}
   background:var(--card);border:1px solid var(--line);border-radius:2px;color:var(--muted)}
 .hundred div.a{background:var(--teal-pale);color:var(--teal-text);border-color:var(--teal)}
 .hundred div.b{background:var(--amber-pale);color:var(--amber-dk);border-color:var(--amber)}
-.hundred div.both{background:var(--ink-2);color:#fff;border-color:var(--ink);font-weight:600}
+.hundred div.both{background:var(--ink-2);color:var(--on-ink);border-color:var(--ink);font-weight:600}
 @container (max-width:640px){
   .hundred{gap:1px}
   .hundred div{letter-spacing:-.04em}
 }
 .flists{display:flex;gap:26px;flex-wrap:wrap;margin-top:12px;font-family:var(--mono);font-size:.88rem}
-.flists .sh{background:var(--ink-2);color:#fff;border-radius:3px;padding:1px 5px}
+.flists .sh{background:var(--ink-2);color:var(--on-ink);border-radius:3px;padding:1px 5px}
 
 /* power blocks */
 .pow{display:flex;gap:26px;align-items:flex-end;flex-wrap:wrap}
 .powbox{text-align:center}
 .powbox .cap{font-family:var(--mono);font-size:.8rem;color:var(--muted);margin-top:8px}
 .powbox .val{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--ink)}
-.usq{width:14px;height:14px;background:var(--peri);border:1px solid #4A5C8C;border-radius:2px}
+.usq{width:14px;height:14px;background:var(--peri);border:1px solid var(--peri-text);border-radius:2px}
 .layers{position:relative}
 .layer{position:absolute;display:grid;gap:2px}
 .picker{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.picker .btn[aria-pressed=true]{background:var(--ink-2);border-color:var(--ink-2);color:#fff}
+.picker .btn[aria-pressed=true]{background:var(--ink-2);border-color:var(--ink-2);color:var(--on-ink)}
 /* Phones: slimmer edges give the tools' charts the width their controls need, so
    each place-value column stays at least 28px wide down to a 320px screen. Last in
    the file on purpose: it must come after the base .tool and .stage-area rules. */

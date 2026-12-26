@@ -49,7 +49,7 @@
 window.__EXTRA_TOOLS__=Object.assign(window.__EXTRA_TOOLS__||{},(function(){
 const rm=()=>(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
-const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", ROSE="#AA4429", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
+const T="var(--d-teal)", A="var(--d-amber)", P="var(--d-peri)", INK="var(--d-ink)", MUT="var(--d-muted)", ROSE="var(--d-rose)", tx=c=>({"var(--d-teal)":"var(--d-teal-text)","var(--d-amber)":"var(--d-amber-text)","var(--d-peri)":"var(--d-peri-text)","var(--d-rose)":"var(--d-rose-text)"})[c]||c;
 const r2=x=>Math.round(x*100)/100;
 
 /* Drawn at the width the screen really gives (one unit = one pixel), so text
@@ -59,7 +59,7 @@ const wide=(t,fs=13)=>String(t).length*fs*.6;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
 const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
-const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+const HALO='stroke="var(--d-ground)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
 const halo=t=>t.replace(/<text/g,`<text ${HALO}`);
 
 const PRESETS=[
@@ -147,11 +147,11 @@ function distBuilder(host){
     const tallest=Math.max(1,...data.map(v=>data.filter(x=>x===v).length)), rise=Math.min(13,100/tallest);
     [...data].sort((a,b)=>a-b).forEach(v=>{
       const k=stack.get(v)||0; stack.set(v,k+1);
-      s+=`<circle class="dbdot" data-v="${v}" cx="${px(v)}" cy="${DY-10-k*rise}" r="5.5" fill="${T}" stroke="#F2E9DA" stroke-width="1" style="cursor:pointer"/>`;
+      s+=`<circle class="dbdot" data-v="${v}" cx="${px(v)}" cy="${DY-10-k*rise}" r="5.5" fill="${T}" stroke="var(--d-card)" stroke-width="1" style="cursor:pointer"/>`;
     });
     /* mean as a balance point, median as a line */
     if(st){
-      s+=`<polygon points="${px(st.mean)},${DY+27} ${px(st.mean)-7},${DY+40} ${px(st.mean)+7},${DY+40}" fill="${A}" stroke="#96630E"/>`+name(px(st.mean),DY+55,"mean","#7E520E");
+      s+=`<polygon points="${px(st.mean)},${DY+27} ${px(st.mean)-7},${DY+40} ${px(st.mean)+7},${DY+40}" fill="${A}" stroke="var(--d-amber-line)"/>`+name(px(st.mean),DY+55,"mean","var(--d-amber-text)");
       s+=`<line x1="${px(st.median)}" y1="${DY-108}" x2="${px(st.median)}" y2="${DY-6}" stroke="${P}" stroke-width="2" stroke-dasharray="4 3"/>`+name(px(st.median),DY-114,"median",tx(P));
     }
 
