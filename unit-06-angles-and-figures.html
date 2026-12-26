@@ -41,7 +41,7 @@
 <!-- Unit-specific manipulative. Must load before curriculum-core.js. -->
 <script>
 /* angleChase — Unit 6 (Angles & Geometric Figures).
-   Modelled on Unit 1's stepper: reveal one reasoning step at a time, and name
+   Modeled on Unit 1's stepper: reveal one reasoning step at a time, and name
    the rule that licenses each step, not just the number it produces.
    Declare before curriculum-core.js. */
 window.__EXTRA_TOOLS__=Object.assign(window.__EXTRA_TOOLS__||{},(function(){
@@ -92,7 +92,7 @@ const SCENARIOS={
     {rule:"Angles on a straight line sum to 180°.", work:`180 − ${k}`, result:adj},
     {rule:"Vertically opposite angles are equal.", work:`the angle opposite ${adj}° is also`, result:adj2}
   ]};},
-  /* two crossing lines through the centre; four sectors k, adj, opp(=k), adj2(=adj) going round */
+  /* two crossing lines through the center; four sectors k, adj, opp(=k), adj2(=adj) going round */
   h:240,
   draw(VW,k,opp,adj,adj2){
     const rad=a=>Math.PI*a/180, cx=VW/2,cy=120,r1=112,r2=62;
@@ -204,7 +204,7 @@ function angleChase(host){
     const found=chain.slice(0,shownCount).map(s=>s.result+"°").join(", ");
     return shownCount<chain.length
       ? `A diagram for ${label}. Known angles: ${known}. Found so far: ${found}. One angle still marked with a question mark.`
-      : `A diagram for ${label}. Known angles: ${known}. All angles now found: ${found}. Every angle is labelled with its value.`;
+      : `A diagram for ${label}. Known angles: ${known}. All angles now found: ${found}. Every angle is labeled with its value.`;
   }
   /* the known angles, plus every one found so far */
   function picture(found){
@@ -280,12 +280,12 @@ window.LESSONS=
    moves:["Fold a paper strip in half to find a straight 180° edge.","Draw a ray from the fold point and measure both resulting angles with a protractor.","Add the two measurements and confirm 180.","Repeat with a differently placed ray and confirm again."],
    say:[["Teacher","Fold your strip flat. That fold line is 180 degrees — a straight angle, however it's drawn."],["Teacher","Draw any ray from the fold point and measure both sides."],["Expected","They add to 180 every time."],["Teacher","Every time, however you draw the ray. That is what makes it a rule and not a coincidence about your particular drawing."]],
    watch:["Students who measure carefully but do not connect the total to the straight line itself. Ask what would happen if the base were not straight — the rule depends specifically on 180 being a straight angle."]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · labelled diagram",
-   moves:["Draw a straight line with one ray, one angle labelled and one unknown.","Write the equation: known + unknown = 180.","Solve for the unknown.","Draw a case with three angles on the line and set up the same total."],
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · labeled diagram",
+   moves:["Draw a straight line with one ray, one angle labeled and one unknown.","Write the equation: known + unknown = 180.","Solve for the unknown.","Draw a case with three angles on the line and set up the same total."],
    say:[["Teacher","One known, one unknown, one equation. This is Unit 5's balance wearing a protractor."],["Teacher","Three angles on the line now. What do they total?"],["Expected","Still 180 — the line hasn't changed."],["Teacher","However many angles sit on one side of a straight line, they total 180. The rule does not count the pieces, only the line."]],
-   readaloud:["Say the picture aloud: 'A horizontal straight line with a single ray rising from a point on it, splitting the line above into two angles. The left angle is labelled sixty-five degrees; the right is marked with a question mark.'"]},
+   readaloud:["Say the picture aloud: 'A horizontal straight line with a single ray rising from a point on it, splitting the line above into two angles. The left angle is labeled sixty-five degrees; the right is marked with a question mark.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · stating the rule",
-   moves:["Write the general rule: a + b = 180 for two angles on a line.","Solve for a missing angle in written form, one line per step.","Extend to three unknowns given only their ratio.","Practise writing the justification sentence, not just the number."],
+   moves:["Write the general rule: a + b = 180 for two angles on a line.","Solve for a missing angle in written form, one line per step.","Extend to three unknowns given only their ratio.","Practice writing the justification sentence, not just the number."],
    say:[["Teacher","Every answer today gets a sentence, not just a number. 'Angles on a straight line sum to 180 degrees, so the missing angle is...' — that sentence is what you are actually being assessed on."],["Teacher","Why does the sentence matter if the number is right?"],["Expected","Because the number could be a guess."],["Teacher","And a guess that happens to be right teaches you nothing for next time. The rule is the transferable part."]],
    watch:["Students who write only the number. Require the rule sentence on every written answer this week; it is the habit the whole unit depends on."]}
  ],
@@ -294,12 +294,12 @@ window.LESSONS=
   {t:"A · One unknown",d:"State the rule, then find the angle.",items:["known 55°","known 122°","known 89°","known 17°","known 164°","known 93°"]},
   {t:"B · Multiple angles",d:"Find the missing angle.",items:["30°, 50°, x on a line","x, 90°, 45° on a line","2x, x, 60° on a line — find x","3x, 2x on a line — find x"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["Explain why angles on a straight line always sum to 180°, without using a protractor in your explanation.","A student says two angles on a line could total 170°. Explain why that is impossible.","Draw a straight line split into four angles by three rays. What must the four totals be, and why?"]}],
+   items:["Explain why angles on a straight line always sum to 180°, without using a protractor in your explanation.","A student says two angles on a line could total 170°. Explain why that is impossible.","Draw a straight line split into four angles by three rays. What must the four angles add up to, and why?"]}],
  exit:["Two angles on a line: one is 48°. Find the other.","State the rule you used.","Explain why the rule does not depend on how many angles the line is split into."],
  crit:"Mastery: correct angle and the rule stated as a sentence. Reteach if only the arithmetic is given — the sentence habit is what this whole unit is built on, and it needs to be secure before day two.",
  support:["Provide a sentence frame: 'Angles on a straight line sum to 180°, so ___.'","Restrict to two angles before three or more.","Keep protractors available for checking every answer."],
  extend:["Three angles on a line are in the ratio 2 : 3 : 4. Find all three.","Explain why the rule would be different if the base were a curve instead of a straight line."],
- access:["Touch: folding paper to find a straight angle gives a physical, checkable 180° reference.","Vision: the known angle and the unknown are labelled in distinct colours as well as position, and the unknown is a question mark rather than a blank.","Language: the justification sentence is a fixed frame, reducing the writing load to filling one blank.","Motor: a partner can measure with the protractor while another records, with both reasoning through the rule."]
+ access:["Touch: folding paper to find a straight angle gives a physical, checkable 180° reference.","Vision: the known angle and the unknown are labeled in distinct colors as well as position, and the unknown is a question mark rather than a blank.","Language: the justification sentence is a fixed frame, reducing the writing load to filling one blank.","Motor: a partner can measure with the protractor while another records, with both reasoning through the rule."]
 },
 {
  day:2, short:"Angles at a point", title:"Angles at a point, and vertically opposite angles",
@@ -316,7 +316,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · the angle chase tool",
    moves:["Set the angle chase tool to 'angles at a point' with one known angle.","Reveal the first step and read the vertically-opposite rule.","Reveal the second step and read the straight-line rule.","Set a new known angle and predict all three unknowns before revealing."],
    say:[["Teacher","Before you press reveal, predict all three. Then check yourself one step at a time."],["Teacher","Why does the tool use two different rules rather than one?"],["Expected","Because opposite angles use one rule and adjacent ones use another."],["Teacher","Right — vertically opposite for the angle straight across, and the straight-line rule for the ones next door. Same picture, two separate reasons."]],
-   readaloud:["Say the picture aloud: 'Two straight lines cross at a central point, forming four angles. The top-right angle is labelled with the known value. The bottom-left angle, straight across, carries a question mark. The top-left and bottom-right angles also carry question marks.'"]},
+   readaloud:["Say the picture aloud: 'Two straight lines cross at a central point, forming four angles. The top-right angle is labeled with the known value. The bottom-left angle, straight across, carries a question mark. The top-left and bottom-right angles also carry question marks.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · two rules together",
    moves:["Write both rules as general statements.","Solve a full crossing-lines problem from one known angle.","Solve a case with three or more lines meeting at a point, using only the 360° total.","Justify each answer with the specific rule that applies to it."],
    say:[["Teacher","Two rules, and you have to pick the right one for each angle. That choice is the actual skill today."],["Teacher","Five lines meet at a point, all angles equal. Find one."],["Expected","360 divided by 10, since five lines make ten angles."],["Teacher","Careful — count the angles, not the lines. That is where this type of problem catches people."]],
@@ -332,7 +332,7 @@ window.LESSONS=
  crit:"Mastery: both correct with the specific rule named for each. Reteach if the 180° and 360° rules are confused — count the lines through the point together, since that is the actual distinguishing feature.",
  support:["Use the angle chase tool for every problem before writing anything by hand.","Restrict to two crossing lines before three or more.","Provide the two rules as a printed reference, side by side."],
  extend:["Three lines cross at a point, none of the angles equal. If you know two of the six angles, can you find the rest? Try it.","Explain why the vertically-opposite rule is really just two applications of the straight-line rule."],
- access:["Touch: physically rotating crossed strips shows the equal-pairs pattern holds at any angle, not just the one drawn.","Vision: the angle chase tool colours found angles differently from unknowns, so progress is visible at a glance.","Attention: predicting before revealing gives a check-your-own-work structure to every problem.","Language: 'vertically opposite' sounds like it refers to up-and-down; clarify it means 'across the vertex', and post the X-shape image as the memory aid."]
+ access:["Touch: physically rotating crossed strips shows the equal-pairs pattern holds at any angle, not just the one drawn.","Vision: the angle chase tool colors found angles differently from unknowns, so progress is visible at a glance.","Attention: predicting before revealing gives a check-your-own-work structure to every problem.","Language: 'vertically opposite' sounds like it refers to up-and-down; clarify it means 'across the vertex', and post the X-shape image as the memory aid."]
 },
 {
  day:3, short:"Angle practice", title:"Mixed practice: lines and points",
@@ -346,10 +346,10 @@ window.LESSONS=
    moves:["Construct a diagram with paper strips: one straight line, one crossing line, one known angle marked.","Find each unknown angle in turn, stating the rule used for each.","Compare the order chosen by different pairs.","Confirm all pairs reach the same final answers regardless of order."],
    say:[["Teacher","Find them in any order you like, as long as you can always say why. Does the order matter to the final answers?"],["Expected","No — you just have to know enough at each step."],["Teacher","Right. The rules do not care what order you use them in, only that each one has what it needs before you use it."]],
    watch:["Students who try to find an angle before they have enough information for it. Ask what is currently known before attempting any new angle; the chain has a natural order even if more than one order works."]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · labelled chain diagram",
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · labeled chain diagram",
    moves:["Draw a combined line-and-point diagram with one known angle.","Label each found angle with a number as it is discovered.","Circle which rule justified each new label.","Repeat with a diagram needing three steps instead of two."],
    say:[["Teacher","Number them in the order you find them, and circle the rule beside each number. That record is what a chain of reasoning looks like on paper."],["Teacher","Three steps this time. Does the third one feel different from the first two?"],["Expected","Not really — same two rules, just applied again."],["Teacher","Longer chains are not harder ideas. They are the same two ideas, more times."]],
-   readaloud:["Say the picture aloud: 'A straight line crosses a second line at one point. The known sixty-degree angle sits at the top. Moving around the point, each subsequent angle is labelled with a number in the order it would be found, one through three.'"]},
+   readaloud:["Say the picture aloud: 'A straight line crosses a second line at one point. The known sixty-degree angle sits at the top. Moving around the point, each subsequent angle is labeled with a number in the order it would be found, one through three.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · full chains",
    moves:["Solve four multi-step diagrams, writing every step with its rule.","Verify each diagram by confirming all angles at a point sum to 360, or all angles on a line sum to 180.","Work backwards from a known final angle to check an earlier claimed value.","Compare two students' solutions using different valid orders."],
    say:[["Teacher","Verify at the end. Add up everything around one point — does it hit 360?"],["Teacher","That check is free and it catches almost every slip in a chain like this."]],
@@ -384,7 +384,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · the angle chase tool",
    moves:["Set the angle chase tool to 'triangle angle sum' with two known angles.","Reveal the step and read the rule.","Try several different pairs of known angles and note the rule never changes.","Draw a triangle with only one known angle and discuss what is missing."],
    say:[["Teacher","One rule, however the triangle looks. Try a very different pair of angles."],["Teacher","What happens with only one known angle?"],["Expected","You can't find the other two individually — only their total."],["Teacher","Right. The rule gives you one equation; solving for two unknowns from one equation needs more information, which is exactly what day six adds."]],
-   readaloud:["Say the picture aloud: 'A triangle with its three interior angles marked. Two are labelled with known values; the third carries a question mark.'"]},
+   readaloud:["Say the picture aloud: 'A triangle with its three interior angles marked. Two are labeled with known values; the third carries a question mark.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · applying the rule",
    moves:["Write the general rule: a + b + c = 180.","Solve for a missing angle given the other two.","Solve for two unknowns given they are equal.","Justify every answer with the rule stated as a sentence."],
    say:[["Teacher","Two equal unknown angles and one known — how do you split what's left?"],["Expected","Divide by two, since they're equal."],["Teacher","The rule gives you the total remaining; equal angles let you split that total fairly."]],
@@ -433,7 +433,7 @@ window.LESSONS=
  crit:"Mastery: both classifications correct and item 3 links equal sides to equal opposite angles. Reteach with measuring rather than by-eye sorting — the geoboard makes the connection between sides and angles directly checkable.",
  support:["Provide the two-way sorting grid pre-drawn with a few examples filled in.","Restrict to side classification before adding angle classification.","Allow classification from a picture with visible tick marks for equal sides before requiring measurement."],
  extend:["Is every equilateral triangle also isosceles? Explain using the definitions precisely.","Find all the empty cells in the two-way grid and explain why each combination is impossible."],
- access:["Touch: building on a geoboard lets side lengths be compared by counting pegs rather than measuring.","Vision: the sorting grid uses text labels in every cell, not colour coding, so an empty cell reads clearly as empty.","Language: 'equilateral', 'isosceles' and 'scalene' are unfamiliar words for familiar ideas; introduce each right after the concrete demonstration that motivates it.","Motor: geoboards allow triangle construction without needing fine ruler-and-pencil control."]
+ access:["Touch: building on a geoboard lets side lengths be compared by counting pegs rather than measuring.","Vision: the sorting grid uses text labels in every cell, not color coding, so an empty cell reads clearly as empty.","Language: 'equilateral', 'isosceles' and 'scalene' are unfamiliar words for familiar ideas; introduce each right after the concrete demonstration that motivates it.","Motor: geoboards allow triangle construction without needing fine ruler-and-pencil control."]
 },
 {
  day:6, short:"Isosceles reasoning", title:"Using the isosceles property to find angles",
@@ -450,7 +450,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · setting up the equation",
    moves:["Draw an isosceles triangle with the apex angle known and the two base angles marked equal with tick marks.","Write the equation: apex + 2 × base = 180.","Solve for the base angle.","Repeat with a base angle known instead, solving for the apex."],
    say:[["Teacher","Tick marks show the two sides are equal, which is why the two angles opposite them get the same letter. One unknown, one equation — day four's problem, solved."],["Teacher","This time you know a base angle instead. What changes?"],["Expected","You double it and subtract from 180 for the apex."],["Teacher","Same triangle, same rule, just started from a different angle."]],
-   readaloud:["Say the picture aloud: 'An isosceles triangle with tick marks on its two equal sides. The apex angle at the top is labelled forty degrees. Both base angles at the bottom carry the same letter, b, with a question mark.'"]},
+   readaloud:["Say the picture aloud: 'An isosceles triangle with tick marks on its two equal sides. The apex angle at the top is labeled forty degrees. Both base angles at the bottom carry the same letter, b, with a question mark.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · solving both directions",
    moves:["Solve apex-known cases: (180 − apex) ÷ 2.","Solve base-known cases: 180 − 2 × base.","Handle a case where the triangle is also right-angled and isosceles.","Justify every step with both the isosceles property and the triangle sum rule named separately."],
    say:[["Teacher","Two rules working together today, and both need naming. Which one tells you the two base angles are equal, and which one tells you they total with the apex to 180?"],["Expected","Isosceles property for the first, triangle sum for the second."],["Teacher","Exactly separate reasons. Losing either one loses the argument."]],
@@ -466,7 +466,7 @@ window.LESSONS=
  crit:"Mastery: both correct with the isosceles property and triangle sum both named. Reteach with the folding demonstration again rather than restating the rule — this property is proved by symmetry, and the fold is the only fully convincing version of that proof at this level.",
  support:["Provide the equation frame pre-written with blanks for the known value.","Restrict to apex-known cases before base-known cases.","Keep folded triangles available as a physical reference."],
  extend:["A triangle is both isosceles and has an angle of 90°. Is it isosceles at the right angle, or elsewhere? Explore both cases.","Explain why an equilateral triangle is a special case of isosceles where the argument applies three times over."],
- access:["Touch: folding along the line of symmetry is the proof itself, not an illustration of it.","Vision: tick marks on equal sides and a shared letter on equal angles are used together, not colour alone.","Attention: writing the full equation before simplifying prevents skipped steps under time pressure.","Memory: naming both rules separately at every step keeps them distinct rather than merging into one vague procedure."]
+ access:["Touch: folding along the line of symmetry is the proof itself, not an illustration of it.","Vision: tick marks on equal sides and a shared letter on equal angles are used together, not color alone.","Attention: writing the full equation before simplifying prevents skipped steps under time pressure.","Memory: naming both rules separately at every step keeps them distinct rather than merging into one vague procedure."]
 },
 {
  day:7, short:"Triangle practice", title:"Mixed triangle problems",
@@ -474,7 +474,7 @@ window.LESSONS=
  standards:["6.G.A.1"],
  vocab:[["Select the rule","Decide which property applies before calculating — today's actual skill."],["General triangle","No special side relationship; only the 180° sum applies."],["Special triangle","Isosceles or equilateral; an extra property is available."],["Signal","What in the problem tells you which type you have — tick marks, stated side lengths, or a stated angle pair."]],
  materials:["Angle chase tool","Mixed problem cards","Protractors","Whiteboards"],
- warmup:{mins:5,text:"Post four triangle problems, some general and some isosceles, with no labels distinguishing them. Ask students to sort by which rule applies, not to solve. Compare sortings and discuss what signalled each one."},
+ warmup:{mins:5,text:"Post four triangle problems, some general and some isosceles, with no labels distinguishing them. Ask students to sort by which rule applies, not to solve. Compare sortings and discuss what signaled each one."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · sorting by signal",
    moves:["Sort problem cards into 'general' and 'isosceles' piles.","Identify the specific signal in each: tick marks, a stated repeated angle, or explicit side lengths.","Build one triangle from each pile with paper or a geoboard.","Confirm the chosen rule solves each correctly."],
@@ -485,7 +485,7 @@ window.LESSONS=
    say:[["Teacher","Diagram first, all four, before any arithmetic. If your partner cannot tell which type each one is from your diagram, it is not finished."]],
    readaloud:["Say the page aloud: 'Four triangles drawn in a two-by-two grid. The upper two carry tick marks on two sides each, isosceles. The lower two have three different angle labels with no tick marks, general triangles.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · solving and justifying",
-   moves:["Solve the four modelled problems, naming every rule used.","Handle one problem requiring both the isosceles property and a straight-line rule in sequence.","Check each answer sums correctly for its triangle.","Write one sentence per problem on how the type was identified."],
+   moves:["Solve the four modeled problems, naming every rule used.","Handle one problem requiring both the isosceles property and a straight-line rule in sequence.","Check each answer sums correctly for its triangle.","Write one sentence per problem on how the type was identified."],
    say:[["Teacher","One sentence per problem: how did you know which rule applied? That sentence is what carries to a test with different numbers."]],
    watch:["Students who solve correctly but cannot say how they identified the type. Ask them to explain to a partner; identifying the signal is the skill being built today, and it is invisible unless spoken aloud."]}
  ],
@@ -500,7 +500,7 @@ window.LESSONS=
  crit:"Mastery: both correct and item 3 names a specific signal for each. Reteach by type rather than by topic — the sorting activity from the concrete stage identifies exactly which signal is being missed.",
  support:["Provide the signal list as a permanent reference: tick marks, repeated angle values, stated equal sides.","Reduce to two problem types before mixing with straight-line combinations.","Allow the sorting step with a partner throughout."],
  extend:["Write a problem combining an isosceles triangle, a straight line, and a crossing point, needing three different rules.","Find a triangle problem where the type is ambiguous from the diagram alone. What would resolve the ambiguity?"],
- access:["Attention: sorting before solving splits one long task into two shorter ones with a clear boundary.","Language: the signal list stays visible during independent work — recognising the type is the skill, not recalling the list.","Vision: models are drawn in a fixed grid position so the page layout is predictable across problems.","Memory: this day deliberately combines days one through six; naming which earlier day each rule came from reduces the load to recall, not relearning."]
+ access:["Attention: sorting before solving splits one long task into two shorter ones with a clear boundary.","Language: the signal list stays visible during independent work — recognizing the type is the skill, not recalling the list.","Vision: models are drawn in a fixed grid position so the page layout is predictable across problems.","Memory: this day deliberately combines days one through six; naming which earlier day each rule came from reduces the load to recall, not relearning."]
 },
 {
  day:8, short:"Quadrilateral sum", title:"The angle sum of a quadrilateral",
@@ -512,16 +512,16 @@ window.LESSONS=
  stages:[
   {k:"c",label:"Concrete",mins:13,sense:"touch · splitting with a diagonal",
    moves:["Draw one diagonal across a paper quadrilateral, splitting it into two triangles.","Cut along the diagonal and lay the two triangles down separately.","Measure or recall that each triangle's angles sum to 180.","Add the two triangle totals: 360, and confirm it matches the original quadrilateral's angle sum."],
-   say:[["Teacher","Cut along the diagonal. Two triangles. What does each one total?"],["Expected","180."],["Teacher","So together?"],["Expected","360."],["Teacher","And those two triangles are made of exactly the four original angles, just regrouped. Nothing was added or removed — the diagonal only reorganised what was already there."]],
+   say:[["Teacher","Cut along the diagonal. Two triangles. What does each one total?"],["Expected","180."],["Teacher","So together?"],["Expected","360."],["Teacher","And those two triangles are made of exactly the four original angles, just regrouped. Nothing was added or removed — the diagonal only reorganized what was already there."]],
    watch:["Students who think the diagonal adds new angle to the total. The two new angles created by the diagonal are interior to each triangle and cancel when the triangles are put back together — they are not extra material, they are where the split happened."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · the angle chase tool",
-   moves:["Set the angle chase tool to 'quadrilateral angle sum' with three known angles.","Reveal the step and read the diagonal-split reasoning.","Try an irregular quadrilateral shape and confirm the rule still applies.","Draw a quadrilateral with a diagonal marked, labelling the resulting two triangles."],
+   moves:["Set the angle chase tool to 'quadrilateral angle sum' with three known angles.","Reveal the step and read the diagonal-split reasoning.","Try an irregular quadrilateral shape and confirm the rule still applies.","Draw a quadrilateral with a diagonal marked, labeling the resulting two triangles."],
    say:[["Teacher","However strange the quadrilateral looks, one diagonal always splits it into two triangles. Try the strangest shape you can draw."],["Expected","It still works — 360, every time."],["Teacher","That is what makes 360 a rule and not a coincidence of squares and rectangles. A rule that only works on tidy shapes is not a rule yet."]],
-   readaloud:["Say the picture aloud: 'An irregular four-sided shape with a dashed diagonal splitting it into two triangles. Three of the four corner angles are labelled with known values; the fourth carries a question mark.'"]},
+   readaloud:["Say the picture aloud: 'An irregular four-sided shape with a dashed diagonal splitting it into two triangles. Three of the four corner angles are labeled with known values; the fourth carries a question mark.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · applying the rule",
    moves:["Write the general rule: a + b + c + d = 360.","Solve for a missing angle given the other three.","Handle a case with two equal unknown angles.","Justify with the diagonal-split reasoning stated as a sentence, not just the arithmetic."],
    say:[["Teacher","The sentence today names the diagonal, not just the number 360. Try it: 'A diagonal splits the quadrilateral into two triangles, so the angles sum to 360, and the missing angle is...'"],["Expected","A diagonal splits the quadrilateral into two triangles, so the angles sum to 360, and the missing angle is 360 minus the other three."],["Teacher","That is the whole proof in one sentence, not just an answer. Keep saying it that way until the diagonal stops needing mentioning — by then it will not need proving either."]],
-   watch:["Students who state 360 as a memorised fact without the diagonal justification. Ask them to draw the diagonal on their diagram before answering; the picture and the sentence should match."]}
+   watch:["Students who state 360 as a memorized fact without the diagonal justification. Ask them to draw the diagonal on their diagram before answering; the picture and the sentence should match."]}
  ],
  guided:[["Angles 80°, 90°, 100°. Find the fourth.","90°"],["Angles 70°, 120°, 60°. Find the fourth.","110°"],["Angles 90°, 90°, x, x. Find x.","90° each"],["Why does splitting with a diagonal prove the 360° rule?","It turns the quadrilateral into two triangles, each summing to 180°, and the total is unchanged by the split."]],
  worksheet:[
@@ -548,7 +548,7 @@ window.LESSONS=
    say:[["Teacher","Parallelogram: what do you notice about opposite angles?"],["Expected","They match."],["Teacher","And angles next to each other?"],["Expected","They add to 180."],["Teacher","Both true, for any parallelogram. Now the trapezoid — is the same true?"],["Expected","No, only on the non-parallel sides."]],
    watch:["Students who assume every quadrilateral with parallel sides behaves like a parallelogram. A trapezoid has only one pair of parallel sides, and only the angles along the non-parallel legs are co-interior; verify by measuring both shapes rather than assuming the pattern transfers."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · parallel-line reasoning",
-   moves:["Draw two parallel lines crossed by a third, labelling the co-interior angle pair.","Extend this to a parallelogram, showing both pairs of parallel sides.","Draw a trapezoid with only one such pair marked.","Draw a rhombus with its diagonal splitting a corner angle in half."],
+   moves:["Draw two parallel lines crossed by a third, labeling the co-interior angle pair.","Extend this to a parallelogram, showing both pairs of parallel sides.","Draw a trapezoid with only one such pair marked.","Draw a rhombus with its diagonal splitting a corner angle in half."],
    say:[["Teacher","The parallelogram is really two pairs of parallel lines, crossed. Each crossing gives you a co-interior pair summing to 180."],["Teacher","So a parallelogram's property is not really a new rule. It is the same parallel-line reasoning, used twice."]],
    readaloud:["Say the picture aloud: 'A parallelogram with opposite angles marked with matching tick arcs, seventy degrees at the top-left and bottom-right, and matching unmarked angles at the other two corners, each one hundred ten degrees.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · combining properties",
@@ -577,15 +577,15 @@ window.LESSONS=
  warmup:{mins:5,text:"Draw a rectangle on the board and a diagonal splitting it into two triangles. Ask what fraction of the rectangle each triangle is. Everyone says half. Say: that is the easy case — today extends it to triangles that are not obviously half of anything."},
  stages:[
   {k:"c",label:"Concrete",mins:13,sense:"touch · cutting and rearranging",
-   moves:["Cut a rectangle along one diagonal and confirm each triangle is exactly half.","Draw a triangle inside a rectangle where the apex touches the top edge, not a corner.","Cut the two corner pieces the triangle does not cover and rearrange them.","Confirm the triangle still occupies exactly half the rectangle's area, even off-centre."],
-   say:[["Teacher","This time the triangle's point is not at a corner. Is it still half the rectangle?"],["Expected","Let's check."],["Teacher","Cut the leftover corners and see if they fit into the same space the triangle doesn't cover."],["Expected","They do — it's still half."],["Teacher","Off-centre or not, the same-base-same-height triangle is always half its surrounding rectangle. That is the whole derivation."]],
-   watch:["Students who believe the half relationship only holds when the triangle looks symmetric. The off-centre case is the important one — it is what proves the rule is general rather than a special case of symmetric triangles."]},
+   moves:["Cut a rectangle along one diagonal and confirm each triangle is exactly half.","Draw a triangle inside a rectangle where the apex touches the top edge, not a corner.","Cut the two corner pieces the triangle does not cover and rearrange them.","Confirm the triangle still occupies exactly half the rectangle's area, even off-center."],
+   say:[["Teacher","This time the triangle's point is not at a corner. Is it still half the rectangle?"],["Expected","Let's check."],["Teacher","Cut the leftover corners and see if they fit into the same space the triangle doesn't cover."],["Expected","They do — it's still half."],["Teacher","Off-center or not, the same-base-same-height triangle is always half its surrounding rectangle. That is the whole derivation."]],
+   watch:["Students who believe the half relationship only holds when the triangle looks symmetric. The off-center case is the important one — it is what proves the rule is general rather than a special case of symmetric triangles."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · base, height and the enclosing rectangle",
    moves:["Draw a triangle with its base and the perpendicular height marked with a dashed line.","Draw the enclosing rectangle around it, same base and same height.","Shade the triangle and label the rectangle's area as base times height.","Halve it and label the triangle's area."],
    say:[["Teacher","The height is the dashed line — perpendicular to the base, not a slanted side of the triangle. Mark it that way every time."],["Teacher","Rectangle area first, then halve it. Two steps, and the second one is always the same."]],
    readaloud:["Say the picture aloud: 'A triangle sits inside a rectangle of the same base and height. The base is drawn along the bottom, and a dashed vertical line marks the height from the base up to the triangle's highest point. The triangle is shaded; the two unshaded corner regions of the rectangle are marked but not shaded.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · the formula",
-   moves:["Write A = (b × h) ÷ 2.","Apply it to triangles given base and height directly.","Handle a case where the height must be identified from a diagram rather than given as a labelled number.","Check by estimating whether the answer looks like roughly half a sensible rectangle."],
+   moves:["Write A = (b × h) ÷ 2.","Apply it to triangles given base and height directly.","Handle a case where the height must be identified from a diagram rather than given as a labeled number.","Check by estimating whether the answer looks like roughly half a sensible rectangle."],
    say:[["Teacher","Identify the height before you calculate. It is not always the side that looks longest, and it is never a slanted side."],["Teacher","Estimate first. A triangle with base ten and height six — roughly what area?"],["Expected","Around thirty, since half of sixty is thirty."]],
    watch:["Students who use a slanted side as the height. Require the height to be drawn or confirmed as perpendicular to the chosen base before any calculation; this is the single most common error in this lesson."]}
  ],
@@ -595,9 +595,9 @@ window.LESSONS=
   {t:"B · Identify the height first",d:"State which measurement is the height before calculating.",wide:true,
    items:["A triangle has a base of 9 cm, a slanted side of 11 cm, and a perpendicular height of 6 cm. Find the area.","A triangle has sides 8, 8 and 5, with a marked perpendicular height of 7.6 cm to the base of 5 cm. Find the area."]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["Explain the rectangle-derivation of the triangle area formula, including why it works even when the triangle's apex is not centred.","A triangle and a rectangle have the same base and the same height. The triangle's area is 24 cm². What is the rectangle's area?","Why is it important that the height is measured perpendicular to the base, rather than along a slanted side?"]}],
+   items:["Explain the rectangle-derivation of the triangle area formula, including why it works even when the triangle's apex is not centered.","A triangle and a rectangle have the same base and the same height. The triangle's area is 24 cm². What is the rectangle's area?","Why is it important that the height is measured perpendicular to the base, rather than along a slanted side?"]}],
  exit:["Base 11, height 4. Find the area.","Explain why you halve the base-times-height product.","Explain why the height must be perpendicular to the base."],
- crit:"Mastery: correct area and a genuine explanation referencing the enclosing rectangle. Reteach with the cut-and-rearrange demonstration again for the off-centre case specifically — that is where the general proof lives.",
+ crit:"Mastery: correct area and a genuine explanation referencing the enclosing rectangle. Reteach with the cut-and-rearrange demonstration again for the off-center case specifically — that is where the general proof lives.",
  support:["Provide grid paper with the rectangle and triangle both pre-drawn, only the calculation remaining.","Restrict to triangles where the height is clearly the vertical side before introducing slanted-side distractors.","Keep the enclosing-rectangle picture visible as a permanent reference."],
  extend:["Two triangles have the same area but different base-height pairs. Find an example and explain why this is possible.","Does the derivation still work for an obtuse triangle, where the apex sits outside the range of the base? Investigate."],
  access:["Touch: physically cutting and rearranging the corner pieces is the derivation, not an illustration of it.","Vision: the height is always drawn as a dashed perpendicular line, visually distinct from the triangle's solid sides.","Attention: the estimate-before-calculating step gives a quick plausibility check before the full working.","Language: 'base' and 'height' are used precisely and consistently; 'height' never refers to a slanted side, and that rule is stated explicitly."]
@@ -619,7 +619,7 @@ window.LESSONS=
    say:[["Teacher","Look at the two drawings side by side. What's different between the parallelogram and the rectangle?"],["Expected","Just the shape — the base and height are the same."],["Teacher","Same base, same height, both times. That is why the area formula for a parallelogram looks identical to a rectangle's — because after the cut, it is one."]],
    readaloud:["Say the picture aloud: 'A slanted parallelogram is shown with a dashed perpendicular line marking its height. Beside it, an arrow points to a rectangle of the same base and height, showing the triangular end piece relocated from the left side to the right.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · applying the formula",
-   moves:["Write A = b × h for a parallelogram, distinguishing it from the triangle's halved formula.","Apply it given base and height directly.","Identify the height correctly when only slant-side and base are labelled.","Compare with the wrong guess from the warm-up and calculate the actual area to show the difference."],
+   moves:["Write A = b × h for a parallelogram, distinguishing it from the triangle's halved formula.","Apply it given base and height directly.","Identify the height correctly when only slant-side and base are labeled.","Compare with the wrong guess from the warm-up and calculate the actual area to show the difference."],
    say:[["Teacher","No halving this time — that was the triangle's rule. A parallelogram is already a full rectangle in disguise."],["Teacher","Go back to the warm-up guess. Was multiplying the base by the slant side correct?"],["Expected","No — it should have been the perpendicular height."]],
    watch:["Students who carry over the triangle's halving into the parallelogram formula, or who use the slant side as height here just as in day ten. Both errors are worth naming explicitly as the two most common ones in this pair of lessons."]}
  ],
@@ -634,7 +634,7 @@ window.LESSONS=
  crit:"Mastery: correct area, the slant side correctly ignored, and a genuine cut-and-slide explanation. Reteach with the physical cutting again if the slant side is used — this error persists more than most and needs the hands-on correction, not a verbal one.",
  support:["Provide parallelograms with the height pre-marked as a dashed line and the slant side clearly a different style.","Restrict to parallelograms where height and slant side are visually very different lengths before making them close.","Keep the day ten triangle formula visible for comparison and contrast."],
  extend:["Explain why a rectangle is a special case of a parallelogram where the cut-and-slide move does nothing at all.","A parallelogram is cut and rearranged into a different rectangle depending on which side is chosen as the base. Do both give the same area? Explain why they must."],
- access:["Touch: the cut-and-slide is the derivation, not a diagram of it, and should be done by hand by every student at least once.","Vision: height is always a dashed perpendicular line; the slant side is drawn solid and never labelled as height.","Attention: contrasting this lesson directly against day ten's halving rule helps prevent the two formulas blurring together.","Memory: naming the shared 'perpendicular height, never the slant side' rule across both lessons treats it as one recurring idea."]
+ access:["Touch: the cut-and-slide is the derivation, not a diagram of it, and should be done by hand by every student at least once.","Vision: height is always a dashed perpendicular line; the slant side is drawn solid and never labeled as height.","Attention: contrasting this lesson directly against day ten's halving rule helps prevent the two formulas blurring together.","Memory: naming the shared 'perpendicular height, never the slant side' rule across both lessons treats it as one recurring idea."]
 },
 {
  day:12, short:"Area practice", title:"Mixed area and angle problems",
@@ -668,8 +668,8 @@ window.LESSONS=
  exit:["Isosceles triangle apex 44°, base 9, height 11.1. Find the base angles and the area.","State every rule and formula used.","Explain how you would find the area of an irregular shape with more than four sides."],
  crit:"Mastery: both parts correct with all rules and formulas named. Reteach the specific piece that failed — angle reasoning or area calculation — rather than the whole combined problem, since this day diagnoses which of the two needs more work.",
  support:["Work one fully combined problem as a class demonstration before independent problems.","Provide the angle chase tool and area formula reference together on every problem.","Reduce to problems needing only one topic before combining two."],
- extend:["Find the area of a regular hexagon by decomposing it into triangles from its centre. What do you notice about the triangles?","Design a composite shape whose area calculation requires three different formulas from this unit."],
- access:["Touch: physically cutting an irregular shape into known pieces is the method itself, not preparation for it.","Vision: decomposition lines are drawn distinctly from the shape's own outline, using a dashed style consistent with every other lesson in the unit.","Attention: the estimate-before-calculating step, established across the whole unit, gives a checkpoint on every area question here too.","Memory: this day deliberately draws on every previous lesson; naming the specific day a rule came from helps organise the review rather than presenting it as new content."]
+ extend:["Find the area of a regular hexagon by decomposing it into triangles from its center. What do you notice about the triangles?","Design a composite shape whose area calculation requires three different formulas from this unit."],
+ access:["Touch: physically cutting an irregular shape into known pieces is the method itself, not preparation for it.","Vision: decomposition lines are drawn distinctly from the shape's own outline, using a dashed style consistent with every other lesson in the unit.","Attention: the estimate-before-calculating step, established across the whole unit, gives a checkpoint on every area question here too.","Memory: this day deliberately draws on every previous lesson; naming the specific day a rule came from helps organize the review rather than presenting it as new content."]
 },
 {
  day:13, short:"Review", title:"Review stations and unit assessment",
@@ -689,7 +689,7 @@ window.LESSONS=
    readaloud:["Say the page aloud: 'Five diagrams across two rows. A straight line split by a ray; two crossing lines; a triangle with two known angles; a quadrilateral split by a diagonal; and a parallelogram beside its rearranged rectangle.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · assessment",
    moves:["Complete the written assessment covering all thirteen days.","Self-mark section A against a displayed key.","Record scores by topic on the self-assessment grid.","Identify two weakest topics and write one specific next step for each."],
-   say:[["Teacher","Self-mark honestly. A missing-angle rule you wave through today is one you’ll need again in Unit 10’s coordinate polygons."],["Teacher","One specific next step per weak topic. 'Practise angles' is not a step. 'Redo the isosceles apex problems with the folding proof' is."]],
+   say:[["Teacher","Self-mark honestly. A missing-angle rule you wave through today is one you’ll need again in Unit 10’s coordinate polygons."],["Teacher","One specific next step per weak topic. 'Practice angles' is not a step. 'Redo the isosceles apex problems with the folding proof' is."]],
    watch:["Students whose self-assessment doesn’t match their station work. Ask them to justify one angle out loud — the mismatch usually lives in the reasoning, not the arithmetic."]}
  ],
  guided:[["Two angles on a line, one 58°. Find the other.","122°"],["Triangle: 40°, 75°. Find the third.","65°"],["Quadrilateral: 80°, 95°, 100°. Find the fourth.","85°"],["Triangle base 9, height 6. Find the area.","27"]],

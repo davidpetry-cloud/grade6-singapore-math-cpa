@@ -38,10 +38,10 @@ function circleUnroll(host){
     <p class="how">The circumference is straightened out along a line already marked off in diameter-lengths. It always lands just past the third mark — a bit more than three diameters, never exactly three, and never four.</p>
     <div class="ctl">
       <label for="cud">diameter</label>
-      <input id="cud" type="number" value="10" min="1" max="200" step="any" aria-label="diameter in centimetres">
+      <input id="cud" type="number" value="10" min="1" max="200" step="any" aria-label="diameter in centimeters">
       <span aria-hidden="true">cm</span>
       <label for="cuc">measured circumference</label>
-      <input id="cuc" type="number" value="31.4" min="1" max="999" step="any" aria-label="measured circumference in centimetres">
+      <input id="cuc" type="number" value="31.4" min="1" max="999" step="any" aria-label="measured circumference in centimeters">
       <span aria-hidden="true">cm</span>
       <button class="btn go" id="cugo">Unroll it</button>
     </div>
@@ -95,7 +95,7 @@ function circleUnroll(host){
     }
     svg.innerHTML=s;
     svg.setAttribute("aria-label",
-      `A circle of diameter ${r2(d)} centimetres beside a horizontal line marked at zero, one, two, three and four diameter-lengths. The circumference of ${r2(c)} centimetres is drawn as a bar laid along that line, reaching ${r2(ratio)} diameter-lengths — past the third mark but short of the fourth.`);
+      `A circle of diameter ${r2(d)} centimeters beside a horizontal line marked at zero, one, two, three and four diameter-lengths. The circumference of ${r2(c)} centimeters is drawn as a bar laid along that line, reaching ${r2(ratio)} diameter-lengths — past the third mark but short of the fourth.`);
 
     const off=Math.abs(ratio-Math.PI);
     out.innerHTML=`Circumference ÷ diameter = ${r2(c)} ÷ ${r2(d)} = <b>${r2(ratio)}</b>.<br>
@@ -107,7 +107,7 @@ function circleUnroll(host){
         ? "That is about as close to the true ratio as hand measurement gets."
         : off<0.08
           ? `Off the true ratio by ${r2(off)} — normal for string and a ruler. The circle is exact; the measuring is not.`
-          : `Off by ${r2(off)}, which is more than measuring error usually explains. Worth re-measuring — did the string slip, or was the diameter taken off-centre?`}</span><br>
+          : `Off by ${r2(off)}, which is more than measuring error usually explains. Worth re-measuring — did the string slip, or was the diameter taken off-center?`}</span><br>
       <span style="color:var(--teal-text)">${off<0.08?"Whatever circle you pick, this number keeps coming out the same. That is why it earned its own name.":"Check both measurements, then unroll it again."}</span>`;
   }
   $("#cugo").addEventListener("click",draw);
@@ -129,7 +129,7 @@ function circleWedges(host){
     <p class="how">Cut the circle into wedges and fan them out, points alternating up and down. The more wedges you cut, the flatter the top and bottom get — until it is a shape you already know how to measure.</p>
     <div class="ctl">
       <label for="cwr">radius</label>
-      <input id="cwr" type="number" value="5" min="1" max="100" step="any" aria-label="radius in centimetres">
+      <input id="cwr" type="number" value="5" min="1" max="100" step="any" aria-label="radius in centimeters">
       <span aria-hidden="true">cm</span>
       <label for="cwn">number of wedges</label>
       <input id="cwn" type="range" min="4" max="40" step="2" value="8" aria-label="number of wedges" style="width:180px">

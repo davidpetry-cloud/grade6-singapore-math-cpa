@@ -186,7 +186,7 @@ function balanceScale(host){
 
     const solved = rel==="=" && !broken && st.lc===1 && st.lu===0 && st.rc===0;
     svg.setAttribute("aria-label",
-      `A balance. The left pan holds ${st.lc} cup${st.lc===1?"":"s"} labelled x and ${st.lu} disc${st.lu===1?"":"s"}. The right pan holds ${st.rc?st.rc+" cups and ":""}${st.ru} disc${st.ru===1?"":"s"}. The beam is ${tilt===0?"level":(tilt>0?"lower on the left":"lower on the right")}. The sentence reads ${expr(st.lc,st.lu)} ${rel==="="?(L===R?"equals":(L>R?"is greater than":"is less than")):"is greater than"} ${expr(st.rc,st.ru)}.`);
+      `A balance. The left pan holds ${st.lc} cup${st.lc===1?"":"s"} labeled x and ${st.lu} disc${st.lu===1?"":"s"}. The right pan holds ${st.rc?st.rc+" cups and ":""}${st.ru} disc${st.ru===1?"":"s"}. The beam is ${tilt===0?"level":(tilt>0?"lower on the left":"lower on the right")}. The sentence reads ${expr(st.lc,st.lu)} ${rel==="="?(L===R?"equals":(L>R?"is greater than":"is less than")):"is greater than"} ${expr(st.rc,st.ru)}.`);
 
     let o=`<b>${expr(st.lc,st.lu)} ${relShown} ${expr(st.rc,st.ru)}</b><br>${msg}<br>`;
     if(rel==="="){
@@ -248,7 +248,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · drawing the unknown",
    moves:["Draw a cup shape and three dots and label it 'one cup and three'.","Replace the cup drawing with the letter x and write x + 3.","Draw 2 cups and 5 counters and write 2x + 5.","Draw a case with counters only and note there is no letter: it is just a number."],
    say:[["Teacher","The letter is a drawing of the cup, done faster."],["Teacher","Two cups and five. How do we write two cups?"],["Expected","2x."],["Teacher","The 2 is not next to the x by accident. Being next to it means multiply, because two cups is x plus x."]],
-   readaloud:["Say the picture aloud: 'Two identical cup shapes are drawn side by side, each labelled x. To their right are five separate dots. Beneath the whole arrangement is written two x plus five.'"]},
+   readaloud:["Say the picture aloud: 'Two identical cup shapes are drawn side by side, each labeled x. To their right are five separate dots. Beneath the whole arrangement is written two x plus five.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · notation",
    moves:["Write expressions from cup arrangements and arrangements from expressions.","Establish that 3x means 3 × x and that x1 is never written.","Name the parts: coefficient, variable, constant.","Contrast an expression with an equation, which has an equals sign."],
    say:[["Teacher","Three x means three lots of x. Why do we not write the times sign?"],["Expected","It looks like an x."],["Teacher","That is the actual historical reason. And we never write 1x — a single cup is just x."],["Teacher","Is x + 3 an equation?"],["Expected","No, there's no equals."],["Teacher","Expressions describe. Equations claim. You will meet the claims on day ten."]],
@@ -262,9 +262,9 @@ window.LESSONS=
    items:["Explain why 3x is not the same as x3 in meaning, even though multiplication can be done in either order.","Two pairs have cups holding different amounts. Both write 2x + 3. Is one of them wrong? Explain.","Why do we not write 1x for a single cup? What would be confusing if we did?"]}],
  exit:["Write an expression for 4 cups and 3 counters.","What does 6m mean?","Explain what a letter stands for in an expression."],
  crit:"Mastery: both correct and item 3 says a letter stands for a number. Reteach if the letter is treated as an object or a label — that misconception makes substitution meaningless on day four, so it must be caught now.",
- support:["Keep sealed cups on the desk all lesson; the physical unknown is the concept, not a scaffold.","Restrict to one variable and small coefficients before mixing.","Provide a naming frame with coefficient, variable and constant as labelled boxes."],
+ support:["Keep sealed cups on the desk all lesson; the physical unknown is the concept, not a scaffold.","Restrict to one variable and small coefficients before mixing.","Provide a naming frame with coefficient, variable and constant as labeled boxes."],
  extend:["Write an expression for a situation with two different unknowns. What has to be true of the letters you choose?","Why can x + x be written as 2x but x + y cannot be written as 2xy? Explain with cups."],
- access:["Touch: a sealed cup is an unknown you can hold, which makes 'operate without knowing' a physical experience rather than an instruction.","Vision: cups and counters differ in shape as well as size, so they are distinguishable without colour.","Language: 'variable', 'unknown' and 'letter' are used for the same thing today; post all three together rather than switching silently.","Attention: swapping cups between pairs is a short concrete demonstration that the description holds regardless of the value."]
+ access:["Touch: a sealed cup is an unknown you can hold, which makes 'operate without knowing' a physical experience rather than an instruction.","Vision: cups and counters differ in shape as well as size, so they are distinguishable without color.","Language: 'variable', 'unknown' and 'letter' are used for the same thing today; post all three together rather than switching silently.","Attention: swapping cups between pairs is a short concrete demonstration that the description holds regardless of the value."]
 },
 {
  day:2, short:"Words to symbols", title:"Writing expressions from words",
@@ -281,11 +281,11 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · brackets as a bag",
    moves:["Draw the two doubling cases side by side.","Draw a bag or loop around the grouped version and write 2(x + 1).","Draw four phrase-to-picture pairs and label each.","Draw a division phrase: a number shared between three, written as n/3."],
    say:[["Teacher","The loop is what brackets do. It says 'this whole thing' before the two acts on it."],["Teacher","So 2(x + 1) is a doubled bag, and 2x + 1 is two cups with a counter beside them."],["Teacher","Two pictures, two expressions, and the brackets are the difference."]],
-   readaloud:["Say the picture aloud: 'On the left, two cups sit beside a single dot. On the right, a cup and a dot are enclosed in a loop, and the whole loop is drawn twice. The left is labelled two x plus one; the right, two times the quantity x plus one.'"]},
+   readaloud:["Say the picture aloud: 'On the left, two cups sit beside a single dot. On the right, a cup and a dot are enclosed in a loop, and the whole loop is drawn twice. The left is labeled two x plus one; the right, two times the quantity x plus one.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · translation",
    moves:["Build a translation wall: sum, difference, product, quotient, more than, less than, twice, half.","Translate ten phrases, watching order on the reversing ones.","Translate back from expressions to words.","Flag the two reversing phrases explicitly on the wall."],
    say:[["Teacher","'More than' and 'less than' both reverse. Everything else reads left to right."],["Teacher","Why is 'five less than n' written n − 5?"],["Expected","Because you start with n and take five off."],["Teacher","The English says the five first. The mathematics does it second. That mismatch is the whole trap and it never stops being a trap."]],
-   watch:["Students who write 5 − n. Return to the warm-up: substitute 12 and see which expression gives 7. Checking with a number beats memorising which phrases reverse."]}
+   watch:["Students who write 5 − n. Return to the warm-up: substitute 12 and see which expression gives 7. Checking with a number beats memorizing which phrases reverse."]}
  ],
  guided:[["Write 'seven more than a number'.","n + 7"],["Write 'four less than a number'.","n − 4"],["Write 'twice a number, plus three'.","2n + 3"],["Write 'twice the sum of a number and three'.","2(n + 3)"]],
  worksheet:[
@@ -294,10 +294,10 @@ window.LESSONS=
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["Explain why 'five less than a number' is n − 5 and not 5 − n. Test both with n = 12.","Write a phrase in words for 4(n − 2) and another for 4n − 2. How do your two phrases differ?","Why do brackets matter in algebra when they often do not matter in a sentence?"]}],
  exit:["Write 'eight more than a number'.","Write 'three less than a number'.","Explain why 'less than' reverses the order."],
- crit:"Mastery: both correct and item 3 says the phrase names the subtracted amount first. Reteach if the subtraction is reversed — teach the substitute-and-check habit rather than a list of reversing phrases, since the habit generalises.",
+ crit:"Mastery: both correct and item 3 says the phrase names the subtracted amount first. Reteach if the subtraction is reversed — teach the substitute-and-check habit rather than a list of reversing phrases, since the habit generalizes.",
  support:["Provide the translation wall as a printed reference for every problem.","Restrict to non-reversing phrases before introducing 'less than'.","Keep cups available for building each phrase before writing it."],
  extend:["Write a phrase that translates to 2(n + 3) − 4 and one that translates to 2n + 3 − 4.","Find two English phrases that sound similar but give different expressions. Explain the difference."],
- access:["Touch: physically doubling a grouped arrangement shows what brackets do, in a way the symbol cannot.","Language: this lesson is a translation task and the reading load is the mathematics; read every phrase aloud before writing.","Memory: the translation wall stays visible during the assessment — recognising the phrase is the skill, not recalling the list.","Vision: the loop drawn around grouped terms uses a distinct line style so it reads as packaging rather than decoration."]
+ access:["Touch: physically doubling a grouped arrangement shows what brackets do, in a way the symbol cannot.","Language: this lesson is a translation task and the reading load is the mathematics; read every phrase aloud before writing.","Memory: the translation wall stays visible during the assessment — recognizing the phrase is the skill, not recalling the list.","Vision: the loop drawn around grouped terms uses a distinct line style so it reads as packaging rather than decoration."]
 },
 {
  day:3, short:"Real contexts", title:"Expressions from real situations",
@@ -305,22 +305,22 @@ window.LESSONS=
  standards:["6.EE.A.2","6.EE.B.6","6.RP.A.3"],
  vocab:[["Define the variable","Write a sentence saying exactly what the letter stands for, including units."],["Constant","The part of a situation that does not change."],["Coefficient","The number multiplying the variable — usually a rate."],["Context","The real situation the expression describes."]],
  materials:["Price lists and menus","Cups and counters","Whiteboards"],
- warmup:{mins:5,text:"Post: 'Taxi costs $3 to start, plus $2 per kilometre.' Ask what changes and what stays the same. The $3 is fixed; the $2 repeats. Say: every expression you write today has those two parts, and telling them apart is most of the work."},
+ warmup:{mins:5,text:"Post: 'Taxi costs $3 to start, plus $2 per kilometer.' Ask what changes and what stays the same. The $3 is fixed; the $2 repeats. Say: every expression you write today has those two parts, and telling them apart is most of the work."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · building a growing cost",
-   moves:["Build the taxi fare for 1 km with counters: three for the flag fall, two for the kilometre.","Build 2 km, then 3 km, recording each total.","Identify which pile grows and which does not.","Replace the repeated twos with cups holding two each and describe the arrangement."],
-   say:[["Teacher","Which pile changed when the journey got longer?"],["Expected","The two-per-kilometre pile."],["Teacher","And the three?"],["Expected","It stayed."],["Teacher","So three is a constant and two is a rate. Now say the whole thing with a letter."],["Expected","Two k plus three."]],
-   watch:["Students who write 3k + 2, attaching the letter to the constant. Ask which number repeats per kilometre; the letter goes with the thing that repeats."]},
+   moves:["Build the taxi fare for 1 km with counters: three for the flag fall, two for the kilometer.","Build 2 km, then 3 km, recording each total.","Identify which pile grows and which does not.","Replace the repeated twos with cups holding two each and describe the arrangement."],
+   say:[["Teacher","Which pile changed when the journey got longer?"],["Expected","The two-per-kilometer pile."],["Teacher","And the three?"],["Expected","It stayed."],["Teacher","So three is a constant and two is a rate. Now say the whole thing with a letter."],["Expected","Two k plus three."]],
+   watch:["Students who write 3k + 2, attaching the letter to the constant. Ask which number repeats per kilometer; the letter goes with the thing that repeats."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · table then expression",
-   moves:["Build a table of kilometres against cost for 1 to 5 km.","Identify the constant difference between rows as the coefficient.","Identify the value at zero kilometres as the constant.","Write the expression and check it against every row of the table."],
-   say:[["Teacher","What is the jump between rows?"],["Expected","Two each time."],["Teacher","That is your coefficient. And what would the cost be for zero kilometres?"],["Expected","Three."],["Teacher","That is your constant. The table hands you both numbers if you ask it the right two questions."]],
-   readaloud:["Say the table aloud: 'A two-column table. Kilometres one through five in the left column; costs five, seven, nine, eleven and thirteen in the right. Each cost is two more than the one above it.'"]},
+   moves:["Build a table of kilometers against cost for 1 to 5 km.","Identify the constant difference between rows as the coefficient.","Identify the value at zero kilometers as the constant.","Write the expression and check it against every row of the table."],
+   say:[["Teacher","What is the jump between rows?"],["Expected","Two each time."],["Teacher","That is your coefficient. And what would the cost be for zero kilometers?"],["Expected","Three."],["Teacher","That is your constant. The table hands you both numbers if you ask it the right two questions."]],
+   readaloud:["Say the table aloud: 'A two-column table. Kilometers one through five in the left column; costs five, seven, nine, eleven and thirteen in the right. Each cost is two more than the one above it.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · define and write",
    moves:["Write a variable definition sentence with units before any expression.","Write expressions for four contexts.","Check each expression against a value from the situation.","Compare two expressions for the same context written by different students."],
-   say:[["Teacher","Before the expression, write the sentence. 'Let k be the number of kilometres travelled.' With units."],["Teacher","Why bother, when we all know what k means?"],["Expected","So someone reading it knows."],["Teacher","And so you know, in twenty minutes, when you have forgotten. An undefined letter is the most common reason a correct expression gets marked wrong."]],
-   watch:["Students who define the variable as the object rather than the quantity — 'let k be kilometres' rather than 'the number of kilometres'. The variable is always a number, and the definition should say so."]}
+   say:[["Teacher","Before the expression, write the sentence. 'Let k be the number of kilometers traveled.' With units."],["Teacher","Why bother, when we all know what k means?"],["Expected","So someone reading it knows."],["Teacher","And so you know, in twenty minutes, when you have forgotten. An undefined letter is the most common reason a correct expression gets marked wrong."]],
+   watch:["Students who define the variable as the object rather than the quantity — 'let k be kilometers' rather than 'the number of kilometers'. The variable is always a number, and the definition should say so."]}
  ],
- guided:[["Taxi: $3 flag fall, $2 per km. Write the expression.","2k + 3, where k is the number of kilometres"],["Gym: $20 joining fee, $5 per visit.","5v + 20"],["A number of boxes each holding 12 pens.","12b"],["$50 spent from a starting balance.","b − 50"]],
+ guided:[["Taxi: $3 flag fall, $2 per km. Write the expression.","2k + 3, where k is the number of kilometers"],["Gym: $20 joining fee, $5 per visit.","5v + 20"],["A number of boxes each holding 12 pens.","12b"],["$50 spent from a starting balance.","b − 50"]],
  worksheet:[
   {t:"A · Write the expression",d:"Define your variable first.",wide:true,
    items:["A plumber charges $40 call-out plus $60 per hour.","A phone plan costs $15 a month plus $0.20 per text.","A box holds 24 cans; write the number of cans in a number of boxes.","You start with $80 and spend an amount."]},
@@ -328,10 +328,10 @@ window.LESSONS=
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["Write an expression for a taxi charging $4 plus $1.50 per km, and use it to find the cost of a 6 km trip.","Explain why defining the variable with units matters, giving an example where leaving it out causes confusion.","Two students write 5v + 20 and 20 + 5v for the same gym. Are both correct? Explain."]}],
  exit:["A cafe charges $2 per coffee plus a $1 service fee. Write the expression.","State what your variable represents.","Explain the difference between the constant and the coefficient."],
- crit:"Mastery: expression correct and the variable defined as a number with units. Reteach if the letter attaches to the constant — the table's constant difference identifies the coefficient reliably and is worth practising.",
- support:["Provide a two-box frame labelled 'what stays the same' and 'what repeats'.","Build the table first on every problem; the expression comes from it.","Give a sentence stem: 'Let ___ be the number of ___.'"],
+ crit:"Mastery: expression correct and the variable defined as a number with units. Reteach if the letter attaches to the constant — the table's constant difference identifies the coefficient reliably and is worth practicing.",
+ support:["Provide a two-box frame labeled 'what stays the same' and 'what repeats'.","Build the table first on every problem; the expression comes from it.","Give a sentence stem: 'Let ___ be the number of ___.'"],
  extend:["Write an expression for a situation where the rate applies only after the first few units, such as a phone plan with free texts included.","A context gives the expression 8h + 25. Invent a realistic situation that fits it."],
- access:["Touch: physically rebuilding the cost for each kilometre shows which pile grows.","Language: the sentence stem for defining variables removes the phrasing burden while keeping the discipline.","Vision: tables are printed with the difference column left blank, so the constant difference is discovered rather than shown.","Attention: the two-box frame splits the task into two short identifications before any writing."]
+ access:["Touch: physically rebuilding the cost for each kilometer shows which pile grows.","Language: the sentence stem for defining variables removes the phrasing burden while keeping the discipline.","Vision: tables are printed with the difference column left blank, so the constant difference is discovered rather than shown.","Attention: the two-box frame splits the task into two short identifications before any writing."]
 },
 {
  day:4, short:"Substitution", title:"Evaluating an expression by substitution",
@@ -378,13 +378,13 @@ window.LESSONS=
    moves:["Measure three real rectangles and record length and width.","Calculate each area by counting or multiplying.","Write the general rule that worked every time.","Test the rule on a fourth rectangle by predicting before measuring."],
    say:[["Teacher","Three rectangles, one rule. Write the rule using letters."],["Expected","Area equals length times width."],["Teacher","Now predict the fourth before you measure it. If the rule is right, your prediction holds."],["Teacher","That is what a formula buys you — predictions, not just records."]],
    watch:["Students who write the formula with the numbers from one rectangle still in it. A formula has letters where the measurements go, which is exactly what makes it general."]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · labelled diagram",
-   moves:["Draw a rectangle with l and w labelled on the sides.","Substitute measurements onto the diagram before calculating.","Draw a triangle and label b and h for the area formula.","Draw a perimeter case and derive P = 2(l + w) from the picture."],
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · labeled diagram",
+   moves:["Draw a rectangle with l and w labeled on the sides.","Substitute measurements onto the diagram before calculating.","Draw a triangle and label b and h for the area formula.","Draw a perimeter case and derive P = 2(l + w) from the picture."],
    say:[["Teacher","Label the diagram first, then substitute. The picture is where you check that l and w went to the right sides."],["Teacher","Perimeter — why 2(l + w) rather than 2l + 2w?"],["Expected","They're the same thing."],["Teacher","They are, and you will prove that on day eight. For now, notice both describe the same walk around the shape."]],
-   readaloud:["Say the picture aloud: 'A rectangle is drawn with its horizontal side labelled l and its vertical side labelled w. Inside the rectangle is written A equals l w.'"]},
+   readaloud:["Say the picture aloud: 'A rectangle is drawn with its horizontal side labeled l and its vertical side labeled w. Inside the rectangle is written A equals l w.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · substituting with units",
    moves:["Substitute into A = lw, P = 2(l + w) and A = bh/2.","Include units in every answer, with squared units for area.","Substitute into a non-geometric formula such as cost or distance.","Check each answer for plausibility against the diagram."],
-   say:[["Teacher","Area comes out in square centimetres. Why squared?"],["Expected","Because you multiplied two lengths."],["Teacher","So the unit tells you what operation happened. If your area answer is in plain centimetres, you have done a perimeter."]],
+   say:[["Teacher","Area comes out in square centimeters. Why squared?"],["Expected","Because you multiplied two lengths."],["Teacher","So the unit tells you what operation happened. If your area answer is in plain centimeters, you have done a perimeter."]],
    watch:["Students who substitute correctly but give area in linear units. The unit is part of the answer; require it and treat a missing unit as an incomplete response."]}
  ],
  guided:[["A = lw, l = 7, w = 4. Find A.","28 cm²"],["P = 2(l + w), l = 7, w = 4. Find P.","22 cm"],["A = bh/2, b = 6, h = 5. Find A.","15 cm²"],["d = st, s = 60, t = 3. Find d.","180 km"]],
@@ -398,7 +398,7 @@ window.LESSONS=
  crit:"Mastery: both correct with units, and item 3 defines both letters as measurements. Reteach if units are omitted or linear units used for area — the unit is the check that the right formula was chosen.",
  support:["Provide the formula reference card and permit its use throughout.","Restrict to rectangles before triangles.","Label the diagram before substituting on every problem."],
  extend:["Rearrange A = lw to find l when A and w are known. Test it on a real rectangle.","Why does the triangle area formula have a division by two? Show it with a rectangle cut in half."],
- access:["Touch: measuring real objects makes the letters stand for something a student has physically determined.","Vision: diagrams are labelled on the sides themselves, never in a separate key.","Language: 'formula' and 'rule' are used interchangeably; post both and say so.","Motor: a partner can measure while another records, with both substituting."]
+ access:["Touch: measuring real objects makes the letters stand for something a student has physically determined.","Vision: diagrams are labeled on the sides themselves, never in a separate key.","Language: 'formula' and 'rule' are used interchangeably; post both and say so.","Motor: a partner can measure while another records, with both substituting."]
 },
 {
  day:6, short:"Tables & rules", title:"From patterns to expressions",
@@ -438,7 +438,7 @@ window.LESSONS=
  objective:"Simplify an expression by collecting like terms, and explain why unlike terms cannot be combined.",
  standards:["6.EE.A.3","6.EE.A.4"],
  vocab:[["Like terms","Terms with exactly the same letter part: 3x and 5x."],["Unlike terms","Terms with different letter parts: 3x and 5y, or 3x and 5."],["Collect","Combine like terms into one."],["Simplify","Write the same expression with fewer terms."]],
- materials:["Cups and counters, two cup colours or shapes for two variables","Sorting trays","Whiteboards"],
+ materials:["Cups and counters, two cup colors or shapes for two variables","Sorting trays","Whiteboards"],
  warmup:{mins:5,text:"Post 3x + 2 + 5x + 4 and ask for a shorter way to write it. Collect answers; 8x + 6 and 14x will both appear. Do not resolve. Set out the cups and counters instead and ask a pair to sort them into piles. The piles answer it."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · sorting into piles",
@@ -462,15 +462,15 @@ window.LESSONS=
    items:["Explain why 3x + 5 cannot be simplified to 8x, using cups and counters in your explanation.","Simplify 6x + 4 − 6x and explain what happened to the x terms.","Check that 4x + 3 + 2x equals 6x + 3 by substituting x = 5 into both."]}],
  exit:["Simplify 4x + 3 + 2x + 1.","Simplify 9n − 4n + 2.","Explain why 3x and 5 cannot be combined."],
  crit:"Mastery: both correct and item 3 says they are different kinds of quantity. Reteach if unlike terms are combined — the sorting trays make the error visible, and connecting it to Unit 2's piece sizes often lands where a fresh explanation does not.",
- support:["Provide sorting trays labelled with each term type.","Restrict to one variable and addition before subtraction.","Write the invisible coefficient of 1 explicitly on every lone variable."],
+ support:["Provide sorting trays labeled with each term type.","Restrict to one variable and addition before subtraction.","Write the invisible coefficient of 1 explicitly on every lone variable."],
  extend:["Simplify 3(x + 2) + 2x by expanding first. What did you have to do before collecting?","Write three different expressions that all simplify to 5x + 2."],
- access:["Touch: sorting into physical piles is the operation, not a representation of it.","Vision: the two variables use different cup shapes rather than different colours only.","Memory: name the Unit 2 connection — you could not add tenths to hundredths for the same reason.","Attention: the substitution check gives a clear endpoint and a reason to trust the answer."]
+ access:["Touch: sorting into physical piles is the operation, not a representation of it.","Vision: the two variables use different cup shapes rather than different colors only.","Memory: name the Unit 2 connection — you could not add tenths to hundredths for the same reason.","Attention: the substitution check gives a clear endpoint and a reason to trust the answer."]
 },
 {
  day:8, short:"Distributive", title:"The distributive property",
- objective:"Expand a bracket using the distributive property, and factorise a simple expression, justifying both from an area model.",
+ objective:"Expand a bracket using the distributive property, and factorize a simple expression, justifying both from an area model.",
  standards:["6.EE.A.3","6.EE.A.4","6.NS.B.4"],
- vocab:[["Expand","Multiply out the bracket: 3(x + 2) becomes 3x + 6."],["Factorise","The reverse — pull the common factor out front."],["Distribute","Give the outside number to every term inside, not just the first."],["Equivalent expressions","Two expressions giving the same value for every value of the variable."]],
+ vocab:[["Expand","Multiply out the bracket: 3(x + 2) becomes 3x + 6."],["Factorize","The reverse — pull the common factor out front."],["Distribute","Give the outside number to every term inside, not just the first."],["Equivalent expressions","Two expressions giving the same value for every value of the variable."]],
  materials:["Grid paper","Algebra tiles or paper rectangles","Counters","Whiteboards"],
  warmup:{mins:5,text:"Post 3(x + 2) and ask for it without brackets. Collect answers; 3x + 2 and 3x + 6 will both appear. Say nothing. Draw a rectangle 3 tall and x + 2 wide and ask a student to shade it. The area answers it."},
  stages:[
@@ -480,24 +480,24 @@ window.LESSONS=
    watch:["Students who multiply only the first term. Count the physical unit squares — six is undeniable in a way that a rule is not."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · area model",
    moves:["Draw the rectangle split into an x region and a 2 region.","Label each region's area: 3x and 6.","Add the regions to get the total.","Reverse the process: given 4x + 8, draw the rectangle and find the common width."],
-   say:[["Teacher","Two regions, two areas, one total. Same picture as multiplying decimals in Unit 2 and mixed numbers in Unit 2 day eight."],["Teacher","Now backwards. 4x + 8 — what number goes into both?"],["Expected","Four."],["Teacher","So the rectangle is four tall, and the width is x plus two. Factorising is reading the same picture from the outside in."]],
-   readaloud:["Say the picture aloud: 'A rectangle three units tall is divided by a vertical line into two regions. The left region is x wide and labelled three x. The right region is two wide and labelled six.'"]},
+   say:[["Teacher","Two regions, two areas, one total. Same picture as multiplying decimals in Unit 2 and mixed numbers in Unit 2 day eight."],["Teacher","Now backwards. 4x + 8 — what number goes into both?"],["Expected","Four."],["Teacher","So the rectangle is four tall, and the width is x plus two. Factorizing is reading the same picture from the outside in."]],
+   readaloud:["Say the picture aloud: 'A rectangle three units tall is divided by a vertical line into two regions. The left region is x wide and labeled three x. The right region is two wide and labeled six.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · both directions",
-   moves:["Expand a(b + c) as ab + ac and apply to four examples.","Expand with a subtraction inside: 5(x − 3).","Factorise by finding the greatest common factor, as in Unit 1.","Check every expansion by substituting a value into both forms."],
-   say:[["Teacher","Factorising uses the greatest common factor. You met that in Unit 1 and used it again in Unit 2 and Unit 3."],["Teacher","6x + 9 — what is the GCF?"],["Expected","Three."],["Teacher","So 3(2x + 3). Check it by expanding back. Every factorisation has a free check built in."]],
+   moves:["Expand a(b + c) as ab + ac and apply to four examples.","Expand with a subtraction inside: 5(x − 3).","Factorize by finding the greatest common factor, as in Unit 1.","Check every expansion by substituting a value into both forms."],
+   say:[["Teacher","Factorizing uses the greatest common factor. You met that in Unit 1 and used it again in Unit 2 and Unit 3."],["Teacher","6x + 9 — what is the GCF?"],["Expected","Three."],["Teacher","So 3(2x + 3). Check it by expanding back. Every factorization has a free check built in."]],
    watch:["Students who expand 5(x − 3) as 5x − 3, dropping the multiplication on the second term. The sign travels but so does the multiplication; the area model shows five lots of the three being removed."]}
  ],
- guided:[["Expand 3(x + 2).","3x + 6"],["Expand 5(n − 4).","5n − 20"],["Factorise 4x + 8.","4(x + 2)"],["Factorise 6n + 9.","3(2n + 3)"]],
+ guided:[["Expand 3(x + 2).","3x + 6"],["Expand 5(n − 4).","5n − 20"],["Factorize 4x + 8.","4(x + 2)"],["Factorize 6n + 9.","3(2n + 3)"]],
  worksheet:[
   {t:"A · Expand",d:"Multiply every term inside.",items:["2(x + 5)","4(n + 3)","3(a − 2)","6(2m + 1)","5(y − 4)","7(x + x)"]},
-  {t:"B · Factorise",d:"Take out the greatest common factor.",items:["3x + 6","10n + 15","4a − 12","8m + 20","6y + 9","14x − 21"]},
+  {t:"B · Factorize",d:"Take out the greatest common factor.",items:["3x + 6","10n + 15","4a − 12","8m + 20","6y + 9","14x − 21"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["Explain why 3(x + 2) is not 3x + 2, using an area model in your explanation.","Show that 2(x + 3) + 3(x + 1) simplifies to 5x + 9, giving every step.","Explain why factorising and expanding are opposite processes, and how each checks the other."]}],
- exit:["Expand 4(x + 3).","Factorise 5n + 10.","Explain why the outside number reaches every term inside."],
+   items:["Explain why 3(x + 2) is not 3x + 2, using an area model in your explanation.","Show that 2(x + 3) + 3(x + 1) simplifies to 5x + 9, giving every step.","Explain why factorizing and expanding are opposite processes, and how each checks the other."]}],
+ exit:["Expand 4(x + 3).","Factorize 5n + 10.","Explain why the outside number reaches every term inside."],
  crit:"Mastery: both correct and item 3 says the multiplier applies to each term. Reteach if only the first term is multiplied — count the unit squares in the area model, since the physical count settles it faster than a restated rule.",
  support:["Provide pre-drawn split rectangles with the regions blank.","Restrict to addition inside the bracket before subtraction.","Permit the substitution check on every problem."],
- extend:["Expand and simplify 3(x + 2) + 2(x − 1). What had to happen before collecting?","Factorise 12x + 18 in two different ways. Which is fully factorised, and how do you know?"],
- access:["Touch: algebra tiles let the three rows be built and the unit squares physically counted.","Vision: the two regions are separated by a drawn line and labelled inside, not by colour.","Memory: this is the same area model as Unit 2 days seven, eight and fourteen; naming that keeps it one idea.","Attention: the substitution check gives a definite end to each problem."]
+ extend:["Expand and simplify 3(x + 2) + 2(x − 1). What had to happen before collecting?","Factorize 12x + 18 in two different ways. Which is fully factorized, and how do you know?"],
+ access:["Touch: algebra tiles let the three rows be built and the unit squares physically counted.","Vision: the two regions are separated by a drawn line and labeled inside, not by color.","Memory: this is the same area model as Unit 2 days seven, eight and fourteen; naming that keeps it one idea.","Attention: the substitution check gives a definite end to each problem."]
 },
 {
  day:9, short:"Equivalent", title:"Equivalent expressions",
@@ -548,7 +548,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · drawing the steps",
    moves:["Draw the balance and the equation side by side.","Draw each step as a new balance with the equation beneath it.","Record the operation between steps in the margin.","Draw a multiplication case: 3x = 12, split into three equal groups."],
    say:[["Teacher","Every balance gets its equation written under it. The picture and the symbols move together."],["Teacher","For 3x = 12, what does splitting into three groups look like?"],["Expected","One cup against four."],["Teacher","And notice you never opened a cup. Three identical cups split three ways is one cup per group, whatever is inside."]],
-   readaloud:["Say the picture aloud: 'A level balance. The left pan holds one cup labelled x and three discs. The right pan holds eight discs. Beneath is written x plus three equals eight.'"]},
+   readaloud:["Say the picture aloud: 'A level balance. The left pan holds one cup labeled x and three discs. The right pan holds eight discs. Beneath is written x plus three equals eight.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · recording the solve",
    moves:["Write the equation, the operation applied to both sides, and the result on three lines.","Solve one-step equations with addition, subtraction, multiplication and division.","Check every solution by substituting back into the original.","Name the operation that undoes each one."],
    say:[["Teacher","Write the operation in the margin, on both sides. Minus three, minus three."],["Teacher","Then check. Put five back into x plus three."],["Expected","Eight — it works."],["Teacher","Every equation you ever solve has that check available. Use it and you will never hand in a wrong answer you could have caught."]],
@@ -608,13 +608,13 @@ window.LESSONS=
  warmup:{mins:5,text:"Post: 'I think of a number, multiply by three and add six. The answer is twenty-one.' Ask students to write it as an equation before solving anything. Compare the versions produced. The equation is the step that gets skipped and the step that gets marked."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · acting the story",
-   moves:["Act the number puzzle with cups: start with a cup, make three, add six counters.","Set the result against twenty-one and confirm the balance.","Solve by clearing the pans.","Act a second story: a taxi fare totalling a given amount."],
+   moves:["Act the number puzzle with cups: start with a cup, make three, add six counters.","Set the result against twenty-one and confirm the balance.","Solve by clearing the pans.","Act a second story: a taxi fare totaling a given amount."],
    say:[["Teacher","Build the story in order. One cup, then three of them, then six counters."],["Teacher","Now set twenty-one on the other side. Is that a claim or a description?"],["Expected","A claim — it says they're equal."],["Teacher","So it is an equation, and it is solvable. Descriptions are not."]],
    watch:["Students who build the story backwards, starting from the twenty-one. Build in the order the sentence gives; the reversal happens when solving, not when writing."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · bar model to equation",
    moves:["Draw a bar model for the situation with the unknown marked.","Write the equation directly from the bar.","Solve the equation and label the bar with the answer.","Repeat for a comparison situation: one amount is three more than another."],
    say:[["Teacher","The bar shows the structure; the equation says it in symbols. Draw first, write second."],["Teacher","This one says Ben has three more than Ana, and together they have nineteen. What are the bars?"],["Expected","One bar, and another the same plus three."],["Teacher","So x plus x plus three equals nineteen. The bar wrote the equation for you."]],
-   readaloud:["Say the picture aloud: 'Two bars aligned at the left. The upper is one unit long, labelled Ana. The lower is the same unit plus a short extra section labelled three, for Ben. A brace spans both bars, labelled nineteen.'"]},
+   readaloud:["Say the picture aloud: 'Two bars aligned at the left. The upper is one unit long, labeled Ana. The lower is the same unit plus a short extra section labeled three, for Ben. A brace spans both bars, labeled nineteen.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · write, solve, check",
    moves:["Define the variable in a sentence with units.","Write the equation, solve it, and state the answer in context.","Check the answer against the original words, not the equation.","Work four contexts of increasing structure."],
    say:[["Teacher","Last step: read the story again with your answer in it. Does it work?"],["Expected","Ana has eight, Ben has eleven, together nineteen. Yes."],["Teacher","That check catches a mistake the algebra cannot, because a correct solve of a wrong equation still looks right."]],
@@ -632,7 +632,7 @@ window.LESSONS=
  crit:"Mastery: equation correct, solved correctly, and answered as a sentence in context. Reteach if x is reported rather than the quantity — the underline-the-question routine has now run for four units and should be named as the same habit.",
  support:["Provide the sentence stem for defining the variable.","Draw the bar model on every problem before writing the equation.","Restrict to one-step contexts before two-step."],
  extend:["Write a context whose equation has a solution that does not make sense in the story. What went wrong?","Three consecutive even numbers add to 54. Write and solve the equation."],
- access:["Language: word problems carry the heaviest reading load in the unit; read every problem aloud before independent work.","Vision: bar models are labelled inside each section and the unknown marked consistently.","Attention: define-draw-write-solve-check is a fixed five-step sequence on every problem.","Motor: acting the story with cups can be directed verbally rather than done by hand."]
+ access:["Language: word problems carry the heaviest reading load in the unit; read every problem aloud before independent work.","Vision: bar models are labeled inside each section and the unknown marked consistently.","Attention: define-draw-write-solve-check is a fixed five-step sequence on every problem.","Motor: acting the story with cups can be directed verbally rather than done by hand."]
 },
 {
  day:13, short:"Inequalities", title:"Inequalities and what they claim",
@@ -665,7 +665,7 @@ window.LESSONS=
  crit:"Mastery: both correct with the right circle type, and item 3 says many values satisfy the claim. Reteach if the shading direction is reversed — the test-a-value step is the fix and should be required on every drawing.",
  support:["Provide number lines with the boundary pre-marked so only the circle type and shading remain.","Restrict to > and < before ≥ and ≤.","Use the balance for every inequality before drawing."],
  extend:["Write an inequality whose solution set contains exactly three whole numbers. How did you constrain it?","A situation says 'more than 10 but no more than 20'. Draw it. What is different about this one?"],
- access:["Touch: sticky dots let a student place the boundary marker physically and change it if the type is wrong.","Vision: open and closed circles differ by fill, and are also labelled 'not included' or 'included' on early examples.","Language: 'at least', 'at most', 'no more than' and 'fewer than' are the phrases that carry the meaning; post all four with their symbols.","Attention: the test-a-value step gives a definite confirmation after each drawing."]
+ access:["Touch: sticky dots let a student place the boundary marker physically and change it if the type is wrong.","Vision: open and closed circles differ by fill, and are also labeled 'not included' or 'included' on early examples.","Language: 'at least', 'at most', 'no more than' and 'fewer than' are the phrases that carry the meaning; post all four with their symbols.","Attention: the test-a-value step gives a definite confirmation after each drawing."]
 },
 {
  day:14, short:"Inequalities II", title:"Inequalities in context",
@@ -707,7 +707,7 @@ window.LESSONS=
  standards:["6.EE.C.9","6.EE.B.6","6.RP.A.3"],
  vocab:[["Independent variable","The one you choose — usually the input."],["Dependent variable","The one that follows from your choice — the output."],["Relationship","The equation connecting them."],["Input and output","Plainer names for the same pair; both are worth having."]],
  materials:["Price lists","Grid paper","Whiteboards","Measuring jugs and a timer for the filling demonstration"],
- warmup:{mins:5,text:"Post: 'A tap fills a tank at 5 litres per minute.' Ask which number you get to choose and which one follows. Time is chosen; volume follows. Say: one of these two depends on the other, and swapping them round is the error this lesson exists to prevent."},
+ warmup:{mins:5,text:"Post: 'A tap fills a tank at 5 liters per minute.' Ask which number you get to choose and which one follows. Time is chosen; volume follows. Say: one of these two depends on the other, and swapping them round is the error this lesson exists to prevent."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · watching one follow the other",
    moves:["Run a tap or pour steadily into a jug for 1, 2 and 3 timed intervals.","Record time and volume in a table.","Identify which column was chosen and which was measured.","Write the relationship in words, then in symbols."],
@@ -715,11 +715,11 @@ window.LESSONS=
    watch:["Students who reverse the roles, treating volume as chosen. Ask what they physically controlled — the stopwatch, not the water."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · table and graph",
    moves:["Build a table of time against volume.","Plot the points on a grid with time on the horizontal axis.","Note that the independent variable conventionally goes across.","Read a value off the graph and check it against the equation."],
-   say:[["Teacher","Time goes across, volume goes up. Independent across, dependent up — that convention is worth learning now because every graph you meet uses it."],["Teacher","Read off the volume at four minutes."],["Expected","Twenty litres."],["Teacher","Check with the equation. Five times four. The graph and the equation are the same relationship in two costumes."]],
-   readaloud:["Say the graph aloud: 'A grid with time in minutes along the horizontal axis from zero to five, and volume in litres up the vertical axis from zero to twenty-five. Points are plotted at one and five, two and ten, three and fifteen, four and twenty, lying on a straight line rising from the origin.'"]},
+   say:[["Teacher","Time goes across, volume goes up. Independent across, dependent up — that convention is worth learning now because every graph you meet uses it."],["Teacher","Read off the volume at four minutes."],["Expected","Twenty liters."],["Teacher","Check with the equation. Five times four. The graph and the equation are the same relationship in two costumes."]],
+   readaloud:["Say the graph aloud: 'A grid with time in minutes along the horizontal axis from zero to five, and volume in liters up the vertical axis from zero to twenty-five. Points are plotted at one and five, two and ten, three and fifteen, four and twenty, lying on a straight line rising from the origin.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · writing the relationship",
    moves:["Write equations relating two variables for four contexts.","Identify the independent and dependent variable in each.","Use the equation to find an output from an input.","Use it in reverse to find an input from an output."],
-   say:[["Teacher","Now backwards. If the tank holds thirty-five litres, how long?"],["Expected","Seven minutes."],["Teacher","You just solved an equation. Five t equals thirty-five. The two halves of this unit have met."]],
+   say:[["Teacher","Now backwards. If the tank holds thirty-five liters, how long?"],["Expected","Seven minutes."],["Teacher","You just solved an equation. Five t equals thirty-five. The two halves of this unit have met."]],
    watch:["Students who write the equation with the dependent variable on the right and then misread it. The convention is dependent alone on the left; enforce it while the idea is new."]}
  ],
  guided:[["Tap fills at 5 L per minute. Write the equation.","v = 5t"],["Which is independent?","Time."],["Find v when t = 6.","30 L"],["Find t when v = 45.","9 minutes"]],
@@ -731,9 +731,9 @@ window.LESSONS=
    items:["Explain the difference between an independent and a dependent variable, using an example of your own.","Build a table and plot the graph for c = 2n from n = 0 to 5. Describe the shape.","Why does the candle equation have a subtraction? What does the 20 represent?"]}],
  exit:["A tap fills 4 L per minute. Write the equation.","Which variable is independent?","Explain what 'dependent' means."],
  crit:"Mastery: equation correct and the independent variable correctly identified. Reteach if the roles are reversed — ask what the person physically controls in the situation, which settles it without a definition.",
- support:["Provide a two-box frame labelled 'I choose' and 'it follows'.","Restrict to direct relationships before ones with a constant.","Give pre-drawn axes with the independent variable already labelled."],
+ support:["Provide a two-box frame labeled 'I choose' and 'it follows'.","Restrict to direct relationships before ones with a constant.","Give pre-drawn axes with the independent variable already labeled."],
  extend:["Find a real situation where either variable could reasonably be called independent. What decides it?","The candle equation h = 20 − 3t stops being sensible at some point. When, and why?"],
- access:["Touch: pouring water and timing it makes the dependence physically observable.","Vision: axes are labelled with both the variable and its units, never a bare letter.","Language: 'input and output' is the plainer pair; use it alongside the formal terms rather than instead of them.","Motor: one student can time while another records, with both writing the equation."]
+ access:["Touch: pouring water and timing it makes the dependence physically observable.","Vision: axes are labeled with both the variable and its units, never a bare letter.","Language: 'input and output' is the plainer pair; use it alongside the formal terms rather than instead of them.","Motor: one student can time while another records, with both writing the equation."]
 },
 {
  day:16, short:"Graphs", title:"Graphing a relationship",
@@ -764,7 +764,7 @@ window.LESSONS=
    items:["Explain what the crossing point on the vertical axis means for a gym charging a joining fee.","Two gyms: one charges $5 per visit with no fee, the other $3 per visit plus $20. Plot both and say when each is cheaper.","Why do the points for y = 3x lie on a straight line? What would make them not?"]}],
  exit:["Plot y = 2x for x = 0 to 3.","Where does y = 2x + 4 cross the vertical axis?","Explain what a point on the graph tells you."],
  crit:"Mastery: points plotted correctly and the crossing point identified. Reteach if coordinates are reversed — the floor grid, walked across then up, fixes the order more reliably than a mnemonic.",
- support:["Provide pre-drawn labelled axes with a suitable scale.","Restrict to relationships through the origin before those with a constant.","Give the table pre-filled so plotting is the only task."],
+ support:["Provide pre-drawn labeled axes with a suitable scale.","Restrict to relationships through the origin before those with a constant.","Give the table pre-filled so plotting is the only task."],
  extend:["Plot y = 2x and y = x + 3 on the same axes. Where do they cross, and what does that point mean?","A graph is a straight line but slopes downward. What does that say about the relationship?"],
  access:["Touch: a floor or pegboard grid makes plotting a whole-body action and the across-then-up order physical.","Vision: axes carry variable names and units; grid lines are printed at a readable spacing.","Motor: a partner can peg or mark while another directs, with both reading the graph.","Attention: building the table before plotting splits the task in two with a clear checkpoint."]
 },
@@ -779,13 +779,13 @@ window.LESSONS=
   {k:"c",label:"Concrete",mins:12,sense:"touch · acting the sequence",
    moves:["Act a situation with cups: solve for the unknown, then use it in a second calculation.","Record each step's answer before starting the next.","Repeat with a situation where the second step is a percent or rate from an earlier unit.","Name which model handled which step."],
    say:[["Teacher","Step one gave you six pens per box. What does step two ask?"],["Expected","The cost of all of them."],["Teacher","So step two uses step one's answer. Write it down before you go on — an answer you are holding in your head is an answer you will lose."]],
-   watch:["Students who combine both steps into one calculation and lose track. Require each step on its own line with its answer labelled."]},
+   watch:["Students who combine both steps into one calculation and lose track. Require each step on its own line with its answer labeled."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · choosing the model",
    moves:["Model a problem with a balance for the equation and a bar for the sharing.","Model a second with a table for the pattern and an equation for the far term.","Draw one problem two ways and compare.","Establish a rule of thumb for which model suits which step."],
    say:[["Teacher","Balances for equations. Bars for sharing and comparing. Tables for patterns."],["Teacher","That is a rule of thumb, not a law. If a bar helps you see an equation, draw the bar."]],
-   readaloud:["Say the page aloud: 'Above, a balance holds four cups and three discs against twenty-seven. Below, a bar of six units is divided into two sections in the ratio one to two, its total labelled with the value found from the balance.'"]},
+   readaloud:["Say the page aloud: 'Above, a balance holds four cups and three discs against twenty-seven. Below, a bar of six units is divided into two sections in the ratio one to two, its total labeled with the value found from the balance.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · chained working",
-   moves:["Write one line per step with each answer labelled.","Estimate the final answer before calculating.","Substitute the solved value into the second step.","Re-read the question and confirm the reported quantity."],
+   moves:["Write one line per step with each answer labeled.","Estimate the final answer before calculating.","Substitute the solved value into the second step.","Re-read the question and confirm the reported quantity."],
    say:[["Teacher","Estimate first. Roughly what should this come to?"],["Expected","About fifty."],["Teacher","So five hundred means a slipped decimal and you will catch it now."],["Teacher","And the last action, always?"],["Expected","Read the question again."]],
    watch:["Students who report an intermediate value. Fifth unit running for this habit; name it as the same one rather than as a new instruction."]}
  ],
@@ -798,10 +798,10 @@ window.LESSONS=
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["Explain how you decide which model to draw for a given step.","Write a two-step problem combining an equation and a percent, then solve it.","Why is writing each step's answer down worth the time on a multi-step problem?"]}],
  exit:["3x + 2 = 17. Find x, then find 2x.","State both answers clearly.","Explain why you write each step's answer down."],
- crit:"Mastery: both correct and item 3 refers to not losing an intermediate value. Reteach if steps are combined — the error is organisational rather than mathematical, so the step-per-line format is the fix.",
- support:["Provide a two-box frame labelled step 1 and step 2.","Reduce to single-step problems and build up.","Permit calculators for all arithmetic so effort goes into the modelling."],
+ crit:"Mastery: both correct and item 3 refers to not losing an intermediate value. Reteach if steps are combined — the error is organizational rather than mathematical, so the step-per-line format is the fix.",
+ support:["Provide a two-box frame labeled step 1 and step 2.","Reduce to single-step problems and build up.","Permit calculators for all arithmetic so effort goes into the modeling."],
  extend:["Write a three-step problem using an equation, a ratio and a percent. Solve it and write the key.","Find a problem solvable by equation or by bar model. Solve both ways and say which was shorter."],
- access:["Attention: the step-per-line format externalises sequencing rather than requiring it be held in memory.","Language: read every problem aloud before independent work.","Motor: calculators permitted once the model is drawn.","Vision: models are drawn in a fixed page position so the layout is predictable."]
+ access:["Attention: the step-per-line format externalizes sequencing rather than requiring it be held in memory.","Language: read every problem aloud before independent work.","Motor: calculators permitted once the model is drawn.","Vision: models are drawn in a fixed page position so the layout is predictable."]
 },
 {
  day:18, short:"Problems II", title:"Harder contexts and checking",
@@ -818,7 +818,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · bar model for three quantities",
    moves:["Draw three bars using Ben as one unit.","Label Ana as two units and Cara as one unit plus three.","Brace the total and write the equation.","Solve and label all three bars."],
    say:[["Teacher","Four units and a three, all making twenty-seven. Write it."],["Expected","4x plus 3 equals 27."],["Teacher","The bar wrote the equation. That is what the drawing is for — not decoration, translation."]],
-   readaloud:["Say the picture aloud: 'Three bars aligned at the left. The first is one unit, labelled Ben. The second is two units, labelled Ana. The third is one unit plus a short section labelled three, for Cara. A brace spans all three bars, labelled twenty-seven.'"]},
+   readaloud:["Say the picture aloud: 'Three bars aligned at the left. The first is one unit, labeled Ben. The second is two units, labeled Ana. The third is one unit plus a short section labeled three, for Cara. A brace spans all three bars, labeled twenty-seven.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · solve and verify",
    moves:["Write the equation, solve it, and find all requested quantities.","Check every quantity against every statement in the problem.","Work a problem where the check fails and find the error.","Answer in sentences with units."],
    say:[["Teacher","Check all three statements, not just the total. Is Ana twice Ben? Is Ben three fewer than Cara?"],["Expected","Twelve and six — yes. Six and nine — yes."],["Teacher","A wrong answer often satisfies one statement by luck. It rarely satisfies all of them."]],
@@ -829,14 +829,14 @@ window.LESSONS=
   {t:"A · Choose and solve",d:"Say which quantity you called x and why.",wide:true,
    items:["Tom has three times as many cards as Ravi. Together they have 48. How many each?","A rope is cut into three pieces. The second is twice the first, the third is 4 m longer than the first. The rope is 24 m. Find all three.","Two numbers differ by 7 and add to 41. Find them."]},
   {t:"B · Check them",d:"Verify every statement in the problem.",wide:true,
-   items:["A student says the answer to the rope problem is 5, 10 and 9. Check every statement and comment.","A student solves 3x + 4 = 22 and gets x = 6. Check it.","Three consecutive numbers add to 51. A student answers 16, 17, 18. Check it."]},
+   items:["A ribbon is cut into three pieces. The second is twice the first. The third is 3 m longer than the first. The ribbon is 23 m long. A student answers 5 m, 10 m and 8 m. Check every statement. Is the student right?","A student solves 3x + 4 = 22 and gets x = 6. Check it.","Three consecutive numbers add to 51. A student answers 16, 17, 18. Check it."]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["Explain how you decide which quantity to call x, using one of today's problems.","Why is checking against the story better than checking your own working?","Write a three-quantity problem of your own and solve it."]}],
  exit:["Ana has twice Ben's amount; together 27. Find both.","Check your answer against both statements.","Explain how you chose which quantity to call x."],
  crit:"Mastery: both correct, with every statement verified. Reteach if only the total is checked — a partially-satisfied answer is the most common wrong answer, and only a full check catches it.",
  support:["Provide bars pre-drawn with the unit marked.","Restrict to two quantities before three.","Give a checking frame listing each statement with a tick box."],
  extend:["A problem gives three statements but one is redundant. Find it and explain how you knew.","Write a problem where the obvious choice of x makes the algebra harder. Solve it both ways."],
- access:["Touch: rebuilding with a different unit shows directly why the choice matters.","Attention: the checking frame with one row per statement makes the full check quick and hard to skip.","Vision: bars are labelled inside each section, with the unit consistent across all three.","Language: three-quantity problems are dense; read aloud and underline each statement separately before modelling."]
+ access:["Touch: rebuilding with a different unit shows directly why the choice matters.","Attention: the checking frame with one row per statement makes the full check quick and hard to skip.","Vision: bars are labeled inside each section, with the unit consistent across all three.","Language: three-quantity problems are dense; read aloud and underline each statement separately before modeling."]
 },
 {
  day:19, short:"Putting it together", title:"Expressions, equations and inequalities together",
@@ -870,7 +870,7 @@ window.LESSONS=
  crit:"Mastery: both handled correctly with the right label, and item 3 says an expression makes no claim. Reteach by type rather than by topic — the sorting activity identifies exactly which distinction is missing.",
  support:["Provide the three-way reference card showing what each type permits.","Reduce to two types before mixing three.","Allow the sorting step with a partner throughout."],
  extend:["Write an expression, an equation and an inequality that all involve 4x + 3. Handle each.","Can an equation have no solution? Try x + 1 = x and explain what happens."],
- access:["Attention: sorting before working splits one long task into two shorter ones.","Language: the three-way card names what each type permits, in plain words alongside the formal ones.","Vision: each type has its own model, so the page shows at a glance which was chosen.","Memory: the card stays available during the assessment — recognising the type is the skill."]
+ access:["Attention: sorting before working splits one long task into two shorter ones.","Language: the three-way card names what each type permits, in plain words alongside the formal ones.","Vision: each type has its own model, so the page shows at a glance which was chosen.","Memory: the card stays available during the assessment — recognizing the type is the skill."]
 },
 {
  day:20, short:"Review", title:"Review stations and unit assessment",
@@ -890,12 +890,12 @@ window.LESSONS=
    readaloud:["Say the page aloud: 'Six diagrams across two rows. Cups and counters forming an expression; a filled cup showing substitution; tiles grouped into a rectangle; a level balance; a number line with an open circle; and a grid with a straight line rising from the vertical axis.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · assessment",
    moves:["Complete the written assessment covering all twenty days.","Self-mark section A against a displayed key.","Record scores by topic on the self-assessment grid.","Identify two weakest topics and write one specific next step for each."],
-   say:[["Teacher","Self-mark honestly. An equation that balances on the page but not in your grading helps no one, least of all you."],["Teacher","One specific next step per weak topic. 'Practise algebra' is not a step. 'Rebuild three two-step equations on the balance' is."]],
+   say:[["Teacher","Self-mark honestly. An equation that balances on the page but not in your grading helps no one, least of all you."],["Teacher","One specific next step per weak topic. 'Practice algebra' is not a step. 'Rebuild three two-step equations on the balance' is."]],
    watch:["Students whose self-assessment doesn’t match their station work. Treat the mismatch like an unbalanced equation — find exactly where the two sides stopped agreeing."]}
  ],
  guided:[["Simplify 5x + 3 + 2x − 1.","7x + 2"],["Expand 4(n − 3).","4n − 12"],["Solve 3x + 5 = 26.","x = 7"],["Solve n − 4 ≥ 10 and draw it.","n ≥ 14, closed circle"]],
  worksheet:[
-  {t:"A · Expressions",d:"Simplify or expand.",items:["6x + 2x − 3x","3(a + 5)","4n + 7 + 2n − 2","5(2m − 1)","Factorise 8y + 12","2(x + 3) + 3x"]},
+  {t:"A · Expressions",d:"Simplify or expand.",items:["6x + 2x − 3x","3(a + 5)","4n + 7 + 2n − 2","5(2m − 1)","Factorize 8y + 12","2(x + 3) + 3x"]},
   {t:"B · Substitute",d:"Show the substitution line.",items:["3x + 4, x = 6","2(n − 1), n = 9","20 − 4a, a = 3","m² + 2, m = 4"]},
   {t:"C · Solve",d:"Check every answer.",items:["x + 9 = 21","5n = 60","3a + 4 = 25","2m − 7 = 9","x + 6 > 14","4p ≤ 28"]},
   {t:"D · Reason it out",d:"Answer in a complete sentence.",wide:true,

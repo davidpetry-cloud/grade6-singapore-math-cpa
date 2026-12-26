@@ -448,7 +448,7 @@ function factors(host){
   const box=el("div","tool");
   box.innerHTML=`<h3>Factor lab<span class="mins">tool</span></h3>
     <p class="sense">touch · arrangement</p>
-    <p class="how">Every rectangle you can build gives a factor pair. A number that makes only one rectangle is prime — that is the definition, not a rule to memorise.</p>
+    <p class="how">Every rectangle you can build gives a factor pair. A number that makes only one rectangle is prime — that is the definition, not a rule to memorize.</p>
     <div class="ctl" data-separate>
       <label for="fn">number</label><input id="fn" type="number" value="12" min="1" max="60">
       <button class="btn go" id="fgo">Build every rectangle</button>
@@ -495,7 +495,7 @@ function factors(host){
       <div>factors of ${a}<br>${fa.map(x=>sh.includes(x)?`<span class="sh">${x}</span>`:x).join(" ")}</div>
       <div>factors of ${b}<br>${fb.map(x=>sh.includes(x)?`<span class="sh">${x}</span>`:x).join(" ")}</div>`;
     gout.innerHTML=`Shared factors: ${sh.join(", ")} → <b>GCF = ${gcf}</b>.<br>
-      ${lcm<=100?"First square shaded in both colours":"No square is shaded in both colours, because the first shared multiple is past 100"} → <b>LCM = ${lcm}</b>.<br>
+      ${lcm<=100?"First square shaded in both colors":"No square is shaded in both colors, because the first shared multiple is past 100"} → <b>LCM = ${lcm}</b>.<br>
       <span style="color:var(--d-muted)">Size check: the GCF is never larger than ${Math.min(a,b)}, and the LCM is never smaller than ${Math.max(a,b)}.</span>`;
   }
   box.querySelector("#fgo").addEventListener("click",buildRects);
@@ -730,7 +730,7 @@ function rateLine(host){
   const HALO='stroke="var(--d-ground)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
   const X0=34;
   let W=632;
-  function scale(y,name,nameY,vals,unit,colour,below,hi){
+  function scale(y,name,nameY,vals,unit,color,below,hi){
     const gap=W/(vals.length-1);
     let t=vals.map(v=>q(v,unit));
     if(Math.max(...t.map(x=>wide(x)))>Math.min(gap-4,X0*2))t=vals.map(v=>fmt(v));
@@ -739,7 +739,7 @@ function rateLine(host){
     vals.forEach((v,i)=>{
       const x=X0+i*gap;
       s+=`<line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}" stroke="${INK}" stroke-width="2"/>`;
-      s+=`<circle class="bmseg" cx="${x}" cy="${y}" r="4" fill="${colour}"/>`;
+      s+=`<circle class="bmseg" cx="${x}" cy="${y}" r="4" fill="${color}"/>`;
       if(i%every===hi%every)s+=para(clamp(x,wide(t[i])/2,X0*2+W-wide(t[i])/2),y+(below?24:-14),[t[i]],INK).replace("<text",`<text ${HALO}`);
     });
     return s;

@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="curriculum.css">
 <script src="theme-toggle.js"></script>
 <style>
-/* Colours, type and ornament come from curriculum.css; these are the hub's own */
+/* Colors, type and ornament come from curriculum.css; these are the hub's own */
 :root{--teal-lt:#37B0A0;--grid:rgba(15,35,56,.055);--r:10px}
 :root[data-theme="dark"]{--teal-lt:#5FD9C4;--grid:rgba(255,255,255,.05)}
 *{box-sizing:border-box}
@@ -214,7 +214,7 @@ footer{padding:36px 0;font-size:.85rem;color:var(--muted);border-top:1px solid v
 .useg:first-child{border-radius:16px 10px 10px 16px}
 .useg:last-child{border-radius:10px 16px 16px 10px}
 .useg .w{opacity:1}
-/* The chosen unit lifts and points at its readout: shape, not just colour */
+/* The chosen unit lifts and points at its readout: shape, not just color */
 .useg[aria-selected="true"]{
   transform:translateY(-8px);
   box-shadow:inset 0 1px 0 oklch(1 0 0 / .25), 0 16px 22px -12px oklch(0.25 0.05 255 / .65);
@@ -279,14 +279,14 @@ a.unit:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .unit h3{font-size:1.3rem;letter-spacing:-.01em}
 .status{border-radius:var(--pill, 999px);padding:4px 12px}
 .ready::before{content:"✓ " / ""}
-/* A status label, not a button: a quiet outline in the card's own unit colour
+/* A status label, not a button: a quiet outline in the card's own unit color
    (the mint fill was the one cool tone on the sandstone cards) */
 .ready{background:none;color:var(--ink-2);border:1.5px solid var(--u)}
 :root[data-theme="dark"] .ready{border-color:color-mix(in oklch, var(--u) 55%, var(--ink))}
 
 /* ============================ access band ============================ */
 .access{padding-block:88px}
-/* Boxes on the dark frame are solid (a lighter step of the header colour), so
+/* Boxes on the dark frame are solid (a lighter step of the header color), so
    the rosette pattern never shows through text (David, 2026-10-16) */
 .acc{border-radius:var(--petal);background:color-mix(in oklch, var(--header-bg), white 7%);
   outline:1px solid oklch(1 0 0 / .06);outline-offset:-7px}
@@ -386,7 +386,7 @@ a.unit:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <section>
   <div class="wrap">
     <h2 class="sec-head">How every lesson moves</h2>
-    <p class="sec-sub">CPA is a sequence, not a menu. A student who has not held the quantity cannot draw it, and a student who cannot draw it will only memorise the symbol. Each stage engages a different channel, which is also what makes the progression work for a wide range of learners.</p>
+    <p class="sec-sub">CPA is a sequence, not a menu. A student who has not held the quantity cannot draw it, and a student who cannot draw it will only memorize the symbol. Each stage engages a different channel, which is also what makes the progression work for a wide range of learners.</p>
     <div class="cpa">
       <div class="stage">
         <div class="stage-n">1</div>
@@ -453,7 +453,7 @@ a.unit:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
     <p class="sec-sub">The CPA progression is already multi-sensory. These supports make that deliberate rather than incidental.</p>
     <div class="acc-grid">
       <div class="acc"><span class="s">touch</span><h4>Tactile equivalents</h4><p>Every bar model has a physical counterpart — linking cubes, fraction strips, textured place-value discs — so a student with low vision can hold the relationship a sighted peer draws.</p></div>
-      <div class="acc"><span class="s">sight</span><h4>Colour is never the only cue</h4><p>Bar segments carry labels, patterns and length differences. Palette meets WCAG AA contrast and stays legible under the common colour-vision deficiencies.</p></div>
+      <div class="acc"><span class="s">sight</span><h4>Color is never the only cue</h4><p>Bar segments carry labels, patterns and length differences. Palette meets WCAG AA contrast and stays legible under the common color-vision deficiencies.</p></div>
       <div class="acc"><span class="s">hearing</span><h4>Spoken model descriptions</h4><p>Each lesson script includes a read-aloud description of the diagram, giving auditory learners and screen-reader users the same information as the drawing.</p></div>
       <div class="acc"><span class="s">language</span><h4>Vocabulary front-loaded</h4><p>Terms are introduced with the concrete object present, supporting multilingual learners and students with language-based learning differences.</p></div>
       <div class="acc"><span class="s">attention</span><h4>Short, bounded segments</h4><p>Lessons run in 5–15 minute blocks with a clear transition between each CPA stage, which reduces working-memory load and sustained-attention demand.</p></div>
@@ -467,10 +467,10 @@ a.unit:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 <footer><div class="wrap">Grade 6 Mathematics — Singapore CPA Curriculum. Keep unit files in the same folder as this page for the links to open.</div></footer>
 
 <script>
-// One colour per unit, in a hue family per maths domain
+// One color per unit, in a hue family per math domain
 // (number blues, ratio ochres, algebra terracotta, geometry greens, data
 // violet). Each carries white text at 5.8:1 or better; four of the old
-// colours fell below 4.5:1.
+// colors fell below 4.5:1.
 const C={u1:"oklch(0.38 0.09 255)",u2:"oklch(0.47 0.11 242)",u3:"oklch(0.50 0.11 62)",u4:"oklch(0.47 0.09 88)",u5:"oklch(0.50 0.14 36)",
   u6:"oklch(0.47 0.08 168)",u7:"oklch(0.49 0.09 192)",u8:"oklch(0.47 0.10 142)",u9:"oklch(0.47 0.12 292)",u10:"oklch(0.50 0.09 222)"};
 

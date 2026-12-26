@@ -45,10 +45,10 @@ and tool mounting all come from the core.
 | `placeValue` | place value, trading | Discs that auto-trade at ten; ×10 and ÷10 shift the whole set |
 | `rounding` | rounding to any place | Number line with the midpoint drawn; marker animates to the nearer end |
 | `shift` | powers of ten | Digits slide across the chart; overflow digits become the remainder |
-| `stepper` | order of operations | Evaluates one operation per line, labelling why each goes next |
+| `stepper` | order of operations | Evaluates one operation per line, labeling why each goes next |
 | `power` | exponents | Builds n, n², n³ from the same unit block |
 | `barModel` | word problems | Part–whole and comparison modes, drawn to scale, solves for one unit |
-| `factors` | factors, GCF, LCM | Builds every rectangle for a number; two-colour hundred chart |
+| `factors` | factors, GCF, LCM | Builds every rectangle for a number; two-color hundred chart |
 
 Set `tools:{ 3:["barModel"] }` to mount one on day 3. Use `"all"` for a
 review-station picker. Days left out of the map render no tool.
@@ -85,10 +85,10 @@ again by separate arithmetic.
 The look follows David's "Budapest" direction (2026-10-16): hand-made, textured,
 calm where students read. In `curriculum.css`:
 
-- **Colours in `oklch`, light and dark.** Bare hues (`--teal`, `--amber`, `--peri`,
+- **Colors in `oklch`, light and dark.** Bare hues (`--teal`, `--amber`, `--peri`,
   `--rose`) are for fills and lines; their `-text` twins are the shades that pass
   4.5:1 as text. Rose is a terracotta, not a pink. Drawings inside the
-  tools use the `--d-` set, which has a light and a dark value for every colour.
+  tools use the `--d-` set, which has a light and a dark value for every color.
 - **Dark frames** (unit headers, and on the hub the hero and access band) carry a
   compass-rosette pattern, the overlapping circles under Zsolnay tile, and end in
   a wave. Any box holding text on a frame is solid, so the pattern never shows
@@ -126,9 +126,9 @@ block in the template shows the shape. Reuse the shared classes (`.tool`,
 - **Reduced motion is respected.** Check
   `window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches`
   before animating.
-- **Colour is never the only cue.** Pair it with labels, patterns or length.
+- **Color is never the only cue.** Pair it with labels, patterns or length.
 - **Contrast is 4.5:1 for text in both themes.** Use the `-text` tokens for
-  coloured text, never a bare hue or a hard-coded hex.
+  colored text, never a bare hue or a hard-coded hex.
 - **Real 3D only inside geometry tools**, labels flat; see `docs/3d-tools.md`.
 - **Access notes are per-lesson**, naming the channel (touch, vision, hearing,
   language, attention, motor, memory) — not a boilerplate paragraph.
@@ -141,7 +141,7 @@ block in the template shows the shape. Reuse the shared classes (`.tool`,
 npm ci                               # once: jsdom, plus three and esbuild
 node test-unit.js unit-03-ratio-and-rate.html
 node balance-scale.test.js           # each tool has its own test file
-npm test                             # Unit 8: fold maths, netFold, the page
+npm test                             # Unit 8: fold math, netFold, the page
 ```
 
 `test-unit.js` clicks through every day tab, checks each lesson is complete and

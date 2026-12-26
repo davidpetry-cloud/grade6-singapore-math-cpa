@@ -6,7 +6,7 @@
 window.__EXTRA_TOOLS__=Object.assign(window.__EXTRA_TOOLS__||{},(function(){
 const rm=()=>(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
-/* Text colours, each at least 4.5:1 on white. ROSE is terracotta now, not pink. */
+/* Text colors, each at least 4.5:1 on white. ROSE is terracotta now, not pink. */
 const T="var(--d-press)", INK="var(--d-ink)", MUT="var(--d-muted)", ROSE="var(--d-rose)";
 
 /* A net folds into a cube iff: exactly 6 squares, all edge-connected, and no
@@ -87,8 +87,8 @@ const PRESETS=[
 /* Grid squares are real buttons: Tab reaches the grid once, the arrow keys
    move, and Space or Enter places or removes a square. Squares carry their
    number (reading order) so the grid, the 3D view and the messages agree.
-   Colours: the --d- tokens in curriculum.css, light and dark; clashing squares are terracotta
-   with hatching and the word "clash", so the cue isn't colour alone. */
+   Colors: the --d- tokens in curriculum.css, light and dark; clashing squares are terracotta
+   with hatching and the word "clash", so the cue isn't color alone. */
 const NF_CSS=`
 .nf-grid{display:grid;grid-template-columns:repeat(8,minmax(24px,54px));justify-content:center;margin:0 auto}
 .nf-cell{aspect-ratio:1;margin:0;padding:0;border:1px solid var(--d-edge);background:var(--d-card);cursor:pointer;

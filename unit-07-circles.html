@@ -80,10 +80,10 @@ function circleUnroll(host){
     <p class="how">The circumference is straightened out along a line already marked off in diameter-lengths. It always lands just past the third mark — a bit more than three diameters, never exactly three, and never four.</p>
     <div class="ctl">
       <label for="cud">diameter</label>
-      <input id="cud" type="number" value="10" min="1" max="200" step="any" aria-label="diameter in centimetres">
+      <input id="cud" type="number" value="10" min="1" max="200" step="any" aria-label="diameter in centimeters">
       <span aria-hidden="true">cm</span>
       <label for="cuc">measured circumference</label>
-      <input id="cuc" type="number" value="31.4" min="1" max="999" step="any" aria-label="measured circumference in centimetres">
+      <input id="cuc" type="number" value="31.4" min="1" max="999" step="any" aria-label="measured circumference in centimeters">
       <span aria-hidden="true">cm</span>
       <button class="btn go" id="cugo">Unroll it</button>
     </div>
@@ -137,7 +137,7 @@ function circleUnroll(host){
     }
     svg.innerHTML=s;
     svg.setAttribute("aria-label",
-      `A circle of diameter ${r2(d)} centimetres beside a horizontal line marked at zero, one, two, three and four diameter-lengths. The circumference of ${r2(c)} centimetres is drawn as a bar laid along that line, reaching ${r2(ratio)} diameter-lengths — past the third mark but short of the fourth.`);
+      `A circle of diameter ${r2(d)} centimeters beside a horizontal line marked at zero, one, two, three and four diameter-lengths. The circumference of ${r2(c)} centimeters is drawn as a bar laid along that line, reaching ${r2(ratio)} diameter-lengths — past the third mark but short of the fourth.`);
 
     const off=Math.abs(ratio-Math.PI);
     out.innerHTML=`Circumference ÷ diameter = ${r2(c)} ÷ ${r2(d)} = <b>${r2(ratio)}</b>.<br>
@@ -149,7 +149,7 @@ function circleUnroll(host){
         ? "That is about as close to the true ratio as hand measurement gets."
         : off<0.08
           ? `Off the true ratio by ${r2(off)} — normal for string and a ruler. The circle is exact; the measuring is not.`
-          : `Off by ${r2(off)}, which is more than measuring error usually explains. Worth re-measuring — did the string slip, or was the diameter taken off-centre?`}</span><br>
+          : `Off by ${r2(off)}, which is more than measuring error usually explains. Worth re-measuring — did the string slip, or was the diameter taken off-center?`}</span><br>
       <span style="color:var(--teal-text)">${off<0.08?"Whatever circle you pick, this number keeps coming out the same. That is why it earned its own name.":"Check both measurements, then unroll it again."}</span>`;
   }
   $("#cugo").addEventListener("click",draw);
@@ -171,7 +171,7 @@ function circleWedges(host){
     <p class="how">Cut the circle into wedges and fan them out, points alternating up and down. The more wedges you cut, the flatter the top and bottom get — until it is a shape you already know how to measure.</p>
     <div class="ctl">
       <label for="cwr">radius</label>
-      <input id="cwr" type="number" value="5" min="1" max="100" step="any" aria-label="radius in centimetres">
+      <input id="cwr" type="number" value="5" min="1" max="100" step="any" aria-label="radius in centimeters">
       <span aria-hidden="true">cm</span>
       <label for="cwn">number of wedges</label>
       <input id="cwn" type="range" min="4" max="40" step="2" value="8" aria-label="number of wedges" style="width:180px">
@@ -270,41 +270,41 @@ window.UNIT={
 window.LESSONS=
 [
 {
- day:1, short:"Parts of a circle", title:"Centre, radius, diameter",
+ day:1, short:"Parts of a circle", title:"Center, radius, diameter",
  objective:"Identify and measure the radius and diameter of a circle, and explain why the diameter is always exactly twice the radius.",
  standards:["6.G.A.1"],
- vocab:[["Centre","The point every part of the circle is the same distance from."],["Radius","The distance from the centre to the edge. Plural: radii."],["Diameter","A straight line right across, through the centre — two radii laid end to end."],["Circumference","The distance all the way round the edge. Not called the perimeter, though it is one."]],
+ vocab:[["Center","The point every part of the circle is the same distance from."],["Radius","The distance from the center to the edge. Plural: radii."],["Diameter","A straight line right across, through the center — two radii laid end to end."],["Circumference","The distance all the way round the edge. Not called the perimeter, though it is one."]],
  materials:["Circular lids, tins and plates, several sizes per pair","Rulers","String","Paper circles to fold","Compasses if available"],
- warmup:{mins:5,text:"Hold up a paper circle and ask where its centre is. Someone will point. Ask how they could be sure rather than eyeballing it. Hand out paper circles and let pairs try folding to find it before saying anything — two folds does it, and finding that out is better than being told."},
+ warmup:{mins:5,text:"Hold up a paper circle and ask where its center is. Someone will point. Ask how they could be sure rather than eyeballing it. Hand out paper circles and let pairs try folding to find it before saying anything — two folds does it, and finding that out is better than being told."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · folding and measuring",
-   moves:["Fold a paper circle exactly in half, then in half again; the crossing point of the creases is the centre.","Measure from the centre to the edge in several directions and confirm the distance never changes.","Measure straight across through the centre and compare with the radius measurement.","Repeat with a different-sized circle and check the doubling holds."],
-   say:[["Teacher","Fold in half, then in half again. Where the creases cross is the centre — and you found it rather than guessed it."],["Teacher","Now measure from the centre to the edge, three different directions."],["Expected","Same distance every time."],["Teacher","That is what makes a circle a circle. Every point on the edge is exactly the same distance from the centre. Nothing else is true of every point on a square."],["Teacher","Now straight across through the centre."],["Expected","Double the radius."]],
-   watch:["Students who measure a chord that misses the centre and call it a diameter. A diameter must pass through the centre — check the crease. A line across that misses the centre is shorter, and that is worth seeing rather than just being warned about."]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · labelled diagram",
-   moves:["Draw a circle and mark the centre with a dot.","Draw and label a radius, then a second radius in a different direction.","Draw a diameter and mark it as two radii end to end.","Draw a chord that does not pass through the centre and label it as not a diameter."],
-   say:[["Teacher","Two radii in a straight line through the centre make a diameter. That is the whole relationship — d equals two r, and you can see why on the drawing."],["Teacher","Now this line across. Is it a diameter?"],["Expected","No, it misses the centre."],["Teacher","And it is shorter. The diameter is the longest line you can draw across a circle, and it is the only one that goes through the middle."]],
-   readaloud:["Say the picture aloud: 'A circle with a dot marked at its centre. One line runs from the centre to the edge, labelled r. A second line runs all the way across through the centre, labelled d, and is visibly twice as long as the first.'"]},
+   moves:["Fold a paper circle exactly in half, then in half again; the crossing point of the creases is the center.","Measure from the center to the edge in several directions and confirm the distance never changes.","Measure straight across through the center and compare with the radius measurement.","Repeat with a different-sized circle and check the doubling holds."],
+   say:[["Teacher","Fold in half, then in half again. Where the creases cross is the center — and you found it rather than guessed it."],["Teacher","Now measure from the center to the edge, three different directions."],["Expected","Same distance every time."],["Teacher","That is what makes a circle a circle. Every point on the edge is exactly the same distance from the center. Nothing else is true of every point on a square."],["Teacher","Now straight across through the center."],["Expected","Double the radius."]],
+   watch:["Students who measure a chord that misses the center and call it a diameter. A diameter must pass through the center — check the crease. A line across that misses the center is shorter, and that is worth seeing rather than just being warned about."]},
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · labeled diagram",
+   moves:["Draw a circle and mark the center with a dot.","Draw and label a radius, then a second radius in a different direction.","Draw a diameter and mark it as two radii end to end.","Draw a chord that does not pass through the center and label it as not a diameter."],
+   say:[["Teacher","Two radii in a straight line through the center make a diameter. That is the whole relationship — d equals two r, and you can see why on the drawing."],["Teacher","Now this line across. Is it a diameter?"],["Expected","No, it misses the center."],["Teacher","And it is shorter. The diameter is the longest line you can draw across a circle, and it is the only one that goes through the middle."]],
+   readaloud:["Say the picture aloud: 'A circle with a dot marked at its center. One line runs from the center to the edge, labeled r. A second line runs all the way across through the center, labeled d, and is visibly twice as long as the first.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · the relationship",
    moves:["Write d = 2r and r = d ÷ 2.","Find the diameter given the radius, for five values.","Find the radius given the diameter, including a case giving a decimal answer.","Handle a worded case where only one measurement is stated."],
    say:[["Teacher","Two formulas, but really one relationship read in two directions."],["Teacher","A circle has a diameter of 9 cm. What is its radius?"],["Expected","Four and a half."],["Teacher","Halves are fine. The radius does not have to be a whole number just because the diameter was."]],
    watch:["Students who double when they should halve. Ask which is bigger before calculating — the diameter is always the longer one, so if the answer came out bigger than the diameter, the operation went the wrong way."]}
  ],
- guided:[["Radius 6 cm. Find the diameter.","12 cm"],["Diameter 14 cm. Find the radius.","7 cm"],["Diameter 9 cm. Find the radius.","4.5 cm"],["Why is the diameter always twice the radius?","A diameter is two radii laid end to end through the centre."]],
+ guided:[["Radius 6 cm. Find the diameter.","12 cm"],["Diameter 14 cm. Find the radius.","7 cm"],["Diameter 9 cm. Find the radius.","4.5 cm"],["Why is the diameter always twice the radius?","A diameter is two radii laid end to end through the center."]],
  worksheet:[
   {t:"A · Radius to diameter",d:"Include units.",items:["r = 4 cm","r = 11 cm","r = 2.5 cm","r = 20 cm","r = 7.5 cm","r = 0.5 m"]},
   {t:"B · Diameter to radius",d:"Include units.",items:["d = 10 cm","d = 18 cm","d = 7 cm","d = 25 cm","d = 3 m","d = 1.6 cm"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["Explain how folding a paper circle twice finds its centre, and why that works.","A line across a circle measures 8 cm but is not a diameter. What can you say about the circle's diameter? Explain.","A circular table has a radius of 60 cm. Will it fit through a doorway 1.1 m wide if you carry it flat? Show your reasoning."]}],
- exit:["Radius 8 cm. Find the diameter.","Diameter 15 cm. Find the radius.","Explain why a line across a circle that misses the centre is not a diameter."],
- crit:"Mastery: both correct with units, and item 3 refers to passing through the centre. Reteach if radius and diameter are swapped — have them measure both on a real lid rather than restating the rule, since the physical difference in length settles it immediately.",
- support:["Keep real circular objects on the desk for measuring throughout, not just in the concrete stage.","Provide circles with the centre already marked before asking students to find it.","Give a diagram reference card showing radius, diameter and a non-diameter chord side by side."],
+   items:["Explain how folding a paper circle twice finds its center, and why that works.","A line across a circle measures 8 cm but is not a diameter. What can you say about the circle's diameter? Explain.","A circular table has a radius of 60 cm. Will it fit through a doorway 1.1 m wide if you carry it flat? Show your reasoning."]}],
+ exit:["Radius 8 cm. Find the diameter.","Diameter 15 cm. Find the radius.","Explain why a line across a circle that misses the center is not a diameter."],
+ crit:"Mastery: both correct with units, and item 3 refers to passing through the center. Reteach if radius and diameter are swapped — have them measure both on a real lid rather than restating the rule, since the physical difference in length settles it immediately.",
+ support:["Keep real circular objects on the desk for measuring throughout, not just in the concrete stage.","Provide circles with the center already marked before asking students to find it.","Give a diagram reference card showing radius, diameter and a non-diameter chord side by side."],
  extend:["How many diameters does a circle have? Explain your answer.","A circle's radius is r. Write an expression for the perimeter of a square that would exactly enclose it."],
- access:["Touch: creased fold lines are readable by finger, so the centre can be located without sight.","Vision: radius and diameter are drawn in distinct line styles as well as labelled, and the non-diameter chord is dashed.","Language: 'radii' is an unfamiliar plural; use it alongside 'radiuses' being wrong, and post both forms.","Motor: pre-folded circles are available for students for whom accurate folding is the barrier rather than the mathematics."]
+ access:["Touch: creased fold lines are readable by finger, so the center can be located without sight.","Vision: radius and diameter are drawn in distinct line styles as well as labeled, and the non-diameter chord is dashed.","Language: 'radii' is an unfamiliar plural; use it alongside 'radiuses' being wrong, and post both forms.","Motor: pre-folded circles are available for students for whom accurate folding is the barrier rather than the mathematics."]
 },
 {
  day:2, short:"Measuring round", title:"Measuring the distance round a circle",
- objective:"Measure the circumference of a real circular object accurately, and recognise that measurement always carries some error.",
+ objective:"Measure the circumference of a real circular object accurately, and recognize that measurement always carries some error.",
  standards:["6.G.A.1"],
  vocab:[["Circumference","The distance all the way around a circle."],["Measurement error","The small difference between a measured value and the true one. Always present, never a mistake in itself."],["Method","How you measured — string, rolling, or a tape. Each has its own sources of error."],["Record honestly","Write what you measured, not what you think it should have been."]],
  materials:["Circular objects, at least six varied sizes","String or wool","Rulers and measuring tapes","Masking tape for the rolling method","Class results table on the board"],
@@ -313,7 +313,7 @@ window.LESSONS=
   {k:"c",label:"Concrete",mins:13,sense:"touch · three methods",
    moves:["Measure a tin's circumference by wrapping string and then measuring the string.","Measure the same tin by rolling it one full turn along a taped line.","Measure a third time with a flexible tape.","Compare the three results and record all of them, without averaging yet."],
    say:[["Teacher","Three methods, same tin. Write down all three numbers even if they disagree."],["Expected","They're close but not identical."],["Teacher","Which do you trust most, and why?"],["Expected","The tape, maybe — less to go wrong."],["Teacher","Good reasoning. Now, the differences between your numbers are not failures. They are the size of your measuring error, and knowing that number is useful."]],
-   watch:["Students who quietly adjust a measurement to match their neighbour's. Record what you actually got — the whole point of day four depends on having honest, slightly scattered data rather than tidied numbers."]},
+   watch:["Students who quietly adjust a measurement to match their neighbor's. Record what you actually got — the whole point of day four depends on having honest, slightly scattered data rather than tidied numbers."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · unrolling the circumference",
    moves:["Open the unrolling tool and enter a measured diameter and circumference.","Watch the circumference straighten out along the diameter-marked line.","Note where the bar lands relative to the 3d mark.","Try a second object's measurements and note where that one lands."],
    say:[["Teacher","The tool lays your measurement out straight against a line marked in diameters. Where does it land?"],["Expected","Just past the three mark."],["Teacher","Try your second object. Where does that one land?"],["Expected","Also just past three."],["Teacher","Hold onto that. Two different circles, same landing spot. Day four asks why."]],
@@ -332,7 +332,7 @@ window.LESSONS=
    items:["Describe one source of error for each of the three measuring methods you used.","Two students measure the same plate and get 81.5 cm and 82.5 cm. Is one of them wrong? Explain.","Why is it better to record a messy measurement than to round it to a neat number?"]}],
  exit:["State the circumference you measured for one object and the method you used.","Give one source of error in that method.","Explain why measuring error is not the same as making a mistake."],
  crit:"Mastery: a real measurement recorded with its method, and item 3 distinguishing error from mistake. Reteach if measurements are being tidied or copied — the honesty of this data is what makes day four work, so it is worth protecting now.",
- support:["Pair students so one measures and one records, rotating roles.","Provide flexible tapes for students who find the string transfer difficult.","Give a pre-drawn results table with columns labelled."],
+ support:["Pair students so one measures and one records, rotating roles.","Provide flexible tapes for students who find the string transfer difficult.","Give a pre-drawn results table with columns labeled."],
  extend:["Measure the same object ten times. What is the spread, and does averaging more measurements narrow it?","Design a measuring method more accurate than the three used today. What makes it better?"],
  access:["Touch: string wrapping gives a tactile length that can be compared against a ruler by feel as well as sight.","Motor: the rolling method needs less fine control than string, and the flexible tape less still — offer all three so every student has a workable route.","Language: 'error' in everyday speech means a mistake; say explicitly that here it means the unavoidable imprecision of measuring.","Attention: three measurements per object is the cap, so the recording stays manageable."]
 },
@@ -351,7 +351,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · why it lands past three",
    moves:["Use the unrolling tool with several of the class's measurement pairs.","Note that every one lands past the 3d mark and short of 4d.","Try a deliberately wrong measurement and see the tool flag it.","Relate the landing point to the calculated ratio."],
    say:[["Teacher","Every circle the class measured lands in the same narrow strip of that line. Try to find one that does not."],["Teacher","Now enter a deliberately bad measurement — say the circumference is 38 when the diameter is 10."],["Expected","The tool says that is more than measuring error explains."],["Teacher","So the ratio is stable enough that you can use it to catch a bad measurement. That is a real thing scientists do."]],
-   readaloud:["Say the picture aloud: 'The unrolled circumference bar reaches past the three-diameter mark by a small amount, with a bracket beneath that gap labelled with how much of a diameter the overshoot is.'"]},
+   readaloud:["Say the picture aloud: 'The unrolled circumference bar reaches past the three-diameter mark by a small amount, with a bracket beneath that gap labeled with how much of a diameter the overshoot is.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · naming the constant",
    moves:["Calculate the class average of all the ratios.","Compare with the accepted value 3.14159...","Introduce the symbol π as the name for this ratio.","Write C = πd and note it is just the ratio rearranged."],
    say:[["Teacher","Your class average is close to three point one four. That number has a name, because people have been finding it for thousands of years."],["Teacher","π is not a mysterious constant handed down. It is the answer to 'how many diameters fit around a circle', and you measured it this week."],["Teacher","If C ÷ d equals π, what is C?"],["Expected","π times d."]],
@@ -380,14 +380,14 @@ window.LESSONS=
   {k:"c",label:"Concrete",mins:12,sense:"touch · predict then measure",
    moves:["Choose a real circular object and measure only its diameter.","Predict its circumference by multiplying by 3, then by 3.14.","Measure the actual circumference with string.","Compare the prediction with the measurement and account for the difference."],
    say:[["Teacher","Measure the diameter only. Now predict the way round before you measure it."],["Expected","About three times as far."],["Teacher","Now measure and see how close you were."],["Expected","Pretty close."],["Teacher","So the formula predicts the real world. That is worth noticing — this is not a classroom trick, it works on actual tins."]],
-   watch:["Students who measure a radius but use it as a diameter in the formula. Ask which measurement they took — centre-to-edge or edge-to-edge — before they calculate."]},
+   watch:["Students who measure a radius but use it as a diameter in the formula. Ask which measurement they took — center-to-edge or edge-to-edge — before they calculate."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · both versions of the formula",
-   moves:["Draw a circle labelled with its diameter and write C = πd beside it.","Draw the same circle labelled with its radius instead and write C = 2πr.","Show the two formulas are the same by substituting d = 2r.","Work one problem both ways and confirm the same answer."],
+   moves:["Draw a circle labeled with its diameter and write C = πd beside it.","Draw the same circle labeled with its radius instead and write C = 2πr.","Show the two formulas are the same by substituting d = 2r.","Work one problem both ways and confirm the same answer."],
    say:[["Teacher","Two formulas, one relationship. If d equals 2r, then πd equals π times 2r, which is 2πr."],["Teacher","So which one do you use?"],["Expected","Whichever measurement you were given."],["Teacher","Exactly. Read what you have before choosing, and you never need to convert first."]],
-   readaloud:["Say the picture aloud: 'Two identical circles side by side. The left one has a line across through the centre labelled d, with C equals pi d written beneath. The right one has a line from centre to edge labelled r, with C equals two pi r written beneath.'"]},
+   readaloud:["Say the picture aloud: 'Two identical circles side by side. The left one has a line across through the center labeled d, with C equals pi d written beneath. The right one has a line from center to edge labeled r, with C equals two pi r written beneath.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · calculating",
    moves:["Calculate circumference from a diameter, using 3.14 for π.","Calculate from a radius using 2πr.","Estimate first on every problem using π ≈ 3.","Round answers sensibly and state the units."],
-   say:[["Teacher","Estimate first, every time. Diameter 8, so about 24. Then calculate exactly."],["Expected","25.12."],["Teacher","Close to 24, so the answer is in the right neighbourhood. If you had got 251 or 2.5, the estimate would have caught it immediately."]],
+   say:[["Teacher","Estimate first, every time. Diameter 8, so about 24. Then calculate exactly."],["Expected","25.12."],["Teacher","Close to 24, so the answer is in the right neighborhood. If you had got 251 or 2.5, the estimate would have caught it immediately."]],
    watch:["Students who use 2πr when given a diameter, doubling it unnecessarily. The estimate catches this — the answer comes out roughly six times the diameter instead of three, which is visibly wrong."]}
  ],
  guided:[["Diameter 10 cm. Find the circumference.","31.4 cm"],["Radius 5 cm. Find the circumference.","31.4 cm — the same circle"],["Diameter 7 cm. Estimate then calculate.","About 21; exactly 21.98 cm"],["Radius 12 cm. Find the circumference.","75.36 cm"]],
@@ -398,9 +398,9 @@ window.LESSONS=
    items:["A bicycle wheel has a diameter of 66 cm. How far does it travel in one full turn? Show your estimate first.","Explain why C = πd and C = 2πr must give the same answer for the same circle.","A circular pond has a radius of 4 m. How much fencing is needed to go all the way round? Would you buy exactly that much? Explain."]}],
  exit:["Diameter 12 cm. Find the circumference.","Radius 7 cm. Find the circumference.","Explain why you estimate before calculating."],
  crit:"Mastery: both correct with units, and item 3 mentioning catching a large error. Reteach if the radius and diameter formulas are confused — the estimate check identifies it reliably, so require it in writing on every problem.",
- support:["Provide the formula reference card with a labelled diagram for each version.","Restrict to diameter problems before introducing the radius version.","Permit calculators once the estimate is written."],
+ support:["Provide the formula reference card with a labeled diagram for each version.","Restrict to diameter problems before introducing the radius version.","Permit calculators once the estimate is written."],
  extend:["A circle's circumference is 50 cm. Find its diameter. What operation did you need?","Two circles have radii of 3 cm and 6 cm. Predict the ratio of their circumferences, then check."],
- access:["Touch: measuring a real object and checking the formula's prediction against it grounds the abstraction in something verifiable.","Attention: the estimate-first rule gives a quick early success on every problem before the longer calculation.","Vision: both formula versions appear on the reference card with their own labelled diagram, never as bare symbols.","Language: 'circumference' is long and easily confused with 'circle'; use it in full every time rather than shortening to C in speech."]
+ access:["Touch: measuring a real object and checking the formula's prediction against it grounds the abstraction in something verifiable.","Attention: the estimate-first rule gives a quick early success on every problem before the longer calculation.","Vision: both formula versions appear on the reference card with their own labeled diagram, never as bare symbols.","Language: 'circumference' is long and easily confused with 'circle'; use it in full every time rather than shortening to C in speech."]
 },
 {
  day:5, short:"Working backwards", title:"Finding the diameter or radius from the circumference",
@@ -412,7 +412,7 @@ window.LESSONS=
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · from string to circle",
    moves:["Cut a length of string to a stated circumference, say 30 cm.","Form it into a circle and measure the diameter across.","Compare the measured diameter with 30 ÷ 3.14.","Repeat with a different string length."],
-   say:[["Teacher","Thirty centimetres of string, made into a circle. Predict the diameter before you measure."],["Expected","About ten."],["Teacher","Measure it."],["Expected","Just under ten."],["Teacher","And 30 divided by 3.14 is 9.55. Your string agrees with the arithmetic, which is a good sign for both."]],
+   say:[["Teacher","Thirty centimeters of string, made into a circle. Predict the diameter before you measure."],["Expected","About ten."],["Teacher","Measure it."],["Expected","Just under ten."],["Teacher","And 30 divided by 3.14 is 9.55. Your string agrees with the arithmetic, which is a good sign for both."]],
    watch:["Students who multiply by π instead of dividing. The size check settles it — the diameter must be smaller than the circumference, and multiplying makes it bigger."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · the balance again",
    moves:["Write C = πd as an equation with d unknown.","Draw it as a balance, as in Unit 5: πd on one side, the circumference on the other.","Divide both sides by π to isolate d.","Repeat for C = 2πr, dividing by 2π."],
@@ -444,30 +444,30 @@ window.LESSONS=
  warmup:{mins:5,text:"Roll a circular lid along the floor for exactly one full turn, marking start and end. Measure the distance covered. Ask what that distance is, in circle language. It is the circumference — and that connection is what makes every wheel problem work."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · rolling a wheel",
-   moves:["Mark a point on a circular lid and roll it along the floor for one full turn.","Measure the distance travelled and compare with the calculated circumference.","Roll it five turns and measure again.","Divide by five and compare with one turn."],
+   moves:["Mark a point on a circular lid and roll it along the floor for one full turn.","Measure the distance traveled and compare with the calculated circumference.","Roll it five turns and measure again.","Divide by five and compare with one turn."],
    say:[["Teacher","One turn covers one circumference. How far in five turns?"],["Expected","Five circumferences."],["Teacher","So distance equals turns times circumference. That is the whole of wheel problems, and you just rolled it."]],
    watch:["Students who calculate the circumference correctly but forget to multiply by the number of turns. Ask what the question is actually asking for — one turn or many?"]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · modelling the context",
-   moves:["Draw a wheel with its diameter labelled and the distance for one turn marked alongside.","Draw a bar model for a multi-turn journey.","Draw a fencing problem: a circular pond with fence around the edge.","Draw a problem needing circumference then a cost per metre."],
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · modeling the context",
+   moves:["Draw a wheel with its diameter labeled and the distance for one turn marked alongside.","Draw a bar model for a multi-turn journey.","Draw a fencing problem: a circular pond with fence around the edge.","Draw a problem needing circumference then a cost per meter."],
    say:[["Teacher","Draw it before you calculate. Which measurement does the problem give you, and which does it want?"],["Teacher","This one gives the radius and asks for the cost of fencing. How many steps?"],["Expected","Two — circumference first, then cost."]],
-   readaloud:["Say the picture aloud: 'A circle labelled as a pond with its radius marked as four metres. An arrow follows the circle's edge all the way round, labelled fencing required.'"]},
+   readaloud:["Say the picture aloud: 'A circle labeled as a pond with its radius marked as four meters. An arrow follows the circle's edge all the way round, labeled fencing required.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · multi-step working",
-   moves:["Solve a wheel-revolutions problem with the working set out one step per line.","Solve a fencing problem including a cost per metre.","Estimate before each calculation.","Round the final answer to suit the context and justify the rounding."],
-   say:[["Teacher","You calculated 25.12 metres of fencing. How much would you buy?"],["Expected","Twenty-six, probably."],["Teacher","Why round up rather than to the nearest?"],["Expected","Because you can't have a gap."],["Teacher","The context decides the rounding, not the arithmetic. That is worth saying explicitly in your answer."]],
+   moves:["Solve a wheel-revolutions problem with the working set out one step per line.","Solve a fencing problem including a cost per meter.","Estimate before each calculation.","Round the final answer to suit the context and justify the rounding."],
+   say:[["Teacher","You calculated 25.12 meters of fencing. How much would you buy?"],["Expected","Twenty-six, probably."],["Teacher","Why round up rather than to the nearest?"],["Expected","Because you can't have a gap."],["Teacher","The context decides the rounding, not the arithmetic. That is worth saying explicitly in your answer."]],
    watch:["Students who round to the nearest whole number when the context requires rounding up. Ask what happens physically if the answer is short — for fencing or fabric, short means unusable."]}
  ],
- guided:[["A wheel of diameter 60 cm. How far in one turn?","188.4 cm"],["How far in 10 turns?","1884 cm, or 18.84 m"],["A pond of radius 4 m. How much fencing?","25.12 m, so buy 26 m"],["Fencing costs $8 per metre. Cost for the pond?","26 × 8 = $208"]],
+ guided:[["A wheel of diameter 60 cm. How far in one turn?","188.4 cm"],["How far in 10 turns?","1884 cm, or 18.84 m"],["A pond of radius 4 m. How much fencing?","25.12 m, so buy 26 m"],["Fencing costs $8 per meter. Cost for the pond?","26 × 8 = $208"]],
  worksheet:[
   {t:"A · Wheels and turns",d:"Estimate first.",items:["d = 70 cm, 1 turn","d = 70 cm, 5 turns","r = 35 cm, 10 turns","d = 26 inches, 3 turns","r = 40 cm, 20 turns","d = 2 m, 100 turns"]},
   {t:"B · Fencing and edging",d:"Round sensibly and justify.",wide:true,
-   items:["A circular garden has radius 6 m. How much edging is needed, and how much would you buy?","A round table has diameter 1.4 m. How much ribbon to go around its edge?","A circular pool has radius 3.5 m. Fencing costs $12 per metre. Find the total cost."]},
+   items:["A circular garden has radius 6 m. How much edging is needed, and how much would you buy?","A round table has diameter 1.4 m. How much ribbon to go around its edge?","A circular pool has radius 3.5 m. Fencing costs $12 per meter. Find the total cost."]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
    items:["A bicycle wheel has diameter 66 cm. How many turns to travel 1 km? Show your working.","Explain why fencing answers are usually rounded up rather than to the nearest whole number.","A wheel travels 100 m in 50 turns. Find its diameter."]}],
  exit:["A wheel of diameter 50 cm. How far in 4 turns?","A circular bed of radius 2 m needs edging. How much would you buy?","Explain why the context decides how you round."],
  crit:"Mastery: both correct with sensible rounding justified. Reteach if the number of turns is ignored — the rolling demonstration makes the multiplication concrete, and it is faster than re-explaining.",
- support:["Provide a two-box frame labelled 'circumference' and 'then what'.","Restrict to single-turn problems before multi-turn.","Permit calculators throughout so the reasoning is the work."],
+ support:["Provide a two-box frame labeled 'circumference' and 'then what'.","Restrict to single-turn problems before multi-turn.","Permit calculators throughout so the reasoning is the work."],
  extend:["A wheel makes 500 turns over 1 km. Find its diameter. Is that a plausible wheel size?","Why do bicycle computers need the wheel size entered before they can measure distance?"],
- access:["Touch: rolling a real lid and measuring the distance makes one revolution a physical event.","Attention: the two-box frame externalises the two steps rather than requiring them be held in mind.","Language: word problems carry the reading load; read each aloud before independent work.","Motor: a partner can roll and mark while another measures, with both calculating."]
+ access:["Touch: rolling a real lid and measuring the distance makes one revolution a physical event.","Attention: the two-box frame externalizes the two steps rather than requiring them be held in mind.","Language: word problems carry the reading load; read each aloud before independent work.","Motor: a partner can roll and mark while another measures, with both calculating."]
 },
 {
  day:7, short:"Semicircles", title:"Perimeter of semicircles and part-circles",
@@ -482,13 +482,13 @@ window.LESSONS=
    say:[["Teacher","Lay string around the whole edge of the semicircle. Every part of it."],["Teacher","Now measure. Is it exactly half the full circumference?"],["Expected","No, it's more."],["Teacher","How much more?"],["Expected","One diameter's worth."],["Teacher","Because cutting the circle created a new edge that was not there before. Half the curve plus the cut."]],
    watch:["Students who calculate half the circumference and stop. Have them lay string around their paper semicircle; the string is visibly longer than half the circle's string, and that settles it physically."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · marking every edge",
-   moves:["Draw a semicircle and trace its perimeter in two colours: curve and straight edge.","Label the curve as half the circumference and the straight edge as the diameter.","Write the total as πd ÷ 2 + d.","Draw a quarter-circle and identify its three edges: arc plus two radii."],
+   moves:["Draw a semicircle and trace its perimeter in two colors: curve and straight edge.","Label the curve as half the circumference and the straight edge as the diameter.","Write the total as πd ÷ 2 + d.","Draw a quarter-circle and identify its three edges: arc plus two radii."],
    say:[["Teacher","Trace the whole outline. How many separate pieces did your finger travel?"],["Expected","Two — the curve and the straight bit."],["Teacher","Now the quarter-circle. How many pieces?"],["Expected","Three — the arc and two straight edges."],["Teacher","So count the edges before you calculate. The formula follows from the count, not the other way round."]],
-   readaloud:["Say the picture aloud: 'A semicircle with its curved edge drawn as a solid arc and its straight bottom edge drawn as a bold line. The arc is labelled half the circumference; the straight edge is labelled the diameter.'"]},
+   readaloud:["Say the picture aloud: 'A semicircle with its curved edge drawn as a solid arc and its straight bottom edge drawn as a bold line. The arc is labeled half the circumference; the straight edge is labeled the diameter.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · building the formula",
    moves:["Write the semicircle perimeter as (πd ÷ 2) + d.","Calculate for three semicircles.","Write the quarter-circle perimeter as (πd ÷ 4) + 2r.","Compare a semicircle's perimeter with half a full circle's circumference and state the difference."],
-   say:[["Teacher","Do not memorise these as separate formulas. Count the edges each time and build it."],["Teacher","Why is that better than memorising?"],["Expected","Because you can do any shape, not just the two we did."],["Teacher","And because a memorised formula you half-remember is worse than no formula at all."]],
-   watch:["Students who add a radius instead of a diameter to a semicircle's arc. Point at the drawing — the straight edge of a semicircle runs all the way across through where the centre was."]}
+   say:[["Teacher","Do not memorize these as separate formulas. Count the edges each time and build it."],["Teacher","Why is that better than memorizing?"],["Expected","Because you can do any shape, not just the two we did."],["Teacher","And because a memorized formula you half-remember is worse than no formula at all."]],
+   watch:["Students who add a radius instead of a diameter to a semicircle's arc. Point at the drawing — the straight edge of a semicircle runs all the way across through where the center was."]}
  ],
  guided:[["Semicircle, d = 10 cm. Find the perimeter.","15.7 + 10 = 25.7 cm"],["Semicircle, r = 6 cm. Find the perimeter.","18.84 + 12 = 30.84 cm"],["Quarter-circle, r = 8 cm. Find the perimeter.","12.56 + 16 = 28.56 cm"],["Why isn't a semicircle's perimeter just half the circumference?","Cutting the circle creates a new straight edge that must be included."]],
  worksheet:[
@@ -500,13 +500,13 @@ window.LESSONS=
  crit:"Mastery: correct perimeter including the straight edge, and item 2 explaining the cut edge. Reteach with the string-around-paper demonstration — this error is stubborn and the physical comparison is what fixes it.",
  support:["Provide diagrams with every edge already traced in a different style, so only the calculation remains.","Restrict to semicircles before quarter-circles.","Require the edge-count to be written before any formula."],
  extend:["A shape is three-quarters of a circle. Find its perimeter formula by counting edges.","A running track is two straights and two semicircular ends. Find its total perimeter given the straight length and the semicircle diameter."],
- access:["Touch: laying string around a paper semicircle makes the extra edge undeniable in a way that a diagram does not.","Vision: curved and straight portions are drawn in distinct line styles and labelled separately on every diagram.","Attention: counting the edges before calculating gives a fixed first action on every problem.","Language: 'perimeter' is contrasted explicitly with 'circumference' — the first includes straight edges, the second does not."]
+ access:["Touch: laying string around a paper semicircle makes the extra edge undeniable in a way that a diagram does not.","Vision: curved and straight portions are drawn in distinct line styles and labeled separately on every diagram.","Attention: counting the edges before calculating gives a fixed first action on every problem.","Language: 'perimeter' is contrasted explicitly with 'circumference' — the first includes straight edges, the second does not."]
 },
 {
  day:8, short:"Area by wedges", title:"Deriving the area of a circle",
  objective:"Derive the circle area formula by cutting a circle into wedges and rearranging them into a near-rectangle.",
  standards:["6.G.A.1"],
- vocab:[["Wedge","A sector — a slice from the centre, like a pizza slice."],["Rearrange","Move the pieces without adding or removing any, so the area is unchanged."],["Approaches","Gets closer and closer to, without ever exactly arriving."],["πr²","The formula this lesson builds, rather than states."]],
+ vocab:[["Wedge","A sector — a slice from the center, like a pizza slice."],["Rearrange","Move the pieces without adding or removing any, so the area is unchanged."],["Approaches","Gets closer and closer to, without ever exactly arriving."],["πr²","The formula this lesson builds, rather than states."]],
  materials:["Paper circles, at least two per student","Scissors","Rulers","Glue sticks","Wedge-rearranging tool"],
  warmup:{mins:5,text:"Hold up a paper circle and ask for its area. Nobody has a formula yet. Ask what shapes they can already find the area of — rectangle, triangle, parallelogram. Say: the plan is to turn this circle into one of those without losing any paper."},
  stages:[
@@ -520,7 +520,7 @@ window.LESSONS=
    readaloud:["Say the picture aloud: 'On the left, a circle divided into alternately shaded wedges. On the right, the same wedges fanned into a row with points alternating up and down, forming a near-rectangle whose height is one radius and whose base is half the circumference.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · assembling the formula",
    moves:["Write the rearranged shape's area as base × height.","Substitute base = half the circumference = πr.","Substitute height = r.","Conclude area = πr × r = πr²."],
-   say:[["Teacher","Base times height. The base is half the circumference — and what is the full circumference?"],["Expected","2πr."],["Teacher","So half of it is πr. And the height is r. Multiply them."],["Expected","πr²."],["Teacher","You did not memorise that. You built it out of a formula you already had and a pair of scissors."]],
+   say:[["Teacher","Base times height. The base is half the circumference — and what is the full circumference?"],["Expected","2πr."],["Teacher","So half of it is πr. And the height is r. Multiply them."],["Expected","πr²."],["Teacher","You did not memorize that. You built it out of a formula you already had and a pair of scissors."]],
    watch:["Students who write πr² as π × r × 2. The square means r times r, not r times 2. Write it out longhand as πrr while the notation is new."]}
  ],
  guided:[["What is the height of the rearranged shape?","One radius"],["What is its base?","Half the circumference, which is πr"],["So what is its area?","πr × r = πr²"],["Why does more wedges make the argument stronger?","The shape gets closer to a true rectangle, so base × height becomes more exactly correct."]],
@@ -534,7 +534,7 @@ window.LESSONS=
  crit:"Mastery: base and height correctly identified, and the formula written as πr² with the square explained as r × r. Reteach with the physical cutting again — this derivation is the point of the lesson, and a student who only has the formula has missed it.",
  support:["Provide pre-cut wedge sets so the arranging can be done without cutting.","Use the tool alongside the paper so the flattening can be seen at high wedge counts.","Write πrr alongside πr² on every board example."],
  extend:["Arrange the wedges into a triangle shape instead. Does base × height ÷ 2 give the same area? Investigate.","Ancient mathematicians used this method with many-sided polygons. Why would more sides give a better estimate of π?"],
- access:["Touch: cutting and fanning the wedges is the derivation itself, and works for any student regardless of reading level.","Motor: pre-cut wedge sets let students with limited scissor control do the arranging, which is where the insight lives.","Vision: alternating wedge shading makes the up-down arrangement visible, and is paired with position rather than colour alone.","Attention: comparing 8 wedges against 16 is a single bounded comparison rather than an open exploration."]
+ access:["Touch: cutting and fanning the wedges is the derivation itself, and works for any student regardless of reading level.","Motor: pre-cut wedge sets let students with limited scissor control do the arranging, which is where the insight lives.","Vision: alternating wedge shading makes the up-down arrangement visible, and is paired with position rather than color alone.","Attention: comparing 8 wedges against 16 is a single bounded comparison rather than an open exploration."]
 },
 {
  day:9, short:"Area of a circle", title:"Calculating the area of a circle",
@@ -545,13 +545,13 @@ window.LESSONS=
  warmup:{mins:5,text:"Post a circle of radius 5 cm and ask for both its circumference and its area, without giving formulas. Let students look them up or recall. Then ask which answer should have 'squared' in its units and why. That distinction is today's whole risk."},
  stages:[
   {k:"c",label:"Concrete",mins:12,sense:"touch · counting squares",
-   moves:["Draw a circle of radius 5 cm on centimetre grid paper.","Count the whole squares inside, then estimate the part-squares.","Total the estimate.","Compare with πr² = 78.5 and note how close the count came."],
+   moves:["Draw a circle of radius 5 cm on centimeter grid paper.","Count the whole squares inside, then estimate the part-squares.","Total the estimate.","Compare with πr² = 78.5 and note how close the count came."],
    say:[["Teacher","Count the whole squares first, then deal with the partial ones along the edge."],["Expected","Around seventy-eight or so."],["Teacher","And the formula gives 78.5. Your counting confirms the formula, and the formula saves you from ever counting again."]],
    watch:["Students who count only whole squares and stop, getting a low estimate. The partial squares along the edge matter — pair them up roughly to make wholes."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · the two formulas side by side",
-   moves:["Draw two identical circles, one labelled for circumference and one for area.","Write C = 2πr under the first and A = πr² under the second.","Mark the circumference as the edge and the area as the shaded inside.","State the units for each: cm and cm²."],
-   say:[["Teacher","Trace the circumference with your finger. Now shade the area. Different things entirely."],["Teacher","Which one has squared units?"],["Expected","The area."],["Teacher","Because you multiplied two lengths. The unit tells you which formula you used — if your area answer is in plain centimetres, you did a circumference."]],
-   readaloud:["Say the picture aloud: 'Two identical circles side by side. The left has its edge traced in bold and is labelled C equals two pi r, in centimetres. The right is fully shaded and labelled A equals pi r squared, in square centimetres.'"]},
+   moves:["Draw two identical circles, one labeled for circumference and one for area.","Write C = 2πr under the first and A = πr² under the second.","Mark the circumference as the edge and the area as the shaded inside.","State the units for each: cm and cm²."],
+   say:[["Teacher","Trace the circumference with your finger. Now shade the area. Different things entirely."],["Teacher","Which one has squared units?"],["Expected","The area."],["Teacher","Because you multiplied two lengths. The unit tells you which formula you used — if your area answer is in plain centimeters, you did a circumference."]],
+   readaloud:["Say the picture aloud: 'Two identical circles side by side. The left has its edge traced in bold and is labeled C equals two pi r, in centimeters. The right is fully shaded and labeled A equals pi r squared, in square centimeters.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · order of operations",
    moves:["Calculate area from a radius, squaring first then multiplying by π.","Calculate area from a diameter by halving to find the radius first.","Estimate using π ≈ 3 before each calculation.","State units as squared every time."],
    say:[["Teacher","Square the radius first, then multiply by π. That is Unit 1's order of operations — the square is an index, so it comes before the multiplication."],["Teacher","Radius 5. What is the first step?"],["Expected","Five squared is twenty-five."],["Teacher","Then times π. Not fifteen squared — that would be squaring after multiplying, and it gives a completely different answer."]],
@@ -567,7 +567,7 @@ window.LESSONS=
  crit:"Mastery: both correct with squared units, and item 3 explaining two lengths multiplied. Reteach if the diameter is used directly as the radius — that error quadruples the answer, so the estimate check catches it if required.",
  support:["Provide the formula card with both formulas and their units side by side.","Restrict to radius problems before diameter problems.","Require the squared value written as its own line before multiplying by π."],
  extend:["A circle's area is 50.24 cm². Find its radius by working backwards.","Why does doubling the radius quadruple the area? Explain using the formula."],
- access:["Touch: counting grid squares inside a drawn circle gives a physical sense of area that the formula then shortcuts.","Vision: the two formulas always appear with their own labelled diagram and units, never as bare symbols.","Language: 'squared' means both the operation and the unit; say which meaning is intended each time it is used.","Attention: writing the squared radius as its own step gives a checkpoint before the final multiplication."]
+ access:["Touch: counting grid squares inside a drawn circle gives a physical sense of area that the formula then shortcuts.","Vision: the two formulas always appear with their own labeled diagram and units, never as bare symbols.","Language: 'squared' means both the operation and the unit; say which meaning is intended each time it is used.","Attention: writing the squared radius as its own step gives a checkpoint before the final multiplication."]
 },
 {
  day:10, short:"Area and circumference", title:"Choosing between area and circumference",
@@ -583,8 +583,8 @@ window.LESSONS=
    watch:["Students who sort by whether the problem mentions radius or diameter. That tells you which measurement you have, not which one you need — those are separate questions."]},
   {k:"p",label:"Pictorial",mins:14,sense:"sight · diagram the requirement",
    moves:["Draw each problem's circle and mark what is being measured: the edge or the inside.","Trace the edge in bold for circumference problems.","Shade the interior for area problems.","Label the units expected before calculating."],
-   say:[["Teacher","Mark the diagram before you touch the formula. Bold edge, or shaded inside?"],["Teacher","And write the units you expect. If you expect square metres and your answer comes out in metres, something went wrong."]],
-   readaloud:["Say the page aloud: 'Four circles in a row. The first and third have their edges traced in bold, labelled metres. The second and fourth are fully shaded, labelled square metres.'"]},
+   say:[["Teacher","Mark the diagram before you touch the formula. Bold edge, or shaded inside?"],["Teacher","And write the units you expect. If you expect square meters and your answer comes out in meters, something went wrong."]],
+   readaloud:["Say the page aloud: 'Four circles in a row. The first and third have their edges traced in bold, labeled meters. The second and fourth are fully shaded, labeled square meters.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · solving both types",
    moves:["Solve two circumference problems and two area problems from the sorted cards.","State the formula chosen and the signal word that prompted it.","Check the units match the expectation set in the pictorial stage.","Handle a problem needing both measures."],
    say:[["Teacher","This one asks for fencing and turf. How many calculations?"],["Expected","Two — circumference for the fence, area for the turf."],["Teacher","Same circle, two different questions. Read carefully which one each part wants."]],
@@ -596,7 +596,7 @@ window.LESSONS=
    items:["A circular rug of radius 2 m needs binding tape around its edge. How much?","The same rug needs cleaning. What area is cleaned?","A round pool of diameter 8 m needs a cover. What area?","A bicycle wheel of diameter 70 cm — how far in one turn?"]},
   {t:"B · Both measures",d:"Calculate both for each circle.",items:["r = 4 cm","r = 10 cm","d = 12 cm","d = 30 cm"]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["List four signal words for area and four for circumference, from the problems you have seen.","A circular garden of radius 5 m needs edging at $6 per metre and turf at $9 per square metre. Find the total cost.","Explain how the units of your answer can tell you whether you used the right formula."]}],
+   items:["List four signal words for area and four for circumference, from the problems you have seen.","A circular garden of radius 5 m needs edging at $6 per meter and turf at $9 per square meter. Find the total cost.","Explain how the units of your answer can tell you whether you used the right formula."]}],
  exit:["A circular table of diameter 1.2 m needs a cloth covering the top. Which measure, and what is it?","The same table needs trim around its edge. Which measure, and what is it?","Explain how units help you check you used the right formula."],
  crit:"Mastery: both correctly identified and calculated with right units. Reteach by sorting rather than by re-explaining formulas — this day diagnoses reading comprehension of the context, not formula recall.",
  support:["Provide the signal-word list as a permanent reference, built with the class.","Reduce to one problem type before mixing.","Require the expected units written before any calculation."],
@@ -618,7 +618,7 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · fractions of the circle",
    moves:["Draw a full circle, a semicircle and a quarter-circle from the same radius.","Shade each and label the fraction of the whole.","Write each area as πr² times the fraction.","Draw a composite shape: a rectangle with a semicircular end."],
    say:[["Teacher","Same radius, three shapes, three fractions. The full area is the starting point for all of them."],["Teacher","This composite shape — a rectangle with a semicircle on the end. How do you find its area?"],["Expected","Rectangle area plus half a circle's area."],["Teacher","Split it into shapes you know. Same move as Unit 6 day twelve."]],
-   readaloud:["Say the picture aloud: 'Three shapes of the same radius in a row. A full shaded circle labelled pi r squared; a shaded semicircle labelled half of pi r squared; a shaded quarter-circle labelled a quarter of pi r squared.'"]},
+   readaloud:["Say the picture aloud: 'Three shapes of the same radius in a row. A full shaded circle labeled pi r squared; a shaded semicircle labeled half of pi r squared; a shaded quarter-circle labeled a quarter of pi r squared.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · calculating",
    moves:["Calculate semicircle areas as πr² ÷ 2.","Calculate quarter-circle areas as πr² ÷ 4.","Calculate a composite area combining a rectangle and a semicircle.","Check each against a rough estimate of the full circle's area."],
    say:[["Teacher","Full circle first, then divide. Do not try to halve the radius instead — that is a different circle entirely."],["Teacher","Why not halve the radius?"],["Expected","Because half the area isn't the same as half the radius."],["Teacher","Right. Halving the radius quarters the area. The two are not the same move at all."]],
@@ -636,7 +636,7 @@ window.LESSONS=
  crit:"Mastery: both correct with squared units, and item 3 distinguishing halving the area from halving the radius. Reteach with the grid-square count — comparing the counts for a half-circle against a half-radius circle makes the difference visible.",
  support:["Require the full circle's area written as its own step before any division.","Restrict to semicircles before quarter-circles and composites.","Provide grid paper so answers can be sanity-checked by counting."],
  extend:["A shape is three-quarters of a circle. Find its area for r = 8 cm.","Compare the area of a semicircle of radius 10 with a full circle of radius 5. Which is bigger, and by how much?"],
- access:["Touch: cutting a grid-paper circle and counting the squares in each half makes the halving concrete and checkable.","Attention: writing the full circle's area as its own step gives a checkpoint before dividing.","Vision: the three fractions are shown at the same radius so the comparison is visual rather than numerical.","Memory: explicitly contrasting with day seven's perimeter prevents the two cutting behaviours from merging."]
+ access:["Touch: cutting a grid-paper circle and counting the squares in each half makes the halving concrete and checkable.","Attention: writing the full circle's area as its own step gives a checkpoint before dividing.","Vision: the three fractions are shown at the same radius so the comparison is visual rather than numerical.","Memory: explicitly contrasting with day seven's perimeter prevents the two cutting behaviors from merging."]
 },
 {
  day:12, short:"Circle problems", title:"Multi-step circle problems",
@@ -650,27 +650,27 @@ window.LESSONS=
    moves:["Cut a large paper circle and a smaller one, and lay the small one on the large.","The visible ring is the path. Estimate its area by grid counting.","Calculate both circle areas and subtract.","Compare the calculation with the grid estimate."],
    say:[["Teacher","Big circle, small circle on top. What is left showing?"],["Expected","A ring."],["Teacher","So the ring's area is the big area minus the small area. Nothing more complicated than that."],["Teacher","Check with the grid count. Does the subtraction agree?"]],
    watch:["Students who subtract the radii and then find the area of that difference. Subtract the areas, not the radii — a ring between radius 5 and radius 3 is not a circle of radius 2."]},
-  {k:"p",label:"Pictorial",mins:14,sense:"sight · modelling composites",
-   moves:["Draw a ring with both radii labelled.","Mark the subtraction: outer area minus inner area.","Draw a composite shape combining a rectangle and a semicircle.","Draw a problem needing circumference then a cost calculation."],
+  {k:"p",label:"Pictorial",mins:14,sense:"sight · modeling composites",
+   moves:["Draw a ring with both radii labeled.","Mark the subtraction: outer area minus inner area.","Draw a composite shape combining a rectangle and a semicircle.","Draw a problem needing circumference then a cost calculation."],
    say:[["Teacher","Label both radii before calculating anything. Which is outer, which is inner?"],["Teacher","And for the composite, mark the line where you split it. That line is your plan."]],
-   readaloud:["Say the picture aloud: 'Two concentric circles sharing a centre. The outer radius is labelled five metres and the inner radius three metres. The ring between them is shaded and labelled path.'"]},
+   readaloud:["Say the picture aloud: 'Two concentric circles sharing a center. The outer radius is labeled five meters and the inner radius three meters. The ring between them is shaded and labeled path.'"]},
   {k:"a",label:"Abstract",mins:14,sense:"symbol · chained working",
-   moves:["Solve a ring-area problem with one line per step.","Solve a composite shape combining circle and rectangle areas.","Solve a problem combining circumference with a cost per metre.","Estimate before each calculation and check the units."],
+   moves:["Solve a ring-area problem with one line per step.","Solve a composite shape combining circle and rectangle areas.","Solve a problem combining circumference with a cost per meter.","Estimate before each calculation and check the units."],
    say:[["Teacher","Estimate first. Outer circle about 75, inner about 27, so the ring is about 48."],["Teacher","Then calculate exactly and see if you land near that. If you get 4 or 400, you know before you finish."]],
    watch:["Students who report an intermediate value — the outer area rather than the ring. Underline the question first, the same routine running since Unit 2."]}
  ],
- guided:[["Ring: outer r = 5 m, inner r = 3 m. Find the area.","78.5 − 28.26 = 50.24 m²"],["Rectangle 10×6 with semicircle d = 6 on the end. Total area.","60 + 14.13 = 74.13 cm²"],["Circular path circumference at r = 5 m, at $7 per metre.","31.4 m, so $219.80"],["Why subtract areas rather than radii for a ring?","The ring is the leftover region, which is the difference of the two areas, not the area of a circle with the difference of the radii."]],
+ guided:[["Ring: outer r = 5 m, inner r = 3 m. Find the area.","78.5 − 28.26 = 50.24 m²"],["Rectangle 10×6 with semicircle d = 6 on the end. Total area.","60 + 14.13 = 74.13 cm²"],["Circular path circumference at r = 5 m, at $7 per meter.","31.4 m, so $219.80"],["Why subtract areas rather than radii for a ring?","The ring is the leftover region, which is the difference of the two areas, not the area of a circle with the difference of the radii."]],
  worksheet:[
   {t:"A · Rings",d:"Subtract the areas.",items:["outer r = 6, inner r = 4","outer r = 10, inner r = 8","outer d = 20, inner d = 14","outer r = 7, inner r = 5"]},
   {t:"B · Composites",d:"Split into known shapes.",wide:true,
    items:["A rectangle 12 cm by 8 cm with a semicircle of diameter 8 cm on one end. Find the area and the perimeter.","A square of side 10 cm with a circle of radius 4 cm cut out of the middle. Find the remaining area.","A track: rectangle 30 m by 20 m with semicircular ends of diameter 20 m. Find the total area."]},
   {t:"C · Reason it out",d:"Answer in a complete sentence.",wide:true,
-   items:["A circular pond of radius 4 m is surrounded by a path 1 m wide. Find the path's area, showing your estimate.","Explain why you cannot find a ring's area by subtracting the radii first.","A circular lawn of radius 6 m needs turf at $11 per square metre and edging at $5 per metre. Find the total cost."]}],
+   items:["A circular pond of radius 4 m is surrounded by a path 1 m wide. Find the path's area, showing your estimate.","Explain why you cannot find a ring's area by subtracting the radii first.","A circular lawn of radius 6 m needs turf at $11 per square meter and edging at $5 per meter. Find the total cost."]}],
  exit:["Ring: outer r = 8, inner r = 6. Find the area.","A rectangle 10×4 with a semicircle of diameter 4 on the end. Find the area.","Explain why a ring's area is a subtraction of areas."],
  crit:"Mastery: both correct with squared units, and item 3 explaining the subtraction. Reteach if radii are subtracted first — the paper demonstration with two overlaid circles makes the error visible immediately.",
- support:["Provide a two-box frame labelled 'outer' and 'inner' for every ring problem.","Reduce to single-shape problems before composites.","Permit calculators throughout so the reasoning is the work."],
+ support:["Provide a two-box frame labeled 'outer' and 'inner' for every ring problem.","Reduce to single-shape problems before composites.","Permit calculators throughout so the reasoning is the work."],
  extend:["A path of constant width surrounds a circular pond. If the pond's radius doubles but the path width stays the same, does the path's area double? Investigate.","Design a composite shape needing three different area formulas, then find its area."],
- access:["Touch: overlaying two paper circles makes the ring a physical region rather than an abstraction.","Attention: the two-box frame externalises which radius is which.","Vision: concentric circles are drawn with both radii labelled on the diagram, never in a separate key.","Memory: the split-into-known-shapes move is named as the same one from Unit 6 day twelve."]
+ access:["Touch: overlaying two paper circles makes the ring a physical region rather than an abstraction.","Attention: the two-box frame externalizes which radius is which.","Vision: concentric circles are drawn with both radii labeled on the diagram, never in a separate key.","Memory: the split-into-known-shapes move is named as the same one from Unit 6 day twelve."]
 },
 {
  day:13, short:"Review", title:"Review stations and unit assessment",
@@ -687,10 +687,10 @@ window.LESSONS=
   {k:"p",label:"Pictorial",mins:14,sense:"sight · one diagram per topic",
    moves:["On a single page, draw one diagram for each of the five station topics.","Annotate each with its formula and units.","Keep the page as the revision sheet.","Identify any diagram that could not be drawn and return to that station."],
    say:[["Teacher","One page, five diagrams, five formulas. Better than any notes you could copy."],["Teacher","A diagram you cannot draw names the topic to go back to."]],
-   readaloud:["Say the page aloud: 'Five diagrams across two rows. A circle with radius and diameter labelled; a circumference unrolled against diameter-lengths; a circle with its edge traced in bold; a circle cut into wedges and rearranged; and a ring between two concentric circles.'"]},
+   readaloud:["Say the page aloud: 'Five diagrams across two rows. A circle with radius and diameter labeled; a circumference unrolled against diameter-lengths; a circle with its edge traced in bold; a circle cut into wedges and rearranged; and a ring between two concentric circles.'"]},
   {k:"a",label:"Abstract",mins:13,sense:"symbol · assessment",
    moves:["Complete the written assessment covering all thirteen days.","Self-mark section A against a displayed key.","Record scores by topic on the self-assessment grid.","Identify two weakest topics and write one specific next step for each."],
-   say:[["Teacher","Self-mark honestly. Mixing up circumference and area on your own paper is the same mix-up you’d flag on someone else’s."],["Teacher","One specific next step per weak topic. 'Practise circles' is not a step. 'Redo three area problems writing the squared radius as its own line' is."]],
+   say:[["Teacher","Self-mark honestly. Mixing up circumference and area on your own paper is the same mix-up you’d flag on someone else’s."],["Teacher","One specific next step per weak topic. 'Practice circles' is not a step. 'Redo three area problems writing the squared radius as its own line' is."]],
    watch:["Students whose self-assessment doesn’t match their station work. Ask them to name the formula before checking the number — the mismatch is usually which formula, not the arithmetic."]}
  ],
  guided:[["Radius 9 cm. Find the circumference.","56.52 cm"],["Radius 9 cm. Find the area.","254.34 cm²"],["Semicircle r = 6 cm. Find the perimeter.","18.84 + 12 = 30.84 cm"],["Ring: outer r = 5, inner r = 3. Find the area.","50.24 cm²"]],

@@ -2,7 +2,7 @@
    Each trick follows the CPA order: build it, draw it, write it, then why.
    To add one, add an entry to TRICKS: `boxes` states each number's limits,
    `work` returns the written lines, `draw` returns the picture. Pictures use
-   the page's colour variables, so they follow light and dark by themselves. */
+   the page's color variables, so they follow light and dark by themselves. */
 (function(){
 const c=n=>n.toLocaleString("en-US");
 const room=el=>Math.max(240,Math.min(780,Math.round(el.getBoundingClientRect().width)||780));
@@ -74,7 +74,7 @@ const TRICKS=[
  more:"It is most useful when one number ends in 5, because doubling a 5 makes a ten.",
  turn:[["14 × 15","7 × 30 = 210"],["18 × 25","9 × 50 = 450"],["12 × 45","6 × 90 = 540"]]},
 
-{id:"eleven",group:0,tab:"The 11 trick",title:"The 11 trick: add the neighbours",blurb:"52 × 11: put 5 + 2 in the middle",
+{id:"eleven",group:0,tab:"The 11 trick",title:"The 11 trick: add the neighbors",blurb:"52 × 11: put 5 + 2 in the middle",
  rule:"Pull the digits apart. Put their sum in the middle.",
  build:["Use discs to build 52 as 5 tens and 2 ones.","Build it again ten times bigger: 5 hundreds and 2 tens.","Push both together. The tens column holds the 2 and the 5."],
  boxes:[["number","n",10,999,1,52]],

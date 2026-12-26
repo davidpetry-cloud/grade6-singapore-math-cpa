@@ -144,7 +144,7 @@ function balanceScale(host){
 
     const solved = rel==="=" && !broken && st.lc===1 && st.lu===0 && st.rc===0;
     svg.setAttribute("aria-label",
-      `A balance. The left pan holds ${st.lc} cup${st.lc===1?"":"s"} labelled x and ${st.lu} disc${st.lu===1?"":"s"}. The right pan holds ${st.rc?st.rc+" cups and ":""}${st.ru} disc${st.ru===1?"":"s"}. The beam is ${tilt===0?"level":(tilt>0?"lower on the left":"lower on the right")}. The sentence reads ${expr(st.lc,st.lu)} ${rel==="="?(L===R?"equals":(L>R?"is greater than":"is less than")):"is greater than"} ${expr(st.rc,st.ru)}.`);
+      `A balance. The left pan holds ${st.lc} cup${st.lc===1?"":"s"} labeled x and ${st.lu} disc${st.lu===1?"":"s"}. The right pan holds ${st.rc?st.rc+" cups and ":""}${st.ru} disc${st.ru===1?"":"s"}. The beam is ${tilt===0?"level":(tilt>0?"lower on the left":"lower on the right")}. The sentence reads ${expr(st.lc,st.lu)} ${rel==="="?(L===R?"equals":(L>R?"is greater than":"is less than")):"is greater than"} ${expr(st.rc,st.ru)}.`);
 
     let o=`<b>${expr(st.lc,st.lu)} ${relShown} ${expr(st.rc,st.ru)}</b><br>${msg}<br>`;
     if(rel==="="){

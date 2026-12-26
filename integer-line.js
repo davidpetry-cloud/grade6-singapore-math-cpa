@@ -27,7 +27,7 @@ const CONTEXTS={
   money:{name:"money",zero:"nothing owed, nothing saved",say:(a,neg)=>neg?`$${n(a)} owed`:`$${n(a)} saved`}
 };
 
-/* Ends, labelled steps and small steps for a line holding these values.
+/* Ends, labeled steps and small steps for a line holding these values.
    Even spacing is the point, so every step is the same size. */
 function axis(vals,len,label){
   const lo0=Math.min(...vals), hi0=Math.max(...vals)>lo0?Math.max(...vals):lo0+1;
