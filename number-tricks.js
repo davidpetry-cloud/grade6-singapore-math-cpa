@@ -34,22 +34,22 @@ const TRICKS=[
  turn:[["34 × 6","180 + 24 = 204"],["52 × 8","400 + 16 = 416"],["78 × 4","280 + 32 = 312"]]},
 
 {id:"nearly",group:0,tab:"Nearly ten",title:"Nearly ten: go over, then step back",blurb:"7 × 9 is 7 × 10, take away 7",
- rule:"To multiply by 9, multiply by 10. Then take away one lot.",
- build:["Fill 7 ten-frames, one for each lot of ten.","Take one counter out of every frame.","Each frame now holds 9. You took away 7 counters in all."],
+ rule:"To multiply by 9, multiply by 10. Then take away one group.",
+ build:["Fill 7 ten-frames, one for each group of ten.","Take one counter out of every frame.","Each frame now holds 9. You took away 7 counters in all."],
  boxes:[["number","n",2,99,1,7]],choice:["times","m",[["9","9"],["19","19"],["99","99"]]],
  work:({n,m})=>[`${n} × ${m}`,`= ${n} × ${m+1} − ${n}`,`= ${c(n*(m+1))} − ${n}`,`= <b>${c(n*m)}</b>`],
- draw(VW,{n,m}){const W=VW-2,T=m+1,p=Math.max(W/T,12),keep=W-p,lab=`${m} lots of ${n} = ${c(n*m)}`,off=`take away 1 lot of ${n}`;
-  let s=HATCH+text(VW/2,16,`${T} lots of ${n} = ${c(n*T)}`,{w:600})+`<path d="M1 34V26H${VW-1}V34" fill="none" stroke="var(--muted)" stroke-width="1.5"/>`+rect(1,40,keep,56)+gone(1+keep,40,p,56);
+ draw(VW,{n,m}){const W=VW-2,T=m+1,p=Math.max(W/T,12),keep=W-p,lab=`${m} groups of ${n} = ${c(n*m)}`,off=`take away 1 group of ${n}`;
+  let s=HATCH+text(VW/2,16,`${T} groups of ${n} = ${c(n*T)}`,{w:600})+`<path d="M1 34V26H${VW-1}V34" fill="none" stroke="var(--muted)" stroke-width="1.5"/>`+rect(1,40,keep,56)+gone(1+keep,40,p,56);
   if(T<=20)for(let i=1;i<T-1;i++)s+=`<path d="M${1+i*W/T} 40v56" stroke="var(--teal)" stroke-width="1"/>`;
   s+=text(1+keep/2,118,lab)+text(VW-1,140,off,{a:"end",c:"rose-text"});
-  return{h:148,s,say:`A bar of ${T} lots of ${n}. The last lot is crossed out, leaving ${m} lots, which is ${c(n*m)}.`};},
- why:"Nine lots is one lot fewer than ten lots. Ten lots is easy, so do that first and give one back. It works just as well next to 20 or 100.",
+  return{h:148,s,say:`A bar of ${T} groups of ${n}. The last group is crossed out, leaving ${m} groups, which is ${c(n*m)}.`};},
+ why:"Nine groups is one group fewer than ten groups. Ten groups is easy, so do that first and give one back. It works just as well next to 20 or 100.",
  more:"It works with prices too. Three things at $1.99 cost $6.00, take away 3 cents.",
  turn:[["8 × 9","80 − 8 = 72"],["36 × 9","360 − 36 = 324"],["14 × 99","1,400 − 14 = 1,386"]]},
 
 {id:"half",group:0,tab:"Half of ten",title:"Five is half of ten",blurb:"48 × 5 is half of 480",
  rule:"To multiply by 5, multiply by 10. Then halve it.",
- build:["Put 10 cubes in a stick. Make one stick for each lot.","Snap every stick in half.","Each half is a five. Half the cubes is the answer."],
+ build:["Put 10 cubes in a stick. Make one stick for each group.","Snap every stick in half.","Each half is a five. Half the cubes is the answer."],
  boxes:[["number","n",2,999,1,48]],choice:["times","m",[["5","5"],["50","50"],["25","25"]]],
  work:({n,m})=>{const T=m===5?10:100,k=T/m;return[`${n} × ${m}`,`= ${n} × ${T} ÷ ${k}`,`= ${c(n*T)} ÷ ${k}`,`= <b>${c(n*m)}</b>`];},
  draw(VW,{n,m}){const T=m===5?10:100,k=T/m,W=VW-2,w=W/k,ans=c(n*m);
@@ -146,7 +146,7 @@ const TRICKS=[
  draw(VW,{n}){const g=Math.min(30,(Math.min(VW,320)-4)/n),K=["teal","amber","peri"];let s="";
   for(let y=0;y<n;y++)for(let x=0;x<n;x++){const r=Math.max(x,y);s+=`<circle cx="${2+g*(x+.5)}" cy="${2+g*(y+.5)}" r="${g*.4}" fill="var(--${K[r%3]}-pale)" stroke="var(--${K[r%3]})" stroke-width="2"/>`;}
   return{h:g*n+6,s,say:`A ${n} by ${n} square of counters, built from L shapes of ${Array.from({length:n},(_,i)=>2*i+1).join(", ")}.`};},
- why:"Each new L goes along two sides of the square and round one corner. The next side is one longer, so each L needs 2 more counters than the last. That gives 1, 3, 5, 7 and so on.",
+ why:"Each new L goes along two sides of the square and around one corner. The next side is one longer, so each L needs 2 more counters than the last. That gives 1, 3, 5, 7 and so on.",
  more:"The ancient Greeks laid out pebbles in this pattern more than 2,000 years ago.",
  turn:[["1 + 3 + 5 + 7 + 9","5 odd numbers: 25"],["The first 10 odd numbers added up","10 × 10 = 100"],["How many odd numbers make 144?","12, because 12 × 12 = 144"]]},
 
@@ -169,7 +169,7 @@ const TRICKS=[
  rule:"Multiply 142857 by 2, 3, 4, 5 or 6. You get the same digits in the same order, starting in a new place.",
  build:["Write 1, 4, 2, 8, 5, 7 on six cards. Set them in a circle.","Work out 142857 × 3 on paper.","Find where your answer starts on the circle, then read round."],
  boxes:[["times","k",1,7,1,3]],
- work:({k})=>[`142857 × ${k}`,`= <b>${142857*k}</b>`,k===7?`<span class="small">At 7 the wheel stops, and you get all nines.</span>`:`<span class="small">Start at ${digits(142857*k)[0]} and read round the circle.</span>`],
+ work:({k})=>[`142857 × ${k}`,`= <b>${142857*k}</b>`,k===7?`<span class="small">At 7 the wheel stops, and you get all nines.</span>`:`<span class="small">Start at ${digits(142857*k)[0]} and read around the circle.</span>`],
  draw(VW,{k}){const D=[1,4,2,8,5,7],R=78,cx=VW/2,cy=112,st=k===7?-1:D.indexOf(digits(142857*k)[0]);let s=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="var(--line)" stroke-width="2"/>`;
   D.forEach((d,i)=>{const a=Math.PI*(i/3-.5),x=cx+R*Math.cos(a),y=cy+R*Math.sin(a),on=i===st||st<0;
    s+=`<circle cx="${x}" cy="${y}" r="24" fill="var(--${on?"amber":"teal"}-pale)" stroke="var(--${on?"amber-dk":"teal"})" stroke-width="${on?4:2}"/>`+text(x,y+8,st<0?9:d,{s:22,w:600});});
@@ -187,13 +187,13 @@ const TRICKS=[
  work:({n})=>{const r=flip(n),hi=Math.max(n,r),lo=Math.min(n,r),d=hi-lo,p=x=>String(x).padStart(3,"0");return[`${p(hi)} − ${p(lo)} = ${p(d)}`+(d<100?` <span class="small">(keep the 0 in front)</span>`:""),`${p(d)} + ${p(flip(d))} = <b>${d+flip(d)}</b>`];},
  draw(VW,{n}){const r=flip(n),hi=Math.max(n,r),lo=Math.min(n,r),d=hi-lo,f=flip(d),w=Math.min(46,(VW-98)/3-6),x0=Math.max(96,VW/2-90),row=(v,y,k,l)=>text(0,y+26,l,{a:"start",c:"muted"})+String(v).padStart(3,"0").split("").map((q,i)=>tile(x0+i*(w+6),y,w,q,k)).join("");
   return{h:206,s:row(hi,4,"teal","bigger")+row(lo,50,"teal","subtract")+row(d,110,"amber","leaves")+row(f,156,"amber","reverse, add")+`<path d="M${x0-6} 100H${x0+3*w+18}" stroke="var(--ink-3)" stroke-width="2"/>`,say:`${hi} minus ${lo} leaves ${String(d).padStart(3,"0")}. Reversed, that is ${String(f).padStart(3,"0")}. Together they make 1089.`};},
- why:"After the first step the middle digit is always 9, and the outside digits always add up to 9. So when you flip and add, you get 9 hundreds, two lots of 9 tens, and 9 ones: 900 + 180 + 9 = 1089.",
+ why:"After the first step the middle digit is always 9, and the outside digits always add up to 9. So when you flip and add, you get 9 hundreds, two groups of 9 tens, and 9 ones: 900 + 180 + 9 = 1089.",
  more:"1089 is 33 × 33. And 1089 × 9 is 9801, which is 1089 backwards.",
  turn:[["Start with 581","581 − 185 = 396, and 396 + 693 = 1089"],["Start with 201","201 − 102 = 099, and 099 + 990 = 1089"],["Why must the first and last digits differ?","If they match, reversing and subtracting leaves 0"]]},
 
 {id:"ones",group:1,tab:"All ones",title:"All ones make a mountain",blurb:"1111 × 1111 = 1234321",
  rule:"Multiply a row of ones by itself. The digits climb up, then come back down.",
- build:["Write 1111 on squared paper, one digit in each square.","Write it again below, moved one square left. Do this 4 times.","Count the ones in each column: 1, 2, 3, 4, 3, 2, 1."],
+ build:["Write 1111 on graph paper, one digit in each square.","Write it again below, moved one square left. Do this 4 times.","Count the ones in each column: 1, 2, 3, 4, 3, 2, 1."],
  boxes:[["how many ones","k",2,9,1,4]],
  work:({k})=>{const n="1".repeat(k);return[`${n} × ${n}`,`= <b>${(BigInt(n)*BigInt(n)).toString()}</b>`];},
  draw(VW,{k}){const N=2*k-1,g=Math.min(34,(VW-4)/N),fs=clamp(g*.62,13,19),x0=(VW-g*N)/2,rh=24;let s="";
