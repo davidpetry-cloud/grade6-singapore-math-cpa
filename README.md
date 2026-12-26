@@ -65,6 +65,7 @@ into `curriculum-core.js` (as `decimalGrid` and `rateLine` were) rather than cop
 | `circleUnroll`, `circleWedges` | unit 07, `circle-tools.js` | Unrolls a circumference against its diameter; rearranges wedges into a near-parallelogram |
 | `netFold` | unit 08, `net-fold.js` | Lay out a net on a keyboard-friendly grid; it says which rule a bad net breaks, then folds it up in 3D |
 | `distBuilder` | unit 09, `dist-builder.js` | One dataset in three linked views: dot plot, histogram and summary measures; change the bin width, drag an outlier and watch the mean move while the median holds |
+| `integerLine` | unit 10, `integer-line.js` | A number line through zero in five modes: what a number means, changes one after another, ordering, distance from zero, and a tolerance band |
 | `coordPlane` | unit 10, `coord-plane.js` | Plot points and read their quadrant, reflect across an axis, and build a polygon to find its perimeter and area |
 
 ## Number tricks page

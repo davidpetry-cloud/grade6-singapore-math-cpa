@@ -99,9 +99,9 @@ const NF_CSS=`
 .nf-cell.clash{background:repeating-linear-gradient(45deg,#AA4429 0 6px,#8E3A22 6px 12px)}
 .nf-cell:focus-visible{outline:none;z-index:1;box-shadow:0 0 0 2px #F2E9DA,0 0 0 5px #102239}
 .nf-cell .n{font-weight:700;font-size:.82rem}
-.nf-cell .f{font-size:.68rem}
+.nf-cell .f{font-size:.74rem}
 .nf3d h4{font-family:var(--serif);font-size:1.05rem;font-weight:600;margin:20px 0 4px;color:var(--ink)}
-@media (max-width:420px){.nf-cell .f{display:none}}`;
+@media (max-width:520px){.nf-cell .f{display:none}}`;
 
 function netFold(host){
   if(!document.getElementById("nf-style")){

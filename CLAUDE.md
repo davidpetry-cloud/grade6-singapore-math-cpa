@@ -48,9 +48,18 @@ Everything stays in one folder. Links and shared assets break otherwise.
 In `curriculum-core.js` (promoted when a second unit reused them):
 `decimalGrid` · `rateLine`
 
-Still unit-local: `balanceScale` in unit-05 (also shipped as `balance-scale.js`); `angleChase` in unit-06 (also shipped as `angle-chase.js`); `circleUnroll` and `circleWedges` in unit-07 (also shipped as `circle-tools.js`); `netFold` in unit-08 (loaded from `net-fold.js`, not inlined, with its 3D fold preview `net-fold-3d.js` and maths `net-fold-geometry.js`; see `docs/3d-tools.md`); `distBuilder` in unit-09 (also shipped as `dist-builder.js`); `coordPlane` in unit-10 (also shipped as `coord-plane.js`)
+Still unit-local: `balanceScale` in unit-05 (also shipped as `balance-scale.js`); `angleChase` in unit-06 (also shipped as `angle-chase.js`); `circleUnroll` and `circleWedges` in unit-07 (also shipped as `circle-tools.js`); `netFold` in unit-08 (loaded from `net-fold.js`, not inlined, with its 3D fold preview `net-fold-3d.js` and maths `net-fold-geometry.js`; see `docs/3d-tools.md`); `distBuilder` in unit-09 (also shipped as `dist-builder.js`); `coordPlane` in unit-10 (also shipped as `coord-plane.js`) and `integerLine` in unit-10 (loaded from `integer-line.js`, not inlined)
 
 Still unit-local, in unit-02: `fractionModel` · `fractionDivide`
+
+A day can open a tool in one of its modes: `"integerLine:moves"` in `UNIT.tools`
+passes `moves` as the tool's second argument.
+
+**Drawings are laid out at the width they get** (one drawing unit = one screen
+pixel): read `room(svg)`, set the viewBox from it, redraw on the svg's `fit` event,
+and never use text under 13. A fixed viewBox shrinks its text on a phone.
+Anything a tap can do, a typed value and a button can do too, and every tool that
+collects marks has Undo.
 
 Reuse before rebuilding. If a third unit needs one of these, promote it into
 `curriculum-core.js` rather than copying it a second time.

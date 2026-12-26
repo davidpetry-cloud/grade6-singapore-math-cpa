@@ -7,6 +7,16 @@ const rm=()=>(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: r
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
 const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", ROSE="#AA4429", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
 
+/* Drawn at the width the screen really gives (one unit = one pixel), so text
+   stays 13px on a phone. Same helpers as curriculum-core.js. */
+const room=(svg,max=700)=>Math.max(200,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
+const wide=(t,fs=13)=>String(t).length*fs*.6;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
+const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
+const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+const halo=t=>t.replace(/<text/g,`<text ${HALO}`);
+
 function balanceScale(host){
   const box=el("div","tool");
   box.innerHTML=`<h3>Balance<span class="mins">tool</span></h3>
@@ -85,15 +95,16 @@ function balanceScale(host){
     let x=cx-46,y=cy-26;
     for(let i=0;i<cups;i++){
       s+=`<path d="M${x} ${y-18} L${x+20} ${y-18} L${x+16} ${y} L${x+4} ${y} Z" fill="${tx(P)}" stroke="${INK}" stroke-width="1.5"/>
-          <text x="${x+10}" y="${y-4}" font-family="Lexend" font-size="11" fill="#fff" text-anchor="middle">x</text>`;
+          <text x="${x+10}" y="${y-4}" font-family="Lexend" font-size="13" font-weight="600" fill="#fff" text-anchor="middle">x</text>`;
       x+=24; if(x>cx+34){x=cx-46;y-=24;}
     }
     let dx=cx-46, dy=y-(cups?26:0);
-    for(let i=0;i<Math.min(units,60);i++){
+    const cap=cups>4?24:36;
+    for(let i=0;i<Math.min(units,cap);i++){
       s+=`<circle cx="${dx+7}" cy="${dy-7}" r="6.5" fill="${tone}" stroke="${INK}" stroke-width="1"/>`;
       dx+=16; if(dx>cx+40){dx=cx-46;dy-=16;}
     }
-    if(units>60)s+=`<text x="${cx}" y="${dy-22}" font-family="Lexend" font-size="12" fill="${MUT}" text-anchor="middle">+${units-60} more</text>`;
+    if(units>cap)s+=para(cx,dy-4,[`+${units-cap} more`],MUT);
     return s;
   }
 
@@ -111,7 +122,9 @@ function balanceScale(host){
     let tilt;
     if(rel==="="){ tilt = L===R?0:(L>R?7:-7); }
     else { tilt = -7; }
-    const cy=150, half=180, cx=350;
+    /* the beam shortens on a phone; the cups and discs keep their size */
+    const VW=room(svg), cy=166, half=Math.min(180,VW/2-60), cx=VW/2;
+    svg.setAttribute("viewBox",`0 0 ${VW} 300`);
     const dy=Math.tan(tilt*Math.PI/180)*half;
     const noAnim=rm();
     let s=`<g${noAnim?"":' style="transition:transform .5s cubic-bezier(.3,1,.4,1)"'}>`;
@@ -124,8 +137,9 @@ function balanceScale(host){
     s+=`<circle cx="${cx}" cy="${cy}" r="9" fill="${INK}"/>`;
     /* the sentence, above the beam */
     const relShown = rel==="=" ? (L===R?"=":(L>R?"&gt;":"&lt;")) : "&gt;";
-    s+=`<text x="${cx}" y="34" font-family="Fraunces" font-size="26" fill="${tx(broken&&rel==="="?ROSE:INK)}" text-anchor="middle">${expr(st.lc,st.lu)} ${relShown} ${expr(st.rc,st.ru)}</text>`;
-    if(rel==="="&&broken)s+=`<text x="${cx}" y="58" font-family="Lexend" font-size="13" fill="${tx(ROSE)}" text-anchor="middle">no longer the sentence you started with</text>`;
+    const line=`${expr(st.lc,st.lu)} ${rel==="="&&L===R?"=":L>R||rel!=="="?">":"<"} ${expr(st.rc,st.ru)}`;
+    s+=halo(`<text x="${cx}" y="26" font-family="Fraunces" font-size="${Math.min(26,Math.floor(VW/line.length/.62))}" fill="${tx(broken&&rel==="="?ROSE:INK)}" text-anchor="middle">${expr(st.lc,st.lu)} ${relShown} ${expr(st.rc,st.ru)}</text>`);
+    if(rel==="="&&broken)s+=halo(para(cx,46,fold("no longer the sentence you started with",VW),tx(ROSE)));
     svg.innerHTML=s;
 
     const solved = rel==="=" && !broken && st.lc===1 && st.lu===0 && st.rc===0;
@@ -149,6 +163,7 @@ function balanceScale(host){
   }
 
   $("#bsset").addEventListener("click",setup);
+  svg.addEventListener("fit",draw);
   $("#bsr").addEventListener("change",setup);
   $("#bsops").addEventListener("click",e=>{const b=e.target.closest("button[data-op]");if(b)op(b.dataset.op);});
   setup();

@@ -21,6 +21,15 @@ const words=n=>{
   return p.join(", ");
 };
 const cm=n=>n.toLocaleString("en-US");
+/* Drawings are laid out at the width they really get: one drawing unit is one
+   screen pixel, so 13px text is 13px on a phone as well as a projector.
+   room = that width, wide = roughly how wide some text runs, fold = text cut
+   into lines that fit, para = those lines as SVG. */
+const room=(svg,max=700)=>Math.max(200,Math.min(max,Math.round(svg.getBoundingClientRect().width)||max));
+const wide=(t,fs=13)=>String(t).length*fs*.6;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
+const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
 
 /* ---------- 1. PLACE VALUE BUILDER ---------- */
 function placeValue(host){
@@ -128,30 +137,30 @@ function rounding(host){
   function render(rounded){
     const n=Math.max(0,Math.floor(+$n.value||0)),p=+$p.value;
     const lo=Math.floor(n/p)*p,hi=lo+p,mid=lo+p/2;
-    const X=x=>60+((x-lo)/p)*580;
-    const target=n>=mid?hi:lo;
-    const mx=rounded?X(target):X(n);
+    const W=room(svg),pad=Math.max(24,Math.max(wide(cm(lo)),wide(cm(hi)))/2+4),X=x=>pad+((x-lo)/p)*(W-2*pad);
+    const target=n>=mid?hi:lo,say=cm(rounded?target:n),chip=wide(say)+18;
+    const mx=rounded?X(target):X(n),cx=clamp(mx,chip/2+1,W-chip/2-1);
     svg.setAttribute("aria-label",`Number line from ${cm(lo)} to ${cm(hi)}, midpoint ${cm(mid)}. The number ${cm(n)} is marked ${n>=mid?"right":"left"} of the midpoint.`);
+    svg.setAttribute("viewBox",`0 0 ${W} 122`);
     svg.innerHTML=`
-      <line x1="60" y1="60" x2="640" y2="60" stroke="#33557A" stroke-width="2"/>
-      <line x1="60" y1="48" x2="60" y2="72" stroke="#33557A" stroke-width="2"/>
-      <line x1="640" y1="48" x2="640" y2="72" stroke="#33557A" stroke-width="2"/>
-      <line x1="350" y1="42" x2="350" y2="78" stroke="#E4A03C" stroke-width="2" stroke-dasharray="5 4"/>
-      <text x="60" y="92" font-family="Lexend" font-size="13" fill="#4A5D72" text-anchor="middle">${cm(lo)}</text>
-      <text x="640" y="92" font-family="Lexend" font-size="13" fill="#4A5D72" text-anchor="middle">${cm(hi)}</text>
-      <text x="350" y="106" font-family="Lexend" font-size="12" fill="#7E520E" text-anchor="middle">midpoint ${cm(mid)}</text>
-      <g class="mk" style="transform:translateX(${mx-350}px)">
-        <polygon points="350,50 344,34 356,34" fill="#136155"/>
-        <rect x="290" y="10" width="120" height="22" rx="4" fill="#136155"/>
-        <text x="350" y="26" font-family="Lexend" font-size="13" fill="#fff" text-anchor="middle">${cm(rounded?target:n)}</text>
-      </g>`;
+      <line x1="${pad}" y1="62" x2="${W-pad}" y2="62" stroke="#33557A" stroke-width="2"/>
+      <line x1="${pad}" y1="50" x2="${pad}" y2="74" stroke="#33557A" stroke-width="2"/>
+      <line x1="${W-pad}" y1="50" x2="${W-pad}" y2="74" stroke="#33557A" stroke-width="2"/>
+      <line x1="${W/2}" y1="44" x2="${W/2}" y2="80" stroke="#96630E" stroke-width="2" stroke-dasharray="5 4"/>
+      ${para(pad,92,[cm(lo)],"#4A5D72")}${para(W-pad,92,[cm(hi)],"#4A5D72")}
+      ${para(W/2,114,[`midpoint ${cm(mid)}`],"#7E520E")}
+      <polygon points="${mx},56 ${mx-7},38 ${mx+7},38" fill="#136155"/>
+      <rect x="${cx-chip/2}" y="12" width="${chip}" height="26" rx="4" fill="#136155"/>
+      ${para(cx,30,[say],"#fff")}`;
     out.innerHTML=rounded
       ? `${cm(n)} is ${n>=mid?"at or right of":"left of"} the midpoint, so it rounds to <b>${cm(target)}</b>.`
       : `${cm(n)} sits between ${cm(lo)} and ${cm(hi)}. Midpoint is ${cm(mid)}. Which end is it closer to?`;
   }
-  box.querySelector("#rgo").addEventListener("click",()=>render(true));
-  box.querySelector("#rres").addEventListener("click",()=>render(false));
-  [$n,$p].forEach(x=>x.addEventListener("input",()=>render(false)));
+  let done=false;const go=r=>{done=r;render(r);};
+  box.querySelector("#rgo").addEventListener("click",()=>go(true));
+  box.querySelector("#rres").addEventListener("click",()=>go(false));
+  [$n,$p].forEach(x=>x.addEventListener("input",()=>go(false)));
+  svg.addEventListener("fit",()=>render(done));
   render(false);
 }
 
@@ -381,9 +390,10 @@ function barModel(host){
   const q=s=>box.querySelector(s);
   $m.addEventListener("change",()=>{q("#pwc").hidden=$m.value!=="pw";q("#cmpc").hidden=$m.value!=="cmp";draw();});
 
+  const fits=(label,w)=>wide(label,14)+6<=w;
   function bar(x,y,w,h,fill,label){
-    return `<rect class="bmseg" x="${x}" y="${y}" width="${w}" height="${h}" rx="3" style="fill:${fill}" stroke="#F2E9DA" stroke-width="1.5"/>
-      <text x="${x+w/2}" y="${y+h/2+5}" font-family="Lexend" font-size="14" fill="#fff" text-anchor="middle">${label}</text>`;
+    return `<rect class="bmseg" x="${x}" y="${y}" width="${Math.max(0,w)}" height="${h}" rx="3" style="fill:${fill}" stroke="#F2E9DA" stroke-width="1.5"/>`+
+      (fits(label,w)?para(x+w/2,y+h/2+5,[label],"#fff","middle",14):"");
   }
   function draw(){
     if($m.value==="pw"&&+q("#bp").value>+q("#bw").value){
@@ -391,32 +401,36 @@ function barModel(host){
       return;
     }
     svg.classList.remove("anim");void svg.offsetWidth;if(!rm())svg.classList.add("anim");
-    const X0=70,W=580;
+    const VW=room(svg),half=t=>wide(t)/2+2;
     if($m.value==="pw"){
+      const X0=2,W=VW-4;
       const w=Math.max(1,+q("#bw").value||0),p=Math.min(w,Math.max(0,+q("#bp").value||0)),r=w-p;
       const wa=W*(p/w);
       svg.setAttribute("aria-label",`Part-whole bar model. One bar with a whole of ${cm(w)}, split into a known part of ${cm(p)} and an unknown part.`);
-      svg.innerHTML=`
-        <text x="${X0+W/2}" y="26" font-family="Lexend" font-size="13" style="fill:var(--muted)" text-anchor="middle">whole = ${cm(w)}</text>
-        <path d="M${X0} 44 L${X0} 36 L${X0+W} 36 L${X0+W} 44" fill="none" style="stroke:var(--muted)" stroke-width="1.5"/>
-        ${bar(X0,56,wa,44,"var(--bar-2)",cm(p))}
-        ${bar(X0+wa,56,W-wa,44,"var(--bar-4)","?")}
-        <text x="${X0+W/2}" y="132" font-family="Lexend" font-size="15" style="fill:var(--ink-2)" text-anchor="middle">${cm(w)} − ${cm(p)} = ${cm(r)}</text>`;
+      svg.setAttribute("viewBox",`0 0 ${VW} 150`);
+      /* a name too wide for its piece goes underneath, in line with it */
+      const under=(x,w0,t)=>fits(t,w0)||w0<=0?"":para(clamp(x+w0/2,half(t),VW-half(t)),116,[t],"var(--ink-2)");
+      svg.innerHTML=para(VW/2,18,[`whole = ${cm(w)}`],"var(--muted)")+
+        `<path d="M${X0} 38 L${X0} 30 L${X0+W} 30 L${X0+W} 38" fill="none" style="stroke:var(--muted)" stroke-width="1.5"/>`+
+        bar(X0,48,wa,48,"var(--bar-2)",cm(p))+bar(X0+wa,48,W-wa,48,"var(--bar-4)","?")+
+        under(X0,wa,cm(p))+under(X0+wa,W-wa,"?")+
+        para(VW/2,140,[`${cm(w)} − ${cm(p)} = ${cm(r)}`],"var(--ink-2)","middle",15);
       out.innerHTML=`The unknown part is <b>${cm(r)}</b>. Check the picture: is the “?” section about the right size compared with the known part?`;
     }else{
       const a=Math.max(1,+q("#ua").value||1),b=Math.max(1,+q("#ub").value||1);
       const gv=Math.max(0,+q("#gv").value||0),mode=q("#giv").value;
       const denom=mode==="t"?(a+b):Math.abs(b-a);
       if(denom===0){out.textContent="With equal bars there is no difference to divide. Change the unit counts.";return;}
-      const u=gv/denom,mx=Math.max(a,b),uw=W/mx;
+      const X0=2,W=VW-4,u=gv/denom,mx=Math.max(a,b),uw=W/mx,ul=u%1?u.toFixed(1):cm(u);
       svg.setAttribute("aria-label",`Comparison bar model, both bars aligned at the left. Bar A is ${a} units, bar B is ${b} units. One unit is ${cm(u)}.`);
-      let s=`<text x="30" y="66" font-family="Libre Franklin" font-size="13" style="fill:var(--muted)">A</text>
-             <text x="30" y="124" font-family="Libre Franklin" font-size="13" style="fill:var(--muted)">B</text>`;
-      for(let i=0;i<a;i++)s+=bar(X0+i*uw,48,uw-2,36,"var(--bar-2)",u%1?u.toFixed(1):cm(u));
-      for(let i=0;i<b;i++)s+=bar(X0+i*uw,106,uw-2,36,"var(--bar-3)",u%1?u.toFixed(1):cm(u));
-      const diffX=X0+Math.min(a,b)*uw, diffW=Math.abs(b-a)*uw;
-      if(diffW>0)s+=`<path d="M${diffX} 158 L${diffX} 166 L${diffX+diffW} 166 L${diffX+diffW} 158" fill="none" style="stroke:var(--amber-dk)" stroke-width="1.5"/>
-        <text x="${diffX+diffW/2}" y="182" font-family="Lexend" font-size="13" style="fill:var(--amber-dk)" text-anchor="middle">difference ${cm(Math.abs(b-a)*u)}</text>`;
+      const head=(n0,k)=>`${n0}: ${k} unit${k>1?"s":""}${fits(ul,uw-2)?"":` of ${ul}`}`;
+      svg.setAttribute("viewBox",`0 0 ${VW} 186`);
+      let s=para(X0,16,[head("A",a)],"var(--ink-2)","start")+para(X0,92,[head("B",b)],"var(--ink-2)","start");
+      for(let i=0;i<a;i++)s+=bar(X0+i*uw,24,uw-2,38,"var(--bar-2)",ul);
+      for(let i=0;i<b;i++)s+=bar(X0+i*uw,100,uw-2,38,"var(--bar-3)",ul);
+      const diffX=X0+Math.min(a,b)*uw, diffW=Math.abs(b-a)*uw, dl=`difference ${cm(Math.abs(b-a)*u)}`;
+      if(diffW>0)s+=`<path d="M${diffX} 148 L${diffX} 156 L${diffX+diffW} 156 L${diffX+diffW} 148" fill="none" style="stroke:var(--amber-dk)" stroke-width="1.5"/>`+
+        para(clamp(diffX+diffW/2,half(dl),VW-half(dl)),176,[dl],"var(--amber-dk)");
       svg.innerHTML=s;
       out.innerHTML=`${denom} unit${denom>1?"s":""} = ${cm(gv)}, so <b>1 unit = ${u%1?u.toFixed(2):cm(u)}</b>.<br>
         A = ${a}u = <b>${cm(a*u)}</b> &nbsp; B = ${b}u = <b>${cm(b*u)}</b> &nbsp; total = ${cm((a+b)*u)} &nbsp; difference = ${cm(Math.abs(b-a)*u)}<br>
@@ -424,6 +438,7 @@ function barModel(host){
     }
   }
   box.querySelector("#bgo").addEventListener("click",draw);
+  svg.addEventListener("fit",draw);
   box.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",draw));
   draw();
 }
@@ -583,14 +598,21 @@ function decimalGrid(host){
   function draw(){
     const a=Math.max(0,r2(+q("#dga").value||0)),b=Math.max(0,r2(+q("#dgb").value||0));
     svg.classList.remove("anim");void svg.offsetWidth;if(!rm())svg.classList.add("anim");
-    const m=$m.value,S=180;
+    const m=$m.value,VW=room(svg),S=180,size=h=>svg.setAttribute("viewBox",`0 0 ${VW} ${h}`);
 
     if(m==="show"){
       const wholes=Math.floor(a),frac=r2(a-wholes);
-      let s="",x=40;const n=Math.min(3,wholes)+(frac>0?1:0);
-      for(let i=0;i<Math.min(3,wholes);i++){s+=grid(x,30,S*0.62,1,T,"1 whole");x+=S*0.62+22;}
-      if(frac>0)s+=grid(x,30,S*0.62,frac,A,frac.toFixed(2).replace(/0+$/,"").replace(/\.$/,""));
-      s+=`<text x="40" y="${30+S*0.62+52}" font-family="Lexend" font-size="13" fill="${MUT}">${wholes>3?`3 of the ${wholes} wholes are drawn · `:""}tenths = full columns · hundredths = single cells</text>`;
+      /* small squares in as many columns as the screen has room for */
+      const g=112,gap=18,squares=Array(Math.min(3,wholes)).fill(null).concat(frac>0||!wholes?[frac]:[]);
+      const cols=clamp(Math.floor((VW+gap)/(g+gap)),1,4);
+      let s="";
+      squares.forEach((v,i)=>{
+        const x=1+(i%cols)*(g+gap),y=2+Math.floor(i/cols)*(g+34);
+        s+=v===null?grid(x,y,g,1,T,"1 whole"):grid(x,y,g,v,A,String(v));
+      });
+      const base=2+Math.ceil(squares.length/cols)*(g+34);
+      const note=fold(`${wholes>3?`3 of the ${wholes} wholes are drawn · `:""}tenths = full columns · hundredths = single cells`,VW);
+      s+=para(1,base+14,note,MUT,"start");size(base+22+(note.length-1)*18);
       svg.innerHTML=s;
       const t=Math.round(frac*10)/1,h=Math.round(frac*100);
       svg.setAttribute("aria-label",`${wholes} full unit squares shaded${wholes>3?" (three of them drawn)":""}, plus a square with ${h} of its 100 cells shaded, representing ${a}.`);
@@ -601,7 +623,7 @@ function decimalGrid(host){
     }
 
     if(m==="mul"){
-      const GX=60,GY=26,c=S/10;
+      const under=VW<440,GX=30,GY=4,c=S/10;
       const ac=Math.round(Math.min(1,a)*10),bc=Math.round(Math.min(1,b)*10);
       let s=`<rect x="${GX}" y="${GY}" width="${S}" height="${S}" fill="#F2E9DA" stroke="${INK}" stroke-width="1.5"/>`;
       s+=`<rect x="${GX}" y="${GY}" width="${S}" height="${ac*c}" fill="${T}" opacity=".28"/>`;
@@ -612,11 +634,12 @@ function decimalGrid(host){
         s+=`<line x1="${GX}" y1="${GY+i*c}" x2="${GX+S}" y2="${GY+i*c}" stroke="${INK}" stroke-width=".7" opacity=".5"/>`;
       }
       const cells=ac*bc,val=r2(ac*bc/100);
-      s+=`<text x="${GX+S/2}" y="${GY+S+24}" font-family="Lexend" font-size="13" fill="${MUT}" text-anchor="middle">${(bc/10)} across</text>`;
-      s+=`<text x="${GX-14}" y="${GY+S/2}" font-family="Lexend" font-size="13" fill="${MUT}" text-anchor="middle" transform="rotate(-90 ${GX-14} ${GY+S/2})">${(ac/10)} down</text>`;
-      s+=`<text x="${GX+S+40}" y="${GY+70}" font-family="Lexend" font-size="14" fill="${INK}">overlap = ${cells} cells</text>`;
-      s+=`<text x="${GX+S+40}" y="${GY+94}" font-family="Lexend" font-size="14" fill="${INK}">each cell = 0.01</text>`;
-      s+=`<text x="${GX+S+40}" y="${GY+128}" font-family="Fraunces" font-size="22" fill="${tx(T)}">${val}</text>`;
+      s+=para(GX+S/2,GY+S+18,[`${bc/10} across`],MUT);
+      s+=`<text x="${GX-10}" y="${GY+S/2}" font-family="Lexend" font-size="13" fill="${MUT}" text-anchor="middle" transform="rotate(-90 ${GX-10} ${GY+S/2})">${(ac/10)} down</text>`;
+      const kx=under?1:GX+S+40,ky=under?GY+S+48:GY+60;
+      s+=para(kx,ky,[`overlap = ${cells} cells`,"each cell = 0.01"],INK,"start",14);
+      s+=`<text x="${kx}" y="${ky+50}" font-family="Fraunces" font-size="22" fill="${tx(T)}">${val}</text>`;
+      size(under?ky+60:GY+S+26);
       svg.innerHTML=s;
       svg.setAttribute("aria-label",`A unit square. ${ac} of ten rows shaded one way, ${bc} of ten columns the other. The ${cells} cells shaded both ways equal ${val}.`);
       out.innerHTML=`${ac/10} × ${bc/10} = <b>${val}</b>.<br>
@@ -627,8 +650,10 @@ function decimalGrid(host){
 
     /* cmp and add */
     if(m==="cmp"){
-      svg.innerHTML=grid(70,26,S,Math.min(1,a),T,String(a))+grid(330,26,S,Math.min(1,b),A,String(b))+
-        `<text x="350" y="${26+S+52}" font-family="Lexend" font-size="13" fill="${MUT}" text-anchor="middle">shade both, then look — no digit-counting required</text>`;
+      const c2=Math.min(S,(VW-30)/2),gx=(VW-2*c2-Math.min(80,VW-2*c2-4))/2,rx=VW-gx-c2;
+      const tip=fold("shade both, then look — no digit-counting required",VW);
+      size(c2+50+tip.length*18);
+      svg.innerHTML=grid(gx,2,c2,Math.min(1,a),T,String(a))+grid(rx,2,c2,Math.min(1,b),A,String(b))+para(VW/2,c2+48,tip,MUT);
       svg.setAttribute("aria-label",`Two unit squares side by side. The left has ${Math.round(a*100)} of 100 cells shaded for ${a}; the right has ${Math.round(b*100)} for ${b}. ${a===b?"They match.":a>b?"The left is larger.":"The right is larger."}`);
       const pad=(x)=>x.toFixed(2);
       out.innerHTML=`${a} ${a===b?"=":a>b?"&gt;":"&lt;"} ${b}.<br>
@@ -637,9 +662,11 @@ function decimalGrid(host){
       return;
     }
     const op=q("#dgop").value,res=r2(op==="+"?a+b:a-b);
-    svg.innerHTML=grid(70,26,S,Math.min(1,a),T,String(a),op==="+"?Math.min(1,b):null,A)+
-      grid(360,26,S,Math.max(0,Math.min(1,res)),T,`= ${res}`)+
-      `<text x="300" y="${26+S/2}" font-family="Fraunces" font-size="26" fill="${INK}" text-anchor="middle">${op==="+"?"+":"−"}</text>`;
+    const c3=Math.min(S,(VW-52)/2),mid=Math.min(110,VW-2*c3-4),lx=(VW-2*c3-mid)/2;
+    size(c3+34);
+    svg.innerHTML=grid(lx,2,c3,Math.min(1,a),T,String(a),op==="+"?Math.min(1,b):null,A)+
+      grid(lx+c3+mid,2,c3,Math.max(0,Math.min(1,res)),T,`= ${res}`)+
+      `<text x="${VW/2}" y="${c3/2+10}" font-family="Fraunces" font-size="26" fill="${INK}" text-anchor="middle">${op==="+"?"+":"−"}</text>`;
     svg.setAttribute("aria-label",`Left square shows ${a}${op==="+"?` shaded from the top and ${b} shaded from the bottom`:""}. The right square shows the result, ${res}.`);
     out.innerHTML=`${a.toFixed(2)} ${op==="+"?"+":"−"} ${b.toFixed(2)} = <b>${res}</b>.<br>
       Hundredths were ${op==="+"?"added to":"taken from"} hundredths, tenths ${op==="+"?"to":"from"} tenths. That is all "line up the decimal point" means.<br>
@@ -647,6 +674,7 @@ function decimalGrid(host){
   }
   $m.addEventListener("change",()=>{vis();draw();});
   box.querySelector("#dggo").addEventListener("click",draw);
+  svg.addEventListener("fit",draw);
   box.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",draw));
   vis();draw();
 }
@@ -696,15 +724,23 @@ function rateLine(host){
   const $=s=>box.querySelector(s), $m=$("#rlm");
   $("#rlp").innerHTML=PRESETS.map((p,i)=>`<button class="btn sm" data-i="${i}">${p.k}</button>`).join("");
 
-  const X0=74,W=560;
-  function scale(y,label,vals,unit,colour,dash){
-    let s=`<line x1="${X0}" y1="${y}" x2="${X0+W}" y2="${y}" stroke="${INK}" stroke-width="2"/>`;
-    s+=`<text x="${X0-10}" y="${y+4}" font-family="Lexend" font-size="12" fill="${MUT}" text-anchor="end">${label}</text>`;
+  /* Each scale carries its name on its own line, so the ticks get the full
+     width. Units join the numbers where there is room; on a phone the name
+     alone says them. */
+  const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+  const X0=34;
+  let W=632;
+  function scale(y,name,nameY,vals,unit,colour,below,hi){
+    const gap=W/(vals.length-1);
+    let t=vals.map(v=>q(v,unit));
+    if(Math.max(...t.map(x=>wide(x)))>Math.min(gap-4,X0*2))t=vals.map(v=>fmt(v));
+    const every=Math.max(1,Math.ceil((Math.max(...t.map(x=>wide(x)))+4)/gap));
+    let s=`<line x1="${X0}" y1="${y}" x2="${X0+W}" y2="${y}" stroke="${INK}" stroke-width="2"/>`+para(1,nameY,[name],MUT,"start").replace("<text",`<text ${HALO}`);
     vals.forEach((v,i)=>{
-      const x=X0+(i/(vals.length-1))*W;
+      const x=X0+i*gap;
       s+=`<line x1="${x}" y1="${y-7}" x2="${x}" y2="${y+7}" stroke="${INK}" stroke-width="2"/>`;
       s+=`<circle class="bmseg" cx="${x}" cy="${y}" r="4" fill="${colour}"/>`;
-      s+=`<text x="${x}" y="${y+(dash?24:-15)}" font-family="Lexend" font-size="12" fill="${INK}" text-anchor="middle">${q(v,unit)}</text>`;
+      if(i%every===hi%every)s+=para(clamp(x,wide(t[i])/2,X0*2+W-wide(t[i])/2),y+(below?24:-14),[t[i]],INK).replace("<text",`<text ${HALO}`);
     });
     return s;
   }
@@ -713,7 +749,7 @@ function rateLine(host){
     for(let i=0;i<n;i++){
       const x=X0+(i/(n-1))*W;
       const on=hi===i;
-      s+=`<line x1="${x}" y1="${yTop+8}" x2="${x}" y2="${yBot-8}" stroke="${on?A:MUT}" stroke-width="${on?2:1}" stroke-dasharray="${on?"":"3 4"}" opacity="${on?1:.55}"/>`;
+      s+=`<line x1="${x}" y1="${yTop+8}" x2="${x}" y2="${yBot-8}" stroke="${on?"#96630E":MUT}" stroke-width="${on?2.5:1}" stroke-dasharray="${on?"":"3 4"}"/>`;
     }
     return s;
   }
@@ -731,7 +767,7 @@ function rateLine(host){
   function draw(){
     const a=Math.max(1,+$("#rla").value||1), b=Math.max(1,+$("#rlb").value||1);
     const ua=$("#rlua").value.trim()||"units", ub=$("#rlub").value.trim()||"units";
-    const m=$m.value;
+    const m=$m.value,VW=room(svg);W=VW-2*X0;
     $("#rl2").hidden=m!=="cmp";
     svg.classList.remove("anim");void svg.offsetWidth;if(!rm())svg.classList.add("anim");
 
@@ -740,11 +776,11 @@ function rateLine(host){
       const r1=b/a, r2=d/c;
       const n=4;
       const unitsX=[0,1,2,3];
-      svg.setAttribute("viewBox","0 0 700 210");
-      let s=scale(46,"offer A",unitsX.map(u=>u*r1),ub,T,false);
-      s+=scale(104,ua,unitsX,ua,INK,false);
-      s+=scale(170,"offer B",unitsX.map(u=>u*r2),ub,P,true);
-      s+=connectors(46,104,n,1)+connectors(104,170,n,1);
+      svg.setAttribute("viewBox",`0 0 ${VW} 248`);
+      let s=connectors(58,122,n,1)+connectors(122,186,n,1);
+      s+=scale(58,`offer A, in ${ub}`,16,unitsX.map(u=>u*r1),ub,T,false,1);
+      s+=scale(122,ua,144,unitsX,ua,INK,false,1);
+      s+=scale(186,`offer B, in ${ub}`,236,unitsX.map(u=>u*r2),ub,P,true,1);
       svg.innerHTML=s;
       svg.setAttribute("aria-label",`Three aligned scales. The middle scale counts ${ua} from 0 to 3. Above it, offer A reaches ${q(r1,ub)} at one ${ua}. Below it, offer B reaches ${q(r2,ub)} at one ${ua}. ${r1===r2?"The two offers match.":`Offer ${r1<r2?"A":"B"} gives less per ${ua}.`}`);
       tab.innerHTML=table([1,2,3],[r1,r1*2,r1*3],ua,ub+" (A)",0)+
@@ -761,10 +797,10 @@ function rateLine(host){
     if(m==="unit"){
       const r=b/a, n=Math.min(6,Math.max(3,a+1));
       const bot=Array.from({length:n},(_,i)=>i);
-      svg.setAttribute("viewBox","0 0 700 170");
-      let s=scale(56,ub,bot.map(u=>u*r),ub,T,false);
-      s+=scale(122,ua,bot,ua,INK,true);
-      s+=connectors(56,122,n,1);
+      svg.setAttribute("viewBox",`0 0 ${VW} 184`);
+      let s=connectors(58,124,n,1);
+      s+=scale(58,ub,16,bot.map(u=>u*r),ub,T,false,1);
+      s+=scale(124,ua,174,bot,ua,INK,true,1);
       svg.innerHTML=s;
       svg.setAttribute("aria-label",`Two aligned scales. The lower scale counts ${ua} from 0 to ${n-1}. The upper scale shows the matching amount of ${ub}, reaching ${q(r,ub)} directly above one ${ua}. The pair at one is marked.`);
       tab.innerHTML=table(bot.slice(1),bot.slice(1).map(u=>u*r),ua,ub,0);
@@ -779,13 +815,13 @@ function rateLine(host){
     /* work in thousandths so 2.5 : 4 simplifies as surely as 25 : 40 */
     const g=gcd(Math.round(a*1000),Math.round(b*1000))/1000, n=5;
     const ks=Array.from({length:n},(_,i)=>i);
-    svg.setAttribute("viewBox","0 0 700 170");
-    let s=scale(56,ub,ks.map(k=>k*b),ub,T,false);
-    s+=scale(122,ua,ks.map(k=>k*a),ua,INK,true);
-    s+=connectors(56,122,n,2);
+    svg.setAttribute("viewBox",`0 0 ${VW} 196`);
+    let s=connectors(58,124,n,2);
+    s+=scale(58,ub,16,ks.map(k=>k*b),ub,T,false,2);
+    s+=scale(124,ua,186,ks.map(k=>k*a),ua,INK,true,2);
     /* multiplier bracket between the first and the highlighted pair */
-    const x1=X0, x2=X0+(2/(n-1))*W;
-    s+=`<path d="M${X0+(1/(n-1))*W} 150 L${X0+(1/(n-1))*W} 158 L${x2} 158 L${x2} 150" fill="none" stroke="#B87C1C" stroke-width="1.5"/>`;
+    const x2=X0+(2/(n-1))*W;
+    s+=`<path d="M${X0+(1/(n-1))*W} 156 L${X0+(1/(n-1))*W} 164 L${x2} 164 L${x2} 156" fill="none" stroke="#96630E" stroke-width="1.5"/>`;
     svg.innerHTML=s;
     svg.setAttribute("aria-label",`Two aligned scales showing equivalent ratios. The lower scale counts ${ua} in steps of ${fmt(a)}, the upper counts ${ub} in steps of ${fmt(b)}. Each pair down the line — ${fmt(a)} to ${fmt(b)}, ${fmt(2*a)} to ${fmt(2*b)}, ${fmt(3*a)} to ${fmt(3*b)} — is the same ratio.`);
     tab.innerHTML=table(ks.slice(1).map(k=>k*a),ks.slice(1).map(k=>k*b),ua,ub,1);
@@ -794,6 +830,7 @@ function rateLine(host){
       <span style="color:${MUT}">Every row of the table sits on one straight walk down the line. That is what "equivalent" means here — same walk, further along.</span>`;
   }
   $m.addEventListener("change",draw);
+  svg.addEventListener("fit",draw);
   box.querySelectorAll("input,select").forEach(i=>i.addEventListener("input",draw));
   $("#rlp").addEventListener("click",e=>{
     const btn=e.target.closest("button[data-i]");if(!btn)return;
@@ -866,9 +903,18 @@ function guardNumbers(box){
   },true);
   ["input","change","click"].forEach(t=>box.addEventListener(t,()=>report()));
 }
+/* "integerLine:moves" opens a tool in the mode that day teaches */
+const base=id=>id.split(":")[0];
 function place(id,host){
-  const n=host.children.length;TOOLS[id](host);
-  [...host.children].slice(n).forEach(guardNumbers);
+  const n=host.children.length,[name,mode]=id.split(":");TOOLS[name](host,mode);
+  [...host.children].slice(n).forEach(box=>{guardNumbers(box);keepFit(box);});
+}
+/* turning a phone or zooming changes the room a drawing has: ask it to redraw */
+function keepFit(box){
+  const svg=box.querySelector(".stage-area > svg");
+  if(!svg||typeof ResizeObserver==="undefined")return;
+  let last=room(svg);
+  new ResizeObserver(()=>{const w=room(svg);if(Math.abs(w-last)>3){last=w;svg.dispatchEvent(new Event("fit"));}}).observe(svg.parentElement);
 }
 
 Object.assign(TOOLS,__PROMOTED__,{placeValue,rounding,shift,stepper,power,barModel,factors});
@@ -883,7 +929,7 @@ Object.assign(window.MathTools,{
     if(ids==="all"){
       const map=(window.UNIT&&window.UNIT.tools)||{};
       const seen=[];
-      Object.keys(map).forEach(d=>{const v=map[d];if(Array.isArray(v))v.forEach(id=>{if(TOOLS[id]&&seen.indexOf(id)<0)seen.push(id);});});
+      Object.keys(map).forEach(d=>{const v=map[d];if(Array.isArray(v))v.map(base).forEach(id=>{if(TOOLS[id]&&seen.indexOf(id)<0)seen.push(id);});});
       ids=seen.length?seen:Object.keys(TOOLS);
     }else ids=ids||[];
     if(!ids.length)return;
@@ -895,7 +941,7 @@ Object.assign(window.MathTools,{
       host.appendChild(pick);
       const p=pick.querySelector(".picker"),slot=pick.querySelector(".slot");
       ids.forEach((id,i)=>{
-        const b=el("button","btn",NAMES[id]);b.setAttribute("aria-pressed",i===0?"true":"false");
+        const b=el("button","btn",NAMES[base(id)]);b.setAttribute("aria-pressed",i===0?"true":"false");
         b.addEventListener("click",()=>{
           [...p.children].forEach(c=>c.setAttribute("aria-pressed","false"));
           b.setAttribute("aria-pressed","true");slot.innerHTML="";place(id,slot);

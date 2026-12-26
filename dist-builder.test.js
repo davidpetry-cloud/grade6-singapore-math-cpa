@@ -36,7 +36,7 @@ ok(/range 0/.test(txt()),"all-identical data has range 0");
 ok(/mean 6/.test(txt())&&/median 6/.test(txt()),"mean and median both 6");
 ok(/mad|distance from the mean: 0/.test(txt()),"average distance from mean is 0");
 q("#dbclear").click();
-ok(/Click the line/.test(txt()),"empty state prompts for input");
+ok(/Tap the line or type a value/.test(txt()),"empty state prompts for input");
 ok(/empty number line/.test(aria()),"empty state has its own aria-label");
 
 console.log("\nbin width changes the histogram, not the data");
@@ -60,6 +60,14 @@ const dot=h.querySelector("circle[data-v]");
 dot.dispatchEvent(new w.MouseEvent("click",{bubbles:true}));
 ok(/2 values/.test(q("#dbn").textContent),"clicking a dot removes it");
 
+const val=v=>{q("#dbv").value=v;};
+q("#dbclear").click();val(12);q("#dbadd").click();q("#dbadd").click();val(7);q("#dbadd").click();
+ok(/3 values/.test(txt())&&/median 12/.test(txt()),"typed values are added: 12, 12, 7");
+val(12);q("#dbtake").click();ok(/2 values/.test(txt())&&/12 taken away/.test(q("#dbmsg").textContent),"and taken away again");
+val(99);q("#dbtake").click();ok(/no 99/.test(q("#dbmsg").textContent)&&/2 values/.test(txt()),"taking away a missing value is explained");
+q("#dbundo").click();ok(/3 values/.test(txt()),"undo puts the last one back");
+q("#dbclear").click();q("#dbundo").click();ok(/3 values/.test(txt()),"undo brings back what Clear took");
+val(5);for(let i=0;i<70;i++)q("#dbadd").click();ok(/holds 60 values/.test(q("#dbmsg").textContent)&&/60 values/.test(txt()),"the 61st value is explained");
 console.log("\npresets and labelling");
 ok(h.querySelectorAll("#dbp button").length===6,"six preset datasets");
 preset(2);
