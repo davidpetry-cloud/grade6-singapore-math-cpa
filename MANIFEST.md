@@ -1,7 +1,8 @@
 # MANIFEST — Grade 6 Singapore Math (CPA)
 
 **Bundle version:** complete (through-u10)
-**Built:** 2026-12-26 — the tools have true dark versions. Earlier the same day: every day has its own address, guided answers stay hidden
+**Built:** 2026-12-26 — Unit 1 questions corrected and made easier to read. Earlier
+the same day: the tools have true dark versions. Earlier the same day: every day has its own address, guided answers stay hidden
 until asked for, keyboard focus follows the lesson, and the footer mark rests until
 played. Earlier: 2026-12-22 — tools explain numbers they can't use instead of
 swapping them, power blocks shows three factors for every base, unused controls
@@ -39,7 +40,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 21,231 | `92bbdcdf0e1d6dcb` |
+| `CLAUDE.md` | 21,471 | `0e57b4435d02f4bb` |
 | `README.md` | 9,042 | `982087700d0c5517` |
 | `angle-chase.js` | 12,165 | `d6b20e5107d0f5c4` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
@@ -50,8 +51,8 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `coord-plane.js` | 15,314 | `1cd2321dfa27b31f` |
 | `integer-line.js` | 17,515 | `72385c5287f1575e` |
 | `coord-plane.test.js` | 6,342 | `2799e846a18cf49c` |
-| `curriculum-core.js` | 63,424 | `91aef4b5656d4fa8` |
-| `curriculum.css` | 33,806 | `55e27c3597d8bb20` |
+| `curriculum-core.js` | 63,365 | `f5de49388e10a8a0` |
+| `curriculum.css` | 33,969 | `0fa6decdb5dc5088` |
 | `dist-builder.js` | 11,808 | `dd38bed27eb1329b` |
 | `dist-builder.test.js` | 4,754 | `9c896f43bb2f3e5c` |
 | `net-fold-3d.js` | 546,428 | `f7e48eab3a4debde` |
@@ -63,7 +64,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `test-unit.js` | 4,235 | `760c86dcdd48f57f` |
 | `theme-toggle.js` | 1,279 | `3aa9efd4a21a4573` |
 | `tool-checks.test.js` | 10,406 | `3c02695112ffc83a` |
-| `unit-01-whole-numbers-and-operations.html` | 63,345 | `7a7ff5fd6391c3d9` |
+| `unit-01-whole-numbers-and-operations.html` | 63,664 | `dfdeb1ceb4f45bf3` |
 | `unit-02-fractions-and-decimals.html` | 150,967 | `4e78cb1c1fe738d3` |
 | `unit-03-ratio-and-rate.html` | 93,864 | `33d88a2f48a3ea5b` |
 | `unit-04-percentage.html` | 88,276 | `d459b8e5abb23673` |
@@ -82,6 +83,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `number-tricks.test.js` | 6,096 | `a341232805879191` |
 | `navigation.test.js` | 5,539 | `086ecf54952434c5` |
 | `tool-colours.test.js` | 2,907 | `8d275d365306edee` |
+| `problem-checks.test.js` | 3,000 | `3069ef69f5ea0f9b` |
 
 ## Unit status
 

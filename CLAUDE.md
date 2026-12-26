@@ -129,6 +129,9 @@ trades looks against readability, readability wins.
   reteaching, not just a score.
 - **A wrong answer inside a teaching tool is worse than no tool.** Every
   computed result a tool displays must be asserted in the test harness.
+- **Work every problem before it ships.** Each question must have an answer and
+  read only one way: "6 times as many, and 350 more" can mean two things; "6 times
+  as many. That is 350 more" can't. Add puzzles to `problem-checks.test.js`.
 - **A tool never quietly changes the number someone typed.** Give every number
   box true `min`, `max` and `step` limits; the shared check in
   `curriculum-core.js` (`guardNumbers`) then explains the limit in plain words
