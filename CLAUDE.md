@@ -134,8 +134,8 @@ trades looks against readability, readability wins.
   as many. That is 350 more" can't. Add puzzles to `problem-checks.test.js`.
 - **US spelling and words** on every page and in every tool: labeled, liter, meter,
   center, color, recognize, practice; gas, zero, graph paper, points (not marks),
-  "show your work", "groups of". "Brackets" stays: Unit 1 teaches it with
-  "parentheses" as a synonym. `problem-checks.test.js` checks for the common
+  "show your work", "groups of". ( ) are "parentheses"; a "bracket" is a
+  line drawn over part of a number line or plot. `problem-checks.test.js` checks for the common
   British forms.
 - **A tool never quietly changes the number someone typed.** Give every number
   box true `min`, `max` and `step` limits; the shared check in

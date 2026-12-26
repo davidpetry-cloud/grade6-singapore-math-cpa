@@ -51,7 +51,7 @@ console.log("\nrounding and shifting");
 
 console.log("\nexpression stepper");
 {const t=kit(w1,"stepper"),steps=()=>t.q(".steps").textContent;
- [["5 +","both sides"],["-5 + 3","both sides"],["2(3 + 4)","Put ×"],["4 5","operation between"],["(3 + 4","bracket"],["3 + 4)","brackets"],["4 & 3","Use only"],["","Type an"],["4. + 1","decimals"]]
+ [["5 +","both sides"],["-5 + 3","both sides"],["2(3 + 4)","Put ×"],["4 5","operation between"],["(3 + 4","parenthesis is open"],["3 + 4)","parentheses do not match"],["4 & 3","Use only"],["","Type an"],["4. + 1","decimals"]]
   .forEach(([e,m])=>{t.set("#ex",e);t.click("#egoall");ok(steps().includes(m),`"${e}" is explained`);});
  t.set("#ex","6 / (3 - 3)");t.click("#egoall");ok(/divides by 0/.test(steps())&&!/∞/.test(steps()),"dividing by 0 is explained");
  t.set("#ex","10 / 3");t.click("#egoall");ok(/≈ 3.333/.test(steps()),"10 ÷ 3 is shown as about 3.333");
