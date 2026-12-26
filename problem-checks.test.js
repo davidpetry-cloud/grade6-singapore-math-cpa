@@ -9,9 +9,9 @@ const U=lessons("unit-01-whole-numbers-and-operations.html"),day=n=>U[n-1];
 const all=U.flatMap(L=>[...L.guided.map(g=>g[0]),...L.worksheet.flatMap(s=>[s.d,...s.items]),...L.exit].map(t=>[L.day,t.replace(/<[^>]+>/g,"")]));
 const find=re=>all.find(([,t])=>re.test(t))?.[1]||"",nums=t=>(t.match(/\d[\d,]*/g)||[]).map(x=>+x.replace(/,/g,""));
 
-console.log("\nevery bracket puzzle has an answer");
+console.log("\nevery parentheses puzzle has an answer");
 const ways=(n,o)=>n.length===1?[n[0]]:o.flatMap((op,i)=>ways(n.slice(0,i+1),o.slice(0,i)).flatMap(a=>ways(n.slice(i+1),o.slice(i+1)).map(b=>op==="+"?a+b:op==="−"?a-b:op==="×"?a*b:a/b)));
-day(5).worksheet.find(s=>/Place the brackets/.test(s.t)).items.forEach(q=>{const [l,r]=q.split("=");
+day(5).worksheet.find(s=>/Place the parentheses/.test(s.t)).items.forEach(q=>{const [l,r]=q.split("=");
   ok(ways(l.match(/\d+/g).map(Number),l.match(/[+−×÷]/g)).some(v=>Math.abs(v-+r)<1e-9),q);});
 
 console.log("\nrounding, theater and comparison problems");
@@ -85,6 +85,9 @@ console.log("\nUS spelling and words on every page");
  ok(UK.test("labelled")&&files.length>20,`${files.length} files checked`);
  const words=/\b(petrol|cinema|autumn|sweets|nought|at the till|call-out|revision (sheet|priority)|squared paper|(show|check|own|written|the) working[.,?]|year [4-7] student|\d+ marks\)|self-mark\w*|(all the way|other way|wrong way|distance) round|lots of (\d|\$|x|n|each)|measuring jugs?|tick (box|each))/gi;
  files.forEach(f=>{const hit=[...new Set((fs.readFileSync(f,"utf8").match(words)||[]))];if(hit.length)ok(false,`${f}: ${hit.slice(0,8).join(", ")}`);});
+/* ( ) are parentheses. A bracket is a line drawn over part of a number line or plot. */
+ const br=f=>(fs.readFileSync(f,"utf8").match(/brackets?/gi)||[]).length;
+ ok(files.filter(f=>/^unit-05|hub/.test(f)).every(f=>br(f)===0)&&br(files.find(f=>/^unit-01/.test(f)))===3,"( ) are called parentheses, with brackets named once in Unit 1's word list and once in its teacher note");
  words.lastIndex=0;ok(words.test("7 lots of 9"),"US words too: gas, zero, graph paper, points, groups of");}
 
 console.log(fail?`\n${fail} FAILURES`:"\nall passed");process.exit(fail?1:0);

@@ -242,7 +242,7 @@ function stepper(host){
       <button class="btn sm" data-e="2 * 5 ^ 2 - 30 / 6">2 × 5² − 30 ÷ 6</button>
     </div>
     <div class="stage-area"><div class="steps"></div></div>
-    <p class="note">Type your own using + − * / ^ and brackets. Multiplication and division are equal partners — they resolve left to right, not multiplication first.</p>`;
+    <p class="note">Type your own using + − * / ^ and parentheses. Multiplication and division are equal partners — they resolve left to right, not multiplication first.</p>`;
   host.appendChild(box);
   const $e=box.querySelector("#ex"),view=box.querySelector(".steps");
   let toks=[],log=[],done=false;
@@ -257,17 +257,17 @@ function stepper(host){
   }
   /* Say what is wrong instead of guessing at a half-typed expression. */
   function problem(s,t){
-    if(s.replace(/[\d.,\s+\-*\/^()×÷−]/g,""))return "Use only numbers, + − × ÷ ^ and brackets.";
+    if(s.replace(/[\d.,\s+\-*\/^()×÷−]/g,""))return "Use only numbers, + − × ÷ ^ and parentheses.";
     if(/\d\.(?!\d)|(?<!\d)\.|\.\d+\./.test(s))return "One of the decimals looks unfinished. Write it like 0.5.";
     let open=0,needNumber=true;
     for(const x of t){
       if(x.t==="n"){if(!needNumber)return "Two numbers need an operation between them, such as + or ×.";needNumber=false;}
-      else if(x.t==="("){if(!needNumber)return "Put × before the bracket, so the multiplying is written down.";open++;}
-      else if(x.t===")"){if(needNumber||!open)return "The brackets do not match up yet.";open--;}
+      else if(x.t==="("){if(!needNumber)return "Put × before the parentheses, so the multiplying is written down.";open++;}
+      else if(x.t===")"){if(needNumber||!open)return "The parentheses do not match up yet.";open--;}
       else{if(needNumber)return "Each operation needs a number on both sides of it.";needNumber=true;}
     }
     if(needNumber)return t.length?"Each operation needs a number on both sides of it.":"Type an expression, such as 4 + 3 × 2.";
-    return open?"A bracket is open and has not been closed yet.":"";
+    return open?"A parenthesis is open and has not been closed yet.":"";
   }
   function reset(){
     toks=tokenize($e.value);
@@ -289,14 +289,14 @@ function stepper(host){
     if(k<0){k=find(["*","/"],false);why="× and ÷ are equal partners — leftmost first";}
     if(k<0){k=find(["+","-"],false);why="+ and − are equal partners — leftmost first";}
     if(k<0){
-      if(i>=0){toks.splice(j,1);toks.splice(i,1);log.push({h:-1,s:pretty(toks),l:"brackets done — remove them"});render();return true;}
+      if(i>=0){toks.splice(j,1);toks.splice(i,1);log.push({h:-1,s:pretty(toks),l:"parentheses done — remove them"});render();return true;}
       done=true;render();return false;
     }
     const L=toks[k-1].v,R=toks[k+1].v,op=toks[k].v;
     if(op==="/"&&R===0){done=true;render();view.appendChild(el("div","stepmsg","This step divides by 0, and no number can answer that. Change the expression."));return false;}
     const v=op==="+"?L+R:op==="-"?L-R:op==="*"?L*R:op==="/"?L/R:Math.pow(L,R);
     const hl=log[log.length-1];
-    log[log.length-1]={...hl,h:k,l:(i>=0&&op!=="^"?"inside the brackets first — ":"")+why};
+    log[log.length-1]={...hl,h:k,l:(i>=0&&op!=="^"?"inside the parentheses first — ":"")+why};
     toks.splice(k-1,3,{t:"n",v});
     /* numbers show three decimals at most, so a longer one is only "about" */
     log.push({h:-1,s:pretty(toks),l:"",about:toks.some(x=>x.t==="n"&&Math.abs(x.v-Math.round(x.v*1000)/1000)>1e-9)});
