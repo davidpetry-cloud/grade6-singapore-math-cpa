@@ -37,8 +37,8 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 
 | file | bytes | sha256 (first 16) |
 |---|---|---|
-| `CLAUDE.md` | 20,006 | `16375f5cb0097352` |
-| `README.md` | 8,235 | `fdaa20452f611491` |
+| `CLAUDE.md` | 20,157 | `562b7d391deadf59` |
+| `README.md` | 8,615 | `bf1905a8cd60c51c` |
 | `angle-chase.js` | 10,883 | `9f3c9ffe929ddd44` |
 | `angle-chase.test.js` | 4,719 | `59cf3f33124df385` |
 | `balance-scale.js` | 9,847 | `faf5b985216d822b` |
@@ -56,7 +56,7 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `net-fold-geometry.test.js` | 5,345 | `3f30d719a1e857b2` |
 | `net-fold.js` | 12,321 | `940bdd29007a1c08` |
 | `net-fold.test.js` | 7,044 | `aba29e98162242e1` |
-| `singapore-math-6-hub.html` | 30,681 | `89e973c5040ab1b5` |
+| `singapore-math-6-hub.html` | 32,191 | `6f4bb837aba70228` |
 | `test-unit.js` | 4,235 | `760c86dcdd48f57f` |
 | `theme-toggle.js` | 1,187 | `18c8994a2a613f0c` |
 | `tool-checks.test.js` | 7,573 | `9112063445af059a` |
@@ -74,6 +74,9 @@ this bundle; an identical hash means it did not, and you can skip re-reading it.
 | `shared-world.svg` | 19,834 | `3df3d75f35ceb91b` |
 | `shared-world-still.svg` | 17,634 | `b59ceea9f5d0eb8b` |
 | `shared-world.js` | 924 | `7f3b43d3acd15e18` |
+| `number-tricks.html` | 4,605 | `6ff2365bf66648ff` |
+| `number-tricks.js` | 30,165 | `731c41ce5bbec1d0` |
+| `number-tricks.test.js` | 6,096 | `a341232805879191` |
 
 ## Unit status
 
