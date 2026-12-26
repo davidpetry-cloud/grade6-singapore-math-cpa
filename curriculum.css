@@ -223,6 +223,8 @@ ol.probs li,ul.probs li{margin-bottom:9px;font-size:1rem}
 .ws-items li::before{counter-increment:q;content:counter(q) ".";position:absolute;left:0;color:var(--muted);font-size:.85rem}
 /* the digit a question asks about: weight alone is easy to miss */
 .ws-items b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.tally{white-space:nowrap;letter-spacing:.18em}
+.tally s{text-decoration:line-through;text-decoration-thickness:2px}
 .ws-items.wide{grid-template-columns:1fr}
 .ws-items.wide li{font-family:var(--sans);margin-bottom:8px}
 

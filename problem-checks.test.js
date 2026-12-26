@@ -1,5 +1,6 @@
 /* The questions students are given: each one can be answered, and reads only one
-   way. Covers Unit 1's puzzles, comparisons and guided sums so far. Run: node problem-checks.test.js */
+   way. Unit 1's puzzles, then the sums, triangles, groups of people and counts in
+   Units 2 to 10. Run: node problem-checks.test.js */
 const fs=require("fs"),{JSDOM}=require("jsdom");
 let fail=0;const ok=(c,m)=>{if(!c){fail++;console.log("  FAIL "+m);}else console.log("  ok   "+m);};
 const lessons=f=>{const s=[...new JSDOM(fs.readFileSync(f,"utf8")).window.document.scripts].map(x=>x.textContent).find(t=>/LESSONS\s*=/.test(t));
@@ -28,4 +29,47 @@ U.forEach(L=>L.guided.forEach(([q,a])=>{const e=q.replace(/^(Evaluate|Station \d
  if(!/^[\d\s+−×÷()⁰¹²³⁴⁵⁶⁷⁸⁹]+$/.test(e)||!/[+−×÷²³⁴⁵⁶⁷⁸⁹]/.test(e)||/ R /.test(a))return;
  const v=Function("return "+e.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>"**"+SUP[c]).replace(/−/g,"-").replace(/×/g,"*").replace(/÷/g,"/"))();
  ok(v===+a.replace(/,/g,"").split(" ")[0],`Day ${L.day}: ${q} = ${a}`);}));
+/* ---- Units 2 to 10 ---- */
+const T={};fs.readdirSync(".").filter(f=>/^unit-(0[2-9]|10)-.*html$/.test(f)).forEach(f=>T[+f.slice(5,7)]=lessons(f));
+const text=L=>[...L.guided.map(g=>g.join(" => ")),...L.worksheet.flatMap(s=>[s.d,...s.items]),...L.exit];
+const Q=Object.entries(T).flatMap(([u,Ls])=>Ls.flatMap(L=>text(L).map(t=>({at:`Unit ${u} Day ${L.day}`,u:+u,d:L.day,t}))));
+const list=t=>(t.match(/\d+/g)||[]).map(Number);   /* "5,5,8" is three numbers, not 558 */
+const ask=(u,d,re)=>Q.find(q=>q.u===u&&q.d===d&&re.test(q.t))?.t||"";
+
+console.log("\nUnits 2 to 10: plain sums in the guided answers");
+const val=t=>{const e=t.replace(/(\d),(?=\d{3})/g,"$1").replace(/−/g,"-").replace(/(\d+) (\d+)\/(\d+)/g,"($1+$2/$3)").replace(/(\d+)\/(\d+)/g,"($1/$2)").replace(/×/g,"*").replace(/÷/g,"/").trim();
+ if(!/^[\d\s+\-*/().]+$/.test(e)||!/\d/.test(e))return null;try{return Function("return "+e)();}catch(x){return null;}};
+{let n=0,bad=[];Object.entries(T).forEach(([u,Ls])=>Ls.forEach(L=>L.guided.forEach(([q,a])=>{
+ const e=q.replace(/^(Find|Calculate)\s+/,"").replace(/\.$/,"").replace(/(\d+(?:\.\d+)?)% of (\d+)/,"$1 / 100 * $2").replace(/(\d+\/\d+) of (\S+)/,"$1 × $2"),v=/[+−×÷*]/.test(e)?val(e):null;if(v===null)return;n++;
+ const got=a.split(/[=—]| or |, /).map(x=>val(x.replace(/[^\d\s+−×÷/.()]/g,"").trim().replace(/\.$/,""))).filter(x=>x!==null);
+ if(!got.some(g=>Math.abs(g-v)<1e-6))bad.push(`Unit ${u} Day ${L.day}: ${q} => ${a}`);})));
+ ok(n>=50&&!bad.length,`${n} sums match their answers`+(bad.length?" :: "+bad.join(" | "):""));}
+ok(/^Write the associated rate\. => 0\.02 /.test(ask(3,5,/associated rate\. =>/)),"3 h for 150 km is 0.02 hours per km");
+ok(/not 0\.59/.test(ask(2,13,/3\.4 \+ 0\.25/))&&!Q.some(q=>/3\.4 \+ 0\.25 is not 3\.65/.test(q.t)),"3.4 + 0.25 is never called anything but 3.65");
+
+console.log("\nUnits 2 to 10: every triangle can be drawn");
+{const iso=Q.flatMap(q=>{const m=q.t.match(/apex (\d+)°, base ([\d.]+)(?: cm)?, height ([\d.]+\d|\d)/);return m?[[q,+m[1],+m[2],+m[3]]]:[];});
+ ok(iso.length===4,"found the four isosceles triangles with an area");
+ iso.forEach(([q,a,b,h])=>ok(Math.abs(b/2/Math.tan(a*Math.PI/360)-h)<.06,`${q.at}: apex ${a}°, base ${b}, height ${h}`));
+ const ht=(b,s)=>Math.sqrt(s*s-b*b/4),p=ask(8,14,/triangular prism has triangle base/);
+ ok(nums(p)[1]===ht(8,5)&&/sides 5, 5, 8/.test(p),"Unit 8 Day 14: sides 5, 5, 8 are 3 high");
+ Q.filter(q=>/Triangle b=/.test(q.t)).forEach(q=>{const [b,h,s1,s2]=list(q.t);ok(s1===s2&&ht(b,s1)===h,`${q.at}: base ${b}, height ${h}, sides ${s1}`);});}
+
+console.log("\nUnits 2 to 10: people come in whole numbers");
+{const whole=(m,...v)=>ok(v.every(x=>Math.abs(x-Math.round(x))<1e-9),m+": "+v.map(x=>+x.toFixed(2)).join(", "));
+ let [n,a,b]=nums(ask(4,13,/wear glasses/));whole("boys, then boys with glasses",n*a/100,n*a*b/1e4);
+ [a,n,b]=nums(ask(4,14,/girls walk/));whole("walkers, boys, girls",n*a/100,n*a*b/1e4,n*a*(100-b)/1e4);
+ [n,a]=nums(ask(4,15,/take the bus/));whole("bus riders, boys",n*a/100,n*a/100*.3);
+ [n,a]=nums(ask(4,13,/Of 240 students/));whole("walkers, girls",n*a/100,n*a/100*4/7);}
+
+console.log("\nUnits 2 to 10: nothing is missing from the question");
+{const [q,a]=T[9][4].guided[1],data=list(T[9][4].guided[0][0].split(".")[0]);ok(data.filter(x=>x>=3&&x<=5).length===+a,`Unit 9 Day 5: ${a} values between 3 and 5`);}
+ok(!Q.some(q=>/Diagram [A-E]/.test(q.t)),"no question points to a diagram that isn't there");
+[[/35° and 60°/,95],[/55° and 40°/,95],[/100° and 30°/,130]].forEach(([re,s])=>ok(s<180&&!!ask(6,3,re),`three crossing lines: ${re.source} leaves ${180-s}°`));
+ok(/same height/.test(ask(6,10,/triangle and a rectangle/)),"the triangle and rectangle share a height");
+ok(/y = x \+ 5 from part A/.test(ask(5,16,/Use your graph/)),"the graph to read is named");
+ok(!Q.some(q=>q.u===9&&/\|\|\|\|(?!<\/s>)/.test(q.t.replace(/four marks'>\|\|\|\|/g,""))),"a gate of five never looks like four marks");
+ok(!Q.some(q=>q.u===2&&/(charges|costs|spends|has|earns|split a|at) \d+(\.\d\d)?( (bill|per (kg|litre|metre))|\. (She|He) )/.test(q.t)),"money in Unit 2 has a $ sign");
+{const m=ask(8,4,/base is square/);ok(Number.isInteger(Math.sqrt(nums(m)[0]*1000/nums(m)[1])),"the square base has a whole-number side");}
+
 console.log(fail?`\n${fail} FAILURES`:"\nall passed");process.exit(fail?1:0);
