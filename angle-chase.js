@@ -5,7 +5,7 @@
 window.__EXTRA_TOOLS__=Object.assign(window.__EXTRA_TOOLS__||{},(function(){
 const rm=()=>(!!window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
-const T="#1F8A7D", A="#E4A03C", P="#6B7FB3", INK="#1B3A5C", MUT="#4A5D72", tx=c=>({"#1F8A7D":"#136155","#E4A03C":"#7E520E","#6B7FB3":"#4A5590","#AA4429":"#9A3B22"})[c]||c;
+const T="var(--d-teal)", A="var(--d-amber)", P="var(--d-peri)", INK="var(--d-ink)", MUT="var(--d-muted)", tx=c=>({"var(--d-teal)":"var(--d-teal-text)","var(--d-amber)":"var(--d-amber-text)","var(--d-peri)":"var(--d-peri-text)","var(--d-rose)":"var(--d-rose-text)"})[c]||c;
 
 /* Drawn at the width the screen really gives (one unit = one pixel), so text
    stays 13px on a phone. Same helpers as curriculum-core.js. */
@@ -14,7 +14,7 @@ const wide=(t,fs=13)=>String(t).length*fs*.6;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fold=(t,w,fs=13)=>{const o=[""];String(t).split(" ").forEach(x=>{const l=o[o.length-1];if(l&&wide(l+" "+x,fs)>w)o.push(x);else o[o.length-1]=l?l+" "+x:x;});return o;};
 const para=(x,y,rows,fill,anchor="middle",fs=13)=>rows.map((r,i)=>`<text x="${x}" y="${y+i*(fs+5)}" font-family="Lexend" font-size="${fs}" fill="${fill}" text-anchor="${anchor}">${r}</text>`).join("");
-const HALO='stroke="#EBE1CF" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
+const HALO='stroke="var(--d-ground)" stroke-width="4" stroke-linejoin="round" paint-order="stroke"';
 const halo=t=>t.replace(/<text/g,`<text ${HALO}`);
 /* put an angle's name inside its corner: from the corner towards the middle */
 const corner=(pts,i,by,t,c)=>{const mx=pts.reduce((s,p)=>s+p[0],0)/pts.length,my=pts.reduce((s,p)=>s+p[1],0)/pts.length,[x,y]=pts[i],d=Math.hypot(mx-x,my-y);
@@ -38,7 +38,7 @@ const SCENARIOS={
     return `<line x1="4" y1="${cy}" x2="${VW-4}" y2="${cy}" stroke="${INK}" stroke-width="2"/>
       <line x1="${cx}" y1="${cy}" x2="${ex}" y2="${ey}" stroke="${INK}" stroke-width="2"/>
       <path d="M${cx-32} ${cy} A32 32 0 0 1 ${p} ${q}" fill="none" stroke="${T}" stroke-width="2.5"/>
-      <path d="M${p} ${q} A32 32 0 0 1 ${cx+32} ${cy}" fill="none" stroke="${b!=null?T:"#96630E"}" stroke-width="2.5"/>`+
+      <path d="M${p} ${q} A32 32 0 0 1 ${cx+32} ${cy}" fill="none" stroke="${b!=null?T:"var(--d-amber-line)"}" stroke-width="2.5"/>`+
       halo(para(ax,ay+5,[k+"°"],tx(T),"middle",16)+para(bx,by+5,[b!=null?b+"°":"?"],tx(b!=null?T:A),"middle",16));
   }
  },

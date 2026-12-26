@@ -87,8 +87,8 @@ calm where students read. In `curriculum.css`:
 
 - **Colours in `oklch`, light and dark.** Bare hues (`--teal`, `--amber`, `--peri`,
   `--rose`) are for fills and lines; their `-text` twins are the shades that pass
-  4.5:1 as text. Rose is a terracotta, not a pink. Tools stay a light paper card
-  in dark mode, pinned to the light palette.
+  4.5:1 as text. Rose is a terracotta, not a pink. Drawings inside the
+  tools use the `--d-` set, which has a light and a dark value for every colour.
 - **Dark frames** (unit headers, and on the hub the hero and access band) carry a
   compass-rosette pattern, the overlapping circles under Zsolnay tile, and end in
   a wave. Any box holding text on a frame is solid, so the pattern never shows

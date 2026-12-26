@@ -81,7 +81,8 @@ than no tool": every number or face name a 3D tool shows is asserted in a test.
 ## Look
 
 - Light and shade give depth (a hemisphere light plus one directional light);
-  edges are drawn as dark outlines so shapes read in greyscale too.
+  edges are drawn as outlines so shapes read in greyscale too: dark on the light
+  theme, pale on the dark one, changing when the theme does.
 - Colours come from the curriculum's tokens; for the redesign, the unit's domain
   family (geometry is greens).
 
